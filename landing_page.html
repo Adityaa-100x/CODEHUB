@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,67 +8,164 @@
 
   <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    }
+  </script>
 
   <!-- AOS -->
-  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
 
   <style>
-    html { scroll-behavior: smooth; }
-    @keyframes float-soft {
-      0% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-      100% { transform: translateY(0); }
+    html {
+      scroll-behavior: smooth;
     }
-    .animate-float-soft { animation: float-soft 6s ease-in-out infinite; }
+
+    @keyframes float-soft {
+      0% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+
+      100% {
+        transform: translateY(0);
+      }
+    }
+
+    .animate-float-soft {
+      animation: float-soft 6s ease-in-out infinite;
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+      * {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
     }
 
-    .motion-smooth { transition: transform 300ms cubic-bezier(.2,.9,.3,1), box-shadow 300ms ease, opacity 300ms ease; will-change: transform; }
-    .reveal-up { transform: translateY(18px); opacity: 0; transition: transform 600ms cubic-bezier(.2,.9,.3,1), opacity 600ms ease; }
-    .reveal-up.in-view { transform: translateY(0); opacity: 1; }
+    .motion-smooth {
+      transition: transform 300ms cubic-bezier(.2, .9, .3, 1), box-shadow 300ms ease, opacity 300ms ease;
+      will-change: transform;
+    }
 
-    .parallax-layer { will-change: transform; transition: transform 0.15s linear; }
+    .reveal-up {
+      transform: translateY(18px);
+      opacity: 0;
+      transition: transform 600ms cubic-bezier(.2, .9, .3, 1), opacity 600ms ease;
+    }
 
-    .tilt { transform-style: preserve-3d; perspective: 1000px; }
-    .tilt .tilt-inner { transform-origin: center; transition: transform 350ms cubic-bezier(.2,.9,.3,1); will-change: transform; }
+    .reveal-up.in-view {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .parallax-layer {
+      will-change: transform;
+      transition: transform 0.15s linear;
+    }
+
+    .tilt {
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+
+    .tilt .tilt-inner {
+      transform-origin: center;
+      transition: transform 350ms cubic-bezier(.2, .9, .3, 1);
+      will-change: transform;
+    }
 
     .cursor-ripple {
       position: absolute;
       border-radius: 999px;
       pointer-events: none;
-      transform: translate(-50%,-50%) scale(0.2);
+      transform: translate(-50%, -50%) scale(0.2);
       opacity: 0.18;
-      background: rgba(12,14,20,0.12);
+      background: rgba(12, 14, 20, 0.12);
       width: 8px;
       height: 8px;
-      transition: transform 380ms cubic-bezier(.2,.9,.3,1), opacity 420ms ease;
+      transition: transform 380ms cubic-bezier(.2, .9, .3, 1), opacity 420ms ease;
       will-change: transform, opacity;
       z-index: 60;
     }
 
-    .focus-outline:focus { outline: 3px solid rgba(94,147,255,0.12); outline-offset: 4px; }
-    nav.sticky-scrolled { box-shadow: 0 6px 18px rgba(15,20,40,0.06); transform: translateY(-6px); animation: nav-drop 420ms ease forwards; }
-    @keyframes nav-drop { from { transform: translateY(-12px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
-
-    .btn-pop { transform-origin: center; position: relative; overflow: hidden; }
-    .btn-pop:active { transform: scale(0.98) translateY(1px); }
-
-    .btn-pop .btn-ripple {
-      position: absolute; border-radius: 999px; transform: translate(-50%,-50%) scale(0.2);
-      pointer-events: none; opacity: 0.18; background: rgba(12,14,20,0.08);
-      transition: transform 420ms cubic-bezier(.2,.9,.3,1), opacity 420ms ease;
-      width: 10px; height: 10px; z-index: 10;
+    .focus-outline:focus {
+      outline: 3px solid rgba(94, 147, 255, 0.12);
+      outline-offset: 4px;
     }
 
-    .news-thumb { transition: transform 420ms cubic-bezier(.2,.9,.3,1); will-change: transform; }
-    .news-thumb:hover { transform: translateY(-6px) scale(1.02); }
+    nav.sticky-scrolled {
+      box-shadow: 0 6px 18px rgba(15, 20, 40, 0.06);
+      transform: translateY(-6px);
+      animation: nav-drop 420ms ease forwards;
+    }
 
-    details summary span.caret { transition: transform 220ms cubic-bezier(.2,.9,.3,1); display:inline-block; transform-origin:center; }
-    details[open] summary span.caret { transform: rotate(45deg); }
+    @keyframes nav-drop {
+      from {
+        transform: translateY(-12px);
+        opacity: 0
+      }
 
-    .shimmer { position: relative; overflow: hidden; display: inline-block; }
+      to {
+        transform: translateY(0);
+        opacity: 1
+      }
+    }
+
+    .btn-pop {
+      transform-origin: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-pop:active {
+      transform: scale(0.98) translateY(1px);
+    }
+
+    .btn-pop .btn-ripple {
+      position: absolute;
+      border-radius: 999px;
+      transform: translate(-50%, -50%) scale(0.2);
+      pointer-events: none;
+      opacity: 0.18;
+      background: rgba(12, 14, 20, 0.08);
+      transition: transform 420ms cubic-bezier(.2, .9, .3, 1), opacity 420ms ease;
+      width: 10px;
+      height: 10px;
+      z-index: 10;
+    }
+
+    .news-thumb {
+      transition: transform 420ms cubic-bezier(.2, .9, .3, 1);
+      will-change: transform;
+    }
+
+    .news-thumb:hover {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    details summary span.caret {
+      transition: transform 220ms cubic-bezier(.2, .9, .3, 1);
+      display: inline-block;
+      transform-origin: center;
+    }
+
+    details[open] summary span.caret {
+      transform: rotate(45deg);
+    }
+
+    .shimmer {
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+    }
+
     .shimmer::after {
       content: "";
       position: absolute;
@@ -75,115 +173,148 @@
       top: 0;
       height: 100%;
       width: 40%;
-      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0) 100%);
       transform: skewX(-20deg);
-      transition: left 900ms cubic-bezier(.2,.9,.3,1);
+      transition: left 900ms cubic-bezier(.2, .9, .3, 1);
       opacity: 0.6;
       pointer-events: none;
     }
-    .shimmer:hover::after { left: 120%; transition: left 900ms cubic-bezier(.2,.9,.3,1); }
 
-    .float-deco { position: absolute; border-radius: 999px; opacity: 0.06; pointer-events: none; z-index: 0; }
-
-    .stat-num { font-variant-numeric: tabular-nums; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .tilt .tilt-inner { transition: none; }
-      .parallax-layer { transition: none; transform: none !important; }
-      .animate-float-soft { animation: none; }
+    .shimmer:hover::after {
+      left: 120%;
+      transition: left 900ms cubic-bezier(.2, .9, .3, 1);
     }
 
-    .img-cover { object-fit: cover; width: 100%; height: 100%; }
-    .rounded-md-clip { overflow: hidden; border-radius: 12px; }
+    .float-deco {
+      position: absolute;
+      border-radius: 999px;
+      opacity: 0.06;
+      pointer-events: none;
+      z-index: 0;
+    }
 
+    .stat-num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tilt .tilt-inner {
+        transition: none;
+      }
+
+      .parallax-layer {
+        transition: none;
+        transform: none !important;
+      }
+
+      .animate-float-soft {
+        animation: none;
+      }
+    }
+
+    .img-cover {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+
+    .rounded-md-clip {
+      overflow: hidden;
+      border-radius: 12px;
+    }
   </style>
 </head>
 
-<body class="bg-white text-black font-sans overflow-x-hidden relative">
+<body
+  class="bg-white text-black font-sans overflow-x-hidden relative dark:bg-[#0c0e14] dark:text-gray-100 transition-colors duration-300">
 
   <!-- floating decorations (kept subtle & neutral) -->
-  <div class="float-deco" style="width:200px;height:200px;right:-60px;top:6rem;background:linear-gradient(180deg, rgba(12,14,20,0.03), rgba(12,14,20,0.01)); border-radius:40px; transform: rotate(12deg);" aria-hidden="true"></div>
-  <div class="float-deco" style="width:140px;height:140px;left:-40px;top:28rem;background:linear-gradient(180deg, rgba(12,14,20,0.02), rgba(12,14,20,0.01)); border-radius:40px; transform: rotate(-8deg);" aria-hidden="true"></div>
+  <div class="float-deco"
+    style="width:200px;height:200px;right:-60px;top:6rem;background:linear-gradient(180deg, rgba(12,14,20,0.03), rgba(12,14,20,0.01)); border-radius:40px; transform: rotate(12deg);"
+    aria-hidden="true"></div>
+  <div class="float-deco"
+    style="width:140px;height:140px;left:-40px;top:28rem;background:linear-gradient(180deg, rgba(12,14,20,0.02), rgba(12,14,20,0.01)); border-radius:40px; transform: rotate(-8deg);"
+    aria-hidden="true"></div>
 
   <!-- NAVBAR -->
   <nav
-    class="flex items-center justify-between px-6 md:px-14 py-4 md:py-6 sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-gray-100 transition"
-    data-aos="fade-down"
-    id="mainNav"
-  >
+    class="flex items-center justify-between px-6 md:px-14 py-4 md:py-6 sticky top-0 z-30 bg-white/80 dark:bg-[#0c0e14]/80 backdrop-blur-md border-b border-gray-100 dark:border-gray-800 transition-all duration-300"
+    data-aos="fade-down" id="mainNav">
     <h1 class="text-xl md:text-2xl font-semibold tracking-tight">CodeHub®</h1>
 
-    <div class="hidden md:flex space-x-10 text-gray-500 text-sm md:text-base font-medium ml-10">
-      <a href="#community" class="hover:text-black transition-colors">Community</a>
-      <a href="#projects" class="hover:text-black transition-colors">Projects</a>
-      <a href="#news" class="hover:text-black transition-colors">Tech News</a>
-      <a href="#questions" class="hover:text-black transition-colors">Questions</a>
+    <div class="hidden md:flex space-x-10 text-gray-500 dark:text-gray-400 text-sm md:text-base font-medium ml-10">
+      <a href="#community" class="hover:text-black dark:hover:text-white transition-colors">Community</a>
+      <a href="#projects" class="hover:text-black dark:hover:text-white transition-colors">Projects</a>
+      <a href="#news" class="hover:text-black dark:hover:text-white transition-colors">Tech News</a>
+      <a href="#questions" class="hover:text-black dark:hover:text-white transition-colors">Questions</a>
     </div>
 
-    <a 
-      href = "signup.html"
-      class="bg-black text-white px-5 py-2 rounded-full font-semibold text-xs md:text-sm
-               hover:opacity-90 hover:scale-105 active:scale-95 transition-transform transition-opacity btn-pop"
-    >
-      Join Now
-      <span class="btn-ripple"></span>
-    </a>
+    <div class="flex items-center space-x-4">
+      <button id="darkModeToggle"
+        class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus:outline-none"
+        aria-label="Toggle Dark Mode">
+        <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-800 dark:text-gray-200"
+          fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+      </button>
+      <a href="signup.html" class="bg-black text-white dark:bg-black dark:text-white dark:border dark:border-gray-800 px-5 py-2 rounded-full font-semibold text-xs md:text-sm
+                 hover:opacity-90 hover:scale-105 active:scale-95 transition-transform transition-opacity btn-pop">
+        Join Now
+        <span class="btn-ripple"></span>
+      </a>
+    </div>
   </nav>
 
   <!-- HERO -->
   <section class="flex flex-col items-center text-center mt-16 md:mt-24 px-6 relative overflow-hidden" id="heroSection">
     <div class="absolute inset-0 -z-10 opacity-40 md:opacity-30" aria-hidden="true">
-      <img src="https://images.unsplash.com/photo-1526378721613-3e5f8a7b6b8b?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=5f6a2d3b6c9d4a2f" alt="Developers collaborating" class="img-cover" />
-      <div class="absolute inset-0 bg-white/85 md:bg-white/80"></div>
+      <img
+        src="https://images.unsplash.com/photo-1526378721613-3e5f8a7b6b8b?q=80&w=1600&auto=format&fit=crop"
+        alt="Developers collaborating" class="img-cover" />
+      <div
+        class="absolute inset-0 bg-white/85 md:bg-white/80 dark:bg-[#0c0e14]/85 md:dark:bg-[#0c0e14]/80 transition-colors duration-300">
+      </div>
     </div>
 
-    <p class="uppercase tracking-[0.25em] text-xs text-gray-500 mb-4 parallax-layer" data-speed="0.04" data-aos="fade-up">BUILT FOR DEVELOPERS</p>
+    <p class="uppercase tracking-[0.25em] text-xs text-gray-500 mb-4 parallax-layer" data-speed="0.04"
+      data-aos="fade-up">BUILT FOR DEVELOPERS</p>
 
-    <h2
-      class="text-4xl md:text-6xl font-extrabold leading-tight max-w-4xl shimmer parallax-layer"
-      data-aos="fade-up"
-      data-aos-delay="50"
-      data-speed="0.08"
-      id="heroTitle"
-    >
+    <h2 class="text-4xl md:text-6xl font-extrabold leading-tight max-w-4xl shimmer parallax-layer" data-aos="fade-up"
+      data-aos-delay="50" data-speed="0.08" id="heroTitle">
       The coder’s playground.
     </h2>
 
-    <p
-      class="text-lg md:text-2xl text-gray-500 font-medium mt-6 max-w-3xl leading-snug parallax-layer"
-      data-aos="fade-up"
-      data-aos-delay="150"
-      data-speed="0.06"
-      id="heroSub"
-    >
+    <p class="text-lg md:text-2xl text-gray-500 font-medium mt-6 max-w-3xl leading-snug parallax-layer"
+      data-aos="fade-up" data-aos-delay="150" data-speed="0.06" id="heroSub">
       Share ideas. Collaborate. Track progress. Ship real projects with developers.
     </p>
 
     <div class="flex flex-col sm:flex-row gap-4 mt-10 z-10" data-aos="fade-up" data-aos-delay="250" id="heroCta">
-      <a
-        href="signin.html"
-        class="bg-black text-white px-7 py-3 rounded-full font-semibold text-sm md:text-base
-               hover:scale-110 active:scale-95 hover:shadow-xl transition-transform shadow-md btn-pop"
-      >
+      <a href="signin.html" class="bg-black text-white dark:bg-black dark:text-white dark:border dark:border-gray-800 px-7 py-3 rounded-full font-semibold text-sm md:text-base
+               hover:scale-110 active:scale-95 hover:shadow-xl transition-transform shadow-md btn-pop">
         Get Started – It’s Free
         <span class="btn-ripple"></span>
       </a>
 
-      <button
-        class="border border-gray-300 text-gray-800 px-7 py-3 rounded-full font-semibold text-sm md:text-base
-               hover:bg-gray-100 transition btn-pop"
-      >
+      <button class="border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 px-7 py-3 rounded-full font-semibold text-sm md:text-base
+               hover:bg-gray-100 dark:hover:bg-gray-800 transition btn-pop">
         Watch Demo
         <span class="btn-ripple"></span>
       </button>
     </div>
 
-    <div style="position:absolute; right:6%; top:18%; width:72px; height:72px; background:rgba(12,14,20,0.03); border-radius:18px; transform:rotate(12deg);" class="animate-float-soft parallax-layer" data-speed="0.12" aria-hidden="true"></div>
+    <div
+      style="position:absolute; right:6%; top:18%; width:72px; height:72px; background:rgba(12,14,20,0.03); border-radius:18px; transform:rotate(12deg);"
+      class="animate-float-soft parallax-layer" data-speed="0.12" aria-hidden="true"></div>
   </section>
 
   <!-- STATS -->
   <section class="mt-20 px-6 md:px-20 max-w-6xl mx-auto">
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 rounded-3xl bg-gray-50 py-8 md:py-10 px-6 md:px-10" data-aos="fade-up">
+    <div
+      class="grid grid-cols-2 md:grid-cols-4 gap-8 rounded-3xl bg-gray-50 dark:bg-gray-800/50 py-8 md:py-10 px-6 md:px-10 transition-colors duration-300"
+      data-aos="fade-up">
       <div class="text-center reveal-up" data-count="12000">
         <p class="text-3xl md:text-4xl font-bold stat-num"><span class="count" data-target="12000">0</span>+</p>
         <p class="text-gray-500 text-xs md:text-sm mt-1">Active coders</p>
@@ -222,9 +353,12 @@
 
         <!-- Card 1: Find teammates -->
         <div class="group tilt" data-aos="fade-up">
-          <div class="tilt-inner bg-gray-100 rounded-3xl h-64 flex items-center justify-center group-hover:-translate-y-2 group-hover:shadow-2xl transition-transform shadow-md rounded-md-clip">
+          <div
+            class="tilt-inner bg-gray-100 dark:bg-gray-800 rounded-3xl h-64 flex items-center justify-center group-hover:-translate-y-2 group-hover:shadow-2xl transition-transform shadow-md rounded-md-clip">
             <!-- image: pair programming (chosen) -->
-            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=8c9b7c" alt="Developers pair programming" class="img-cover" />
+            <img
+              src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=800&auto=format&fit=crop"
+              alt="Developers pair programming" class="img-cover" />
           </div>
           <h3 class="text-2xl font-bold mt-6">Find teammates.</h3>
           <p class="text-gray-500 text-lg mt-2 max-w-xs mx-auto">
@@ -233,8 +367,9 @@
         </div>
 
         <!-- Card 2: Track tasks -->
-        <div class="group tilt" data-aos="fade-up" data-aos-delay="100">
-          <div class="tilt-inner bg-gray-100 rounded-3xl h-64 flex items-center justify-center group-hover:-translate-y-2 group-hover:shadow-2xl transition-transform shadow-md rounded-md-clip">
+        <a href="tasks.html" class="block group tilt cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+          <div
+            class="tilt-inner bg-gray-100 dark:bg-gray-800 rounded-3xl h-64 flex items-center justify-center group-hover:-translate-y-2 group-hover:shadow-2xl transition-transform shadow-md rounded-md-clip">
             <!-- image: kanban board (chosen) -->
             <img src="track.png" alt="Kanban board on screen" class="img-cover" />
           </div>
@@ -242,13 +377,16 @@
           <p class="text-gray-500 text-lg mt-2 max-w-xs mx-auto">
             Kanban boards, sprints, and deadlines – simple enough for student teams.
           </p>
-        </div>
+        </a>
 
         <!-- Card 3: Beginner Q&A -->
         <div class="group tilt" data-aos="fade-up" data-aos-delay="200">
-          <div class="tilt-inner bg-gray-100 rounded-3xl h-64 flex items-center justify-center group-hover:-translate-y-2 group-hover:shadow-2xl transition-transform shadow-md rounded-md-clip">
+          <div
+            class="tilt-inner bg-gray-100 dark:bg-gray-800 rounded-3xl h-64 flex items-center justify-center group-hover:-translate-y-2 group-hover:shadow-2xl transition-transform shadow-md rounded-md-clip">
             <!-- image: community Q&A (chosen) -->
-            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=3f1a7b" alt="Community Q&A discussion" class="img-cover" />
+            <img
+              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop"
+              alt="Community Q&A discussion" class="img-cover" />
           </div>
           <h3 class="text-2xl font-bold mt-6">Beginner Q&A.</h3>
           <p class="text-gray-500 text-lg mt-2 max-w-xs mx-auto">
@@ -272,10 +410,14 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-        <div class="border border-gray-200 rounded-2xl p-5 hover:shadow-lg hover:-translate-y-1 transition tilt" data-aos="fade-up">
+        <div
+          class="bg-gray-50/50 dark:bg-black border border-gray-200 dark:border-white/10 rounded-2xl p-5 hover:shadow-lg hover:-translate-y-1 transition tilt"
+          data-aos="fade-up">
           <div class="tilt-inner flex items-start gap-4">
-            <div class="w-20 h-20 rounded-md-clip overflow-hidden flex-shrink-0 bg-gray-50">
-              <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=9f3b2d" alt="web development workstation" class="img-cover" />
+            <div class="w-20 h-20 rounded-md-clip overflow-hidden flex-shrink-0 bg-gray-50 dark:bg-gray-800">
+              <img
+                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop"
+                alt="web development workstation" class="img-cover" />
             </div>
             <div>
               <p class="text-xs font-semibold text-gray-400 mb-1">TRACK</p>
@@ -285,10 +427,14 @@
           </div>
         </div>
 
-        <div class="border border-gray-200 rounded-2xl p-5 hover:shadow-lg hover:-translate-y-1 transition tilt" data-aos="fade-up" data-aos-delay="80">
+        <div
+          class="border border-gray-200 dark:border-gray-700 rounded-2xl p-5 hover:shadow-lg hover:-translate-y-1 transition tilt"
+          data-aos="fade-up" data-aos-delay="80">
           <div class="tilt-inner flex items-start gap-4">
-            <div class="w-20 h-20 rounded-md-clip overflow-hidden flex-shrink-0 bg-gray-50">
-              <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2b7a3a" alt="ai development" class="img-cover" />
+            <div class="w-20 h-20 rounded-md-clip overflow-hidden flex-shrink-0 bg-gray-50 dark:bg-gray-800">
+              <img
+                src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=800&auto=format&fit=crop"
+                alt="ai development" class="img-cover" />
             </div>
             <div>
               <p class="text-xs font-semibold text-gray-400 mb-1">TRACK</p>
@@ -298,10 +444,14 @@
           </div>
         </div>
 
-        <div class="border border-gray-200 rounded-2xl p-5 hover:shadow-lg hover:-translate-y-1 transition tilt" data-aos="fade-up" data-aos-delay="160">
+        <div
+          class="border border-gray-200 dark:border-gray-700 rounded-2xl p-5 hover:shadow-lg hover:-translate-y-1 transition tilt"
+          data-aos="fade-up" data-aos-delay="160">
           <div class="tilt-inner flex items-start gap-4">
-            <div class="w-20 h-20 rounded-md-clip overflow-hidden flex-shrink-0 bg-gray-50">
-              <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=7c1a1f" alt="mobile app design" class="img-cover" />
+            <div class="w-20 h-20 rounded-md-clip overflow-hidden flex-shrink-0 bg-gray-50 dark:bg-gray-800">
+              <img
+                src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=800&auto=format&fit=crop"
+                alt="mobile app design" class="img-cover" />
             </div>
             <div>
               <p class="text-xs font-semibold text-gray-400 mb-1">TRACK</p>
@@ -311,10 +461,14 @@
           </div>
         </div>
 
-        <div class="border border-gray-200 rounded-2xl p-5 hover:shadow-lg hover:-translate-y-1 transition tilt" data-aos="fade-up">
+        <div
+          class="border border-gray-200 dark:border-gray-700 rounded-2xl p-5 hover:shadow-lg hover:-translate-y-1 transition tilt"
+          data-aos="fade-up">
           <div class="tilt-inner flex items-start gap-4">
-            <div class="w-20 h-20 rounded-md-clip overflow-hidden flex-shrink-0 bg-gray-50">
-              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=4f6d8e" alt="iot hardware" class="img-cover" />
+            <div class="w-20 h-20 rounded-md-clip overflow-hidden flex-shrink-0 bg-gray-50 dark:bg-gray-800">
+              <img
+                src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop"
+                alt="iot hardware" class="img-cover" />
             </div>
             <div>
               <p class="text-xs font-semibold text-gray-400 mb-1">TRACK</p>
@@ -324,10 +478,14 @@
           </div>
         </div>
 
-        <div class="border border-gray-200 rounded-2xl p-5 hover:shadow-lg hover:-translate-y-1 transition tilt" data-aos="fade-up" data-aos-delay="80">
+        <div
+          class="border border-gray-200 dark:border-gray-700 rounded-2xl p-5 hover:shadow-lg hover:-translate-y-1 transition tilt"
+          data-aos="fade-up" data-aos-delay="80">
           <div class="tilt-inner flex items-start gap-4">
-            <div class="w-20 h-20 rounded-md-clip overflow-hidden flex-shrink-0 bg-gray-50">
-              <img src="https://images.unsplash.com/photo-1504805572947-34fad45aed93?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=mno" alt="cybersecurity" class="img-cover" />
+            <div class="w-20 h-20 rounded-md-clip overflow-hidden flex-shrink-0 bg-gray-50 dark:bg-gray-800">
+              <img
+                src="https://images.unsplash.com/photo-1504805572947-34fad45aed93?q=80&w=800&auto=format&fit=crop"
+                alt="cybersecurity" class="img-cover" />
             </div>
             <div>
               <p class="text-xs font-semibold text-gray-400 mb-1">TRACK</p>
@@ -337,10 +495,14 @@
           </div>
         </div>
 
-        <div class="border border-gray-200 rounded-2xl p-5 hover:shadow-lg hover:-translate-y-1 transition tilt" data-aos="fade-up" data-aos-delay="160">
+        <div
+          class="border border-gray-200 dark:border-gray-700 rounded-2xl p-5 hover:shadow-lg hover:-translate-y-1 transition tilt"
+          data-aos="fade-up" data-aos-delay="160">
           <div class="tilt-inner flex items-start gap-4">
-            <div class="w-20 h-20 rounded-md-clip overflow-hidden flex-shrink-0 bg-gray-50">
-              <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2c7e5a" alt="open source collaboration" class="img-cover" />
+            <div class="w-20 h-20 rounded-md-clip overflow-hidden flex-shrink-0 bg-gray-50 dark:bg-gray-800">
+              <img
+                src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=800&auto=format&fit=crop"
+                alt="open source collaboration" class="img-cover" />
             </div>
             <div>
               <p class="text-xs font-semibold text-gray-400 mb-1">TRACK</p>
@@ -356,37 +518,99 @@
 
   <!-- HOW IT WORKS -->
   <section class="mt-24 px-6 md:px-20">
-    <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl md:text-4xl font-extrabold mb-6" data-aos="fade-up">How CodeHub works.</h2>
-      <p class="text-gray-500 mb-10 max-w-2xl" data-aos="fade-up" data-aos-delay="80">
-        In three simple steps, go from idea to shipped project.
-      </p>
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      
+      <!-- Steps Text -->
+      <div>
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-6" data-aos="fade-up">How CodeHub works.</h2>
+        <p class="text-gray-500 mb-10 max-w-2xl" data-aos="fade-up" data-aos-delay="80">
+          In three simple steps, go from idea to shipped project.
+        </p>
 
-      <ol class="space-y-8">
-        <li class="flex gap-4 reveal-up" data-aos="fade-right">
-          <div class="flex-shrink-0 w-8 h-8 rounded-full bg-black text-white flex items-center justify-center text-sm font-semibold mt-1">1</div>
-          <div>
-            <h3 class="font-semibold text-lg">Create your profile.</h3>
-            <p class="text-gray-500 text-sm mt-1">Tell us your skills and what you want to build.</p>
-          </div>
-        </li>
+        <ol class="space-y-8">
+          <li class="flex gap-4 reveal-up" data-aos="fade-right">
+            <div
+              class="flex-shrink-0 w-8 h-8 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center text-sm font-semibold mt-1">
+              1</div>
+            <div>
+              <h3 class="font-semibold text-lg">Create your profile.</h3>
+              <p class="text-gray-500 text-sm mt-1">Tell us your skills and what you want to build.</p>
+            </div>
+          </li>
 
-        <li class="flex gap-4 reveal-up" data-aos="fade-right" data-aos-delay="80">
-          <div class="flex-shrink-0 w-8 h-8 rounded-full bg-black text-white flex items-center justify-center text-sm font-semibold mt-1">2</div>
-          <div>
-            <h3 class="font-semibold text-lg">Join or start a team.</h3>
-            <p class="text-gray-500 text-sm mt-1">Find open projects or create your own.</p>
-          </div>
-        </li>
+          <li class="flex gap-4 reveal-up" data-aos="fade-right" data-aos-delay="80">
+            <div
+              class="flex-shrink-0 w-8 h-8 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center text-sm font-semibold mt-1">
+              2</div>
+            <div>
+              <h3 class="font-semibold text-lg">Join or start a team.</h3>
+              <p class="text-gray-500 text-sm mt-1">Find open projects or create your own.</p>
+            </div>
+          </li>
 
-        <li class="flex gap-4 reveal-up" data-aos="fade-right" data-aos-delay="160">
-          <div class="flex-shrink-0 w-8 h-8 rounded-full bg-black text-white flex items-center justify-center text-sm font-semibold mt-1">3</div>
-          <div>
-            <h3 class="font-semibold text-lg">Ship and get noticed.</h3>
-            <p class="text-gray-500 text-sm mt-1">Share demos and get feedback from the community.</p>
+          <li class="flex gap-4 reveal-up" data-aos="fade-right" data-aos-delay="160">
+            <div
+              class="flex-shrink-0 w-8 h-8 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center text-sm font-semibold mt-1">
+              3</div>
+            <div>
+              <h3 class="font-semibold text-lg">Ship and get noticed.</h3>
+              <p class="text-gray-500 text-sm mt-1">Share demos and get feedback from the community.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Visual Card -->
+      <div class="relative w-full aspect-square md:aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl tilt border border-gray-100 dark:border-gray-800" data-aos="fade-left">
+        <div class="tilt-inner w-full h-full bg-black dark:bg-black p-6 flex flex-col justify-end relative">
+          <!-- Abstract code visual -->
+          <div class="absolute inset-0 p-6 opactiy-90 font-mono text-[10px] sm:text-xs text-gray-500/30 overflow-hidden select-none pointer-events-none">
+            <p>import { useState, useEffect } from 'react';</p>
+            <p>import { supabase } from '@/lib/supabase';</p>
+            <br>
+            <p>export default function Workspace() {</p>
+            <p class="pl-4">const [tasks, setTasks] = useState([]);</p>
+            <p class="pl-4">const [team, setTeam] = useState(['Asha', 'Rahul']);</p>
+            <br>
+            <p class="pl-4">useEffect(() => {</p>
+            <p class="pl-8">supabase.from('projects').on('INSERT', payload => {</p>
+            <p class="pl-12">console.log('New commit received', payload);</p>
+            <p class="pl-12 ml-4 mt-2 mb-2 w-32 h-2 bg-indigo-500 rounded-full animate-pulse"></p>
+            <p class="pl-8">}).subscribe();</p>
+            <p class="pl-4">}, []);</p>
+            <br>
+            <p class="pl-4">return (</p>
+            <p class="pl-8">&lt;div className="kanban-board"&gt;</p>
+            <p class="pl-12">&lt;Team members={team} /&gt;</p>
+            <p class="pl-12">&lt;TaskList data={tasks} /&gt;</p>
+            <p class="pl-8">&lt;/div&gt;</p>
+            <p class="pl-4">)</p>
+            <p>}</p>
+            <p class="mt-4 opacity-50">/* System ready... */</p>
+            <p class="opacity-50">/* Waiting for connections... */</p>
           </div>
-        </li>
-      </ol>
+          
+          <!-- Foreground UI card -->
+          <div class="relative z-10 bg-white dark:bg-black p-5 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-800 ml-auto w-4/5 md:w-3/4 hover:-translate-y-2 transition-transform duration-300">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center shrink-0">
+                <span class="text-indigo-600 dark:text-indigo-400 font-bold">🚀</span>
+              </div>
+              <div>
+                <p class="font-semibold text-sm">Project deployed!</p>
+                <p class="text-xs text-gray-500">Live on production</p>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <div class="w-full h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
+                <div class="w-3/4 h-full bg-green-500 rounded-full"></div>
+              </div>
+              <p class="text-xs text-right text-green-500 font-medium">Tests passed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -403,11 +627,8 @@
         <!-- GitHub Copilot News -->
         <div class="flex items-center space-x-6 reveal-up" data-aos="fade-up">
           <div class="w-24 h-24 rounded-2xl overflow-hidden flex-shrink-0 shadow-md">
-            <img 
-              src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=600&auto=format&fit=crop"
-              alt="Copilot dark coding"
-              class="w-full h-full object-cover"
-            />
+            <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=600&auto=format&fit=crop"
+              alt="Copilot dark coding" class="w-full h-full object-cover" />
           </div>
           <div>
             <h3 class="text-lg md:text-xl font-semibold">GitHub Launches Copilot Workspace</h3>
@@ -418,11 +639,9 @@
         <!-- Python 3.13 -->
         <div class="flex items-center space-x-6 reveal-up" data-aos="fade-up" data-aos-delay="80">
           <div class="w-24 h-24 rounded-2xl overflow-hidden flex-shrink-0 shadow-md bg-[#111]">
-            <img 
-              src="https://raw.githubusercontent.com/PKief/vscode-material-icon-theme/main/icons/python-dark.svg"
-              alt="Python Dark Logo"
-              class="w-full h-full object-contain p-3"
-            />
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg"
+              alt="Python Dark Logo" class="w-full h-full object-contain p-3" />
           </div>
           <div>
             <h3 class="text-lg md:text-xl font-semibold">Python 3.13 Beta Released</h3>
@@ -433,11 +652,8 @@
         <!-- Stack Overflow AI -->
         <div class="flex items-center space-x-6 reveal-up" data-aos="fade-up" data-aos-delay="160">
           <div class="w-24 h-24 rounded-2xl overflow-hidden flex-shrink-0 shadow-md bg-[#111]">
-            <img 
-              src="https://raw.githubusercontent.com/PKief/vscode-material-icon-theme/main/icons/stackoverflow-dark.svg"
-              alt="StackOverflow Dark Logo"
-              class="w-full h-full object-contain p-3"
-            />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Stack_Overflow_icon.svg"
+              alt="StackOverflow Dark Logo" class="w-full h-full object-contain p-3" />
           </div>
           <div>
             <h3 class="text-lg md:text-xl font-semibold">Stack Overflow Adds Live AI Help</h3>
@@ -460,37 +676,52 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="border border-gray-200 rounded-2xl p-5 shadow-sm hover:shadow-lg transition reveal-up" data-aos="fade-up">
+        <div
+          class="bg-gray-50/50 dark:bg-black border border-gray-200 dark:border-white/10 rounded-2xl p-5 shadow-sm hover:shadow-lg transition reveal-up"
+          data-aos="fade-up">
           <div class="flex items-center gap-4">
             <div class="w-12 h-12 rounded-full overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop&ixlib=rb-4.0.3&s=aaa" alt="Aarav" class="img-cover" />
+              <img
+                src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=400&auto=format&fit=crop"
+                alt="Aarav" class="img-cover" />
             </div>
             <div>
-              <p class="text-gray-600 text-sm">“We shipped our full-stack app in 6 weeks. The task board kept us focused.”</p>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">“We shipped our full-stack app in 6 weeks. The task
+                board kept us focused.”</p>
               <p class="mt-4 text-sm font-semibold">Aarav • 3rd year CSE</p>
             </div>
           </div>
         </div>
 
-        <div class="border border-gray-200 rounded-2xl p-5 shadow-sm hover:shadow-lg transition reveal-up" data-aos="fade-up" data-aos-delay="80">
+        <div
+          class="border border-gray-200 dark:border-gray-700 rounded-2xl p-5 shadow-sm hover:shadow-lg transition reveal-up"
+          data-aos="fade-up" data-aos-delay="80">
           <div class="flex items-center gap-4">
             <div class="w-12 h-12 rounded-full overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1545996124-1b0c1f3c6c8a?q=80&w=200&auto=format&fit=crop&ixlib=rb-4.0.3&s=bbb" alt="Sara" class="img-cover" />
+              <img
+                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=400&auto=format&fit=crop"
+                alt="Sara" class="img-cover" />
             </div>
             <div>
-              <p class="text-gray-600 text-sm">“AI/ML track gave us real structure. Feedback system is gold.”</p>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">“AI/ML track gave us real structure. Feedback system
+                is gold.”</p>
               <p class="mt-4 text-sm font-semibold">Sara • AI Enthusiast</p>
             </div>
           </div>
         </div>
 
-        <div class="border border-gray-200 rounded-2xl p-5 shadow-sm hover:shadow-lg transition reveal-up" data-aos="fade-up" data-aos-delay="160">
+        <div
+          class="border border-gray-200 dark:border-gray-700 rounded-2xl p-5 shadow-sm hover:shadow-lg transition reveal-up"
+          data-aos="fade-up" data-aos-delay="160">
           <div class="flex items-center gap-4">
             <div class="w-12 h-12 rounded-full overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=200&auto=format&fit=crop&ixlib=rb-4.0.3&s=ccc" alt="Rahul & Priya" class="img-cover" />
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format&fit=crop"
+                alt="Rahul & Priya" class="img-cover" />
             </div>
             <div>
-              <p class="text-gray-600 text-sm">“We met on CodeHub and turned our hackathon project into a startup.”</p>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">“We met on CodeHub and turned our hackathon project
+                into a startup.”</p>
               <p class="mt-4 text-sm font-semibold">Rahul & Priya</p>
             </div>
           </div>
@@ -509,28 +740,30 @@
         <p class="text-gray-500 text-lg mt-2">Common questions about the platform.</p>
 
         <div class="mt-10 space-y-4 max-w-xl">
-          <details class="bg-gray-100 rounded-2xl p-5 cursor-pointer hover:shadow-md">
-            <summary class="flex items-center text-lg font-semibold">
-              <span class="mr-3 text-2xl font-bold">+</span>How does the chat system work?
+          <details class="group bg-gray-50 dark:bg-black border border-gray-100 dark:border-white/10 rounded-2xl p-5 cursor-pointer hover:shadow-md transition-all duration-300">
+            <summary class="flex items-center text-lg font-semibold list-none">
+              <span class="mr-3 text-2xl font-bold group-open:rotate-45 transition-transform duration-300">+</span>How does the chat system work?
             </summary>
-            <p class="text-gray-600 mt-4 pl-9 text-sm">
-              Topic-based rooms like Web Dev, AI, App Dev, IoT.
+            <p class="text-gray-600 dark:text-gray-400 mt-4 pl-9 text-sm leading-relaxed">
+              Topic-based rooms like Web Dev, AI, App Dev, IoT. Real-time collaboration with fellow developers.
             </p>
           </details>
 
-          <details class="bg-gray-100 rounded-2xl p-5 cursor-pointer hover:shadow-md">
-            <summary class="flex items-center text-lg font-semibold">
-              <span class="mr-3 text-2xl font-bold">+</span>How do I build reputation?
+          <details class="group bg-gray-50 dark:bg-black border border-gray-100 dark:border-white/10 rounded-2xl p-5 cursor-pointer hover:shadow-md transition-all duration-300">
+            <summary class="flex items-center text-lg font-semibold list-none">
+              <span class="mr-3 text-2xl font-bold group-open:rotate-45 transition-transform duration-300">+</span>How do I build reputation?
             </summary>
-            <p class="text-gray-600 mt-4 pl-9 text-sm">Answer questions, maintain streaks, ship projects.</p>
+            <p class="text-gray-600 dark:text-gray-400 mt-4 pl-9 text-sm leading-relaxed">
+              Answer questions, maintain streaks, and ship verified projects to earn badges and climb the leaderboards.
+            </p>
           </details>
 
-          <details class="bg-gray-100 rounded-2xl p-5 cursor-pointer hover:shadow-md">
-            <summary class="flex items-center text-lg font-semibold">
-              <span class="mr-3 text-2xl font-bold">+</span>Is CodeHub free?
+          <details class="group bg-gray-50 dark:bg-black border border-gray-100 dark:border-white/10 rounded-2xl p-5 cursor-pointer hover:shadow-md transition-all duration-300">
+            <summary class="flex items-center text-lg font-semibold list-none">
+              <span class="mr-3 text-2xl font-bold group-open:rotate-45 transition-transform duration-300">+</span>Is CodeHub free?
             </summary>
-            <p class="text-gray-600 mt-4 pl-9 text-sm">
-              Yes — all core features are free for students.
+            <p class="text-gray-600 dark:text-gray-400 mt-4 pl-9 text-sm leading-relaxed">
+              Yes — all core collaboration features are completely free for students and developers worldwide.
             </p>
           </details>
         </div>
@@ -538,7 +771,7 @@
 
       <!-- CTA -->
       <div class="flex flex-col justify-center" data-aos="fade-left">
-        <div class="rounded-3xl border border-gray-200 px-8 py-10 shadow-sm">
+        <div class="rounded-3xl border border-gray-200 dark:border-gray-700 px-8 py-10 shadow-sm">
 
           <p class="text-xs font-semibold tracking-[0.25em] text-gray-400 uppercase mb-3">
             START IN MINUTES
@@ -555,19 +788,14 @@
           <div class="mt-8 flex flex-col sm:flex-row gap-4">
 
             <!-- CONNECTED TO SIGN-IN PAGE -->
-            <a
-              href="signin.html"
-              class="bg-black text-white px-7 py-3 rounded-full font-semibold text-sm md:text-base
-                     hover:scale-110 active:scale-95 hover:shadow-xl transition-transform shadow-md btn-pop"
-            >
+            <a href="signin.html" class="bg-black text-white dark:bg-black dark:text-white dark:border dark:border-gray-800 px-7 py-3 rounded-full font-semibold text-sm md:text-base
+                     hover:scale-110 active:scale-95 hover:shadow-xl transition-transform shadow-md btn-pop">
               Create Workspace
               <span class="btn-ripple"></span>
             </a>
 
-            <button
-              class="border border-gray-300 text-gray-800 px-7 py-3 rounded-full font-semibold text-sm md:text-base
-                     hover:bg-gray-100 transition btn-pop"
-            >
+            <button class="border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 px-7 py-3 rounded-full font-semibold text-sm md:text-base
+                     hover:bg-gray-100 dark:hover:bg-gray-800 transition btn-pop">
               Browse Public Projects
               <span class="btn-ripple"></span>
             </button>
@@ -580,7 +808,7 @@
   </section>
 
   <!-- FOOTER -->
-  <footer class="bg-gray-100 py-12 w-full" data-aos="fade-up">
+  <footer class="bg-gray-50 dark:bg-black py-16 w-full mt-24 border-t border-gray-100 dark:border-white/10" data-aos="fade-up">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-10 px-8 md:px-20 max-w-7xl mx-auto">
 
       <div>
@@ -592,7 +820,7 @@
 
       <div>
         <h3 class="text-lg font-semibold mb-4">Explore</h3>
-        <ul class="space-y-2 text-gray-600 text-sm">
+        <ul class="space-y-2 text-gray-600 dark:text-gray-400 text-sm">
           <li><a href="#community" class="hover:text-black">Community</a></li>
           <li><a href="#questions" class="hover:text-black">Questions</a></li>
           <li><a href="#projects" class="hover:text-black">Projects</a></li>
@@ -602,8 +830,9 @@
 
       <div>
         <h3 class="text-lg font-semibold mb-4">Connect</h3>
-        <ul class="space-y-2 text-gray-600 text-sm">
-          <li><a href="https://www.instagram.com/accounts/login/" target="_blank" class="hover:text-black">Instagram</a></li>
+        <ul class="space-y-2 text-gray-600 dark:text-gray-400 text-sm">
+          <li><a href="https://www.instagram.com/accounts/login/" target="_blank" class="hover:text-black">Instagram</a>
+          </li>
           <li><a href="https://www.linkedin.com/login" target="_blank" class="hover:text-black">LinkedIn</a></li>
           <li><a href="https://github.com/login" target="_blank" class="hover:text-black">GitHub</a></li>
           <li><a href="mailto:yourname@gmail.com" class="hover:text-black">Contact Us</a></li>
@@ -612,7 +841,7 @@
 
     </div>
 
-    <div class="border-t border-gray-300 mt-8 pt-4 text-center text-gray-500 text-xs md:text-sm">
+    <div class="border-t border-gray-300 dark:border-gray-700 mt-8 pt-4 text-center text-gray-500 text-xs md:text-sm">
       © 2024 CodeHub®. All rights reserved.
     </div>
   </footer>
@@ -631,20 +860,20 @@
     // --------------------------
     // Utility: reveal elements when in viewport (for elements not handled by AOS)
     // --------------------------
-    (function revealOnScroll(){
-      const io = new IntersectionObserver((entries)=>{
-        entries.forEach(e=>{
-          if(e.isIntersecting){
+    (function revealOnScroll() {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
             e.target.classList.add('in-view');
             // if count element, start count
-            if(e.target.querySelectorAll) {
+            if (e.target.querySelectorAll) {
               const counts = e.target.querySelectorAll('.count');
               counts.forEach(startCount);
             }
             io.unobserve(e.target);
           }
         });
-      }, {threshold: 0.12});
+      }, { threshold: 0.12 });
 
       document.querySelectorAll('.reveal-up').forEach(el => io.observe(el));
     })();
@@ -671,43 +900,43 @@
         }
       }, stepTime);
     }
-    function formatNumber(n){
+    function formatNumber(n) {
       return n.toLocaleString('en-IN');
     }
 
     // --------------------------
     // Parallax mouse move for hero (subtle)
     // --------------------------
-    (function heroParallax(){
+    (function heroParallax() {
       const hero = document.getElementById('heroSection');
-      if(!hero) return;
+      if (!hero) return;
       const layers = hero.querySelectorAll('.parallax-layer');
-      hero.addEventListener('mousemove', (e)=>{
+      hero.addEventListener('mousemove', (e) => {
         const rect = hero.getBoundingClientRect();
-        const cx = rect.left + rect.width/2;
-        const cy = rect.top + rect.height/2;
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
         const dx = (e.clientX - cx) / rect.width;
         const dy = (e.clientY - cy) / rect.height;
-        layers.forEach(layer=>{
+        layers.forEach(layer => {
           const speed = parseFloat(layer.getAttribute('data-speed') || 0.04);
           const tx = dx * 12 * speed * -1;
           const ty = dy * 18 * speed * -1;
           layer.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
         });
       });
-      hero.addEventListener('mouseleave', ()=>{
-        layers.forEach(layer=> layer.style.transform = '');
+      hero.addEventListener('mouseleave', () => {
+        layers.forEach(layer => layer.style.transform = '');
       });
     })();
 
     // --------------------------
     // Tiny tilt effect for .tilt elements
     // --------------------------
-    (function cardTilt(){
+    (function cardTilt() {
       const tilts = document.querySelectorAll('.tilt');
-      tilts.forEach(card=>{
+      tilts.forEach(card => {
         const inner = card.querySelector('.tilt-inner') || card;
-        card.addEventListener('mousemove', (e)=>{
+        card.addEventListener('mousemove', (e) => {
           const rect = card.getBoundingClientRect();
           const x = (e.clientX - rect.left) / rect.width;
           const y = (e.clientY - rect.top) / rect.height;
@@ -715,18 +944,18 @@
           const ry = (x - 0.5) * -8; // rotateY
           inner.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateZ(4px)`;
         });
-        card.addEventListener('mouseleave', ()=> inner.style.transform = `rotateX(0deg) rotateY(0deg) translateZ(0px)`);
+        card.addEventListener('mouseleave', () => inner.style.transform = `rotateX(0deg) rotateY(0deg) translateZ(0px)`);
       });
     })();
 
     // --------------------------
     // Button ripple on click
     // --------------------------
-    (function btnRipples(){
-      document.querySelectorAll('.btn-pop').forEach(btn=>{
-        btn.addEventListener('pointerdown', (e)=>{
+    (function btnRipples() {
+      document.querySelectorAll('.btn-pop').forEach(btn => {
+        btn.addEventListener('pointerdown', (e) => {
           const r = btn.querySelector('.btn-ripple');
-          if(!r) return;
+          if (!r) return;
           const rect = btn.getBoundingClientRect();
           const left = e.clientX - rect.left;
           const top = e.clientY - rect.top;
@@ -734,7 +963,7 @@
           r.style.top = top + 'px';
           r.style.transform = 'translate(-50%,-50%) scale(6)';
           r.style.opacity = '0.12';
-          setTimeout(()=>{ r.style.transform = 'translate(-50%,-50%) scale(0.2)'; r.style.opacity = '0'; }, 420);
+          setTimeout(() => { r.style.transform = 'translate(-50%,-50%) scale(0.2)'; r.style.opacity = '0'; }, 420);
         });
       });
     })();
@@ -742,55 +971,55 @@
     // --------------------------
     // Cursor small ripple on click (global)
     // --------------------------
-    (function cursorRipple(){
+    (function cursorRipple() {
       const ripple = document.createElement('div');
       ripple.className = 'cursor-ripple';
       document.body.appendChild(ripple);
 
-      document.addEventListener('pointerdown', (e)=>{
+      document.addEventListener('pointerdown', (e) => {
         ripple.style.left = e.clientX + 'px';
         ripple.style.top = e.clientY + 'px';
         ripple.style.transform = 'translate(-50%,-50%) scale(6)';
         ripple.style.opacity = '0.12';
-        setTimeout(()=>{ ripple.style.transform = 'translate(-50%,-50%) scale(0.2)'; ripple.style.opacity = '0'; }, 420);
+        setTimeout(() => { ripple.style.transform = 'translate(-50%,-50%) scale(0.2)'; ripple.style.opacity = '0'; }, 420);
       });
     })();
 
     // --------------------------
     // Nav sticky style toggle on scroll
     // --------------------------
-    (function stickyNav(){
+    (function stickyNav() {
       const nav = document.getElementById('mainNav');
       let last = window.scrollY;
-      window.addEventListener('scroll', ()=>{
-        if(window.scrollY > 24){
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 24) {
           nav.classList.add('sticky-scrolled');
         } else {
           nav.classList.remove('sticky-scrolled');
         }
         last = window.scrollY;
-      }, {passive: true});
+      }, { passive: true });
     })();
 
     // --------------------------
     // Small entrance for elements that AOS doesn't pick
     // --------------------------
-    (function fallbackReveal(){
+    (function fallbackReveal() {
       const els = document.querySelectorAll('.reveal-up');
-      els.forEach(el=>{
-        if(el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in-view');
+      els.forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in-view');
       });
       // also, if previously mounted counts exist, start them
-      document.querySelectorAll('.count').forEach(el=>{
+      document.querySelectorAll('.count').forEach(el => {
         const parent = el.closest('.reveal-up');
-        if(parent && parent.classList.contains('in-view')) startCount(el);
+        if (parent && parent.classList.contains('in-view')) startCount(el);
       });
     })();
 
     // --------------------------
     // Accessibility: keyboard visible focus for interactive elements
     // --------------------------
-    (function keyboardFocusOutline(){
+    (function keyboardFocusOutline() {
       function handleFirstTab(e) {
         if (e.key === 'Tab') {
           document.body.classList.add('show-focus-outline');
@@ -800,7 +1029,43 @@
       window.addEventListener('keydown', handleFirstTab);
     })();
 
+
+    // --------------------------
+    // Dark Mode Toggle
+    // --------------------------
+    (function darkModeToggle() {
+      const themeIcon = document.getElementById('themeIcon');
+      const toggleBtn = document.getElementById('darkModeToggle');
+      if (!toggleBtn) return;
+
+      const setDarkMode = (isDark) => {
+        if (isDark) {
+          document.documentElement.classList.add('dark');
+          localStorage.theme = 'dark';
+          // Sun icon
+          if (themeIcon) themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />';
+        } else {
+          document.documentElement.classList.remove('dark');
+          localStorage.theme = 'light';
+          // Moon icon
+          if (themeIcon) themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />';
+        }
+      };
+
+      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        setDarkMode(true);
+      } else {
+        setDarkMode(false);
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        const isCurrentlyDark = document.documentElement.classList.contains('dark');
+        setDarkMode(!isCurrentlyDark);
+      });
+    })();
+
   </script>
 
 </body>
+
 </html>

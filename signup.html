@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -7,36 +8,96 @@
 
   <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
 
   <!-- AOS -->
-  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
 
   <style>
-    html { scroll-behavior: smooth; }
-    body { -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
-    .focus-outline:focus { outline: 3px solid rgba(94,147,255,0.12); outline-offset: 4px; }
-    .btn-pop:active { transform: scale(0.98); }
-    .social-btn { transition: transform 180ms cubic-bezier(.2,.9,.3,1), box-shadow 180ms ease; }
-    .social-btn:active { transform: translateY(1px) scale(0.995); }
-    .tag { display:inline-flex; align-items:center; gap:.5rem; padding:.25rem .5rem; border-radius:999px; background:#f3f4f6; font-size:.85rem; }
-    .pw-strength { height:6px; border-radius:999px; background:#e6e6e6; overflow:hidden; }
-    .pw-strength > i { display:block; height:100%; width:0%; background:linear-gradient(90deg,#f97316,#10b981); transition:width 280ms ease; }
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .focus-outline:focus {
+      outline: 3px solid rgba(94, 147, 255, 0.12);
+      outline-offset: 4px;
+    }
+
+    .btn-pop:active {
+      transform: scale(0.98);
+    }
+
+    .social-btn {
+      transition: transform 180ms cubic-bezier(.2, .9, .3, 1), box-shadow 180ms ease;
+    }
+
+    .social-btn:active {
+      transform: translateY(1px) scale(0.995);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .25rem .5rem;
+      border-radius: 999px;
+      background: #f3f4f6;
+      font-size: .85rem;
+    }
+
+    .pw-strength {
+      height: 6px;
+      border-radius: 999px;
+      background: #e6e6e6;
+      overflow: hidden;
+    }
+
+    .pw-strength>i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f97316, #10b981);
+      transition: width 280ms ease;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      * { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
+      * {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+      }
     }
   </style>
 </head>
-<body class="bg-white text-black font-sans">
+
+<body class="bg-white dark:bg-black text-black dark:text-white font-sans transition-colors duration-300">
 
   <header class="max-w-5xl mx-auto px-6 py-6">
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-3">
         <h1 class="text-xl font-semibold">CodeHub®</h1>
       </div>
-      <nav class="space-x-3 text-sm">
-        <a href="landing_page.html" class="text-gray-600 hover:text-black">Back to home</a>
-        <a href="signin.html" class="text-gray-600 hover:text-black">Sign in</a>
-      </nav>
+      <div class="flex items-center space-x-4"><button id="darkModeToggle"
+          class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus:outline-none"
+          aria-label="Toggle Dark Mode">
+          <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-800 dark:text-gray-200"
+            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+        <nav class="flex items-center space-x-3 text-sm">
+          <a href="landing_page.html" class="text-gray-600 dark:text-gray-300 hover:text-black dark:text-white">Back to
+            home</a>
+          <a href="signin.html" class="text-gray-600 dark:text-gray-300 hover:text-black dark:text-white">Sign in</a>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -44,77 +105,106 @@
     <div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
 
       <!-- Left: Brand + benefits -->
-      <div class="hidden md:flex flex-col gap-6 p-8 rounded-3xl bg-gradient-to-b from-white to-gray-50 border border-gray-100 shadow-sm" data-aos="fade-right">
+      <div
+        class="hidden md:flex flex-col gap-6 p-8 rounded-3xl bg-white dark:bg-black border border-gray-100 dark:border-gray-800 shadow-sm"
+        data-aos="fade-right">
         <div>
           <h2 class="text-3xl font-extrabold">Welcome to CodeHub</h2>
-          <p class="text-gray-500 mt-2">Create your account to join projects, ask questions, and collaborate with developers across campuses.</p>
+          <p class="text-gray-500 dark:text-gray-400 mt-2">Create your account to join projects, ask questions, and
+            collaborate with developers across campuses.</p>
         </div>
 
         <div class="mt-4">
-          <ul class="space-y-3 text-gray-600">
+          <ul class="space-y-3 text-gray-600 dark:text-gray-300">
             <li class="flex items-start gap-3">
-              <div class="w-8 h-8 bg-black rounded-full flex items-center justify-center text-white text-sm font-semibold">✓</div>
+              <div
+                class="w-8 h-8 bg-black dark:bg-white rounded-full flex items-center justify-center text-white dark:text-black text-sm font-semibold">
+                ✓</div>
               <div>
                 <div class="font-semibold">Find collaborators</div>
-                <div class="text-xs text-gray-500">Match with people building similar projects.</div>
+                <div class="text-xs text-gray-500 dark:text-gray-400">Match with people building similar projects.</div>
               </div>
             </li>
 
             <li class="flex items-start gap-3">
-              <div class="w-8 h-8 bg-black rounded-full flex items-center justify-center text-white text-sm font-semibold">✓</div>
+              <div
+                class="w-8 h-8 bg-black dark:bg-white rounded-full flex items-center justify-center text-white dark:text-black text-sm font-semibold">
+                ✓</div>
               <div>
                 <div class="font-semibold">Ship projects</div>
-                <div class="text-xs text-gray-500">Kanban boards, repos, demos — all in one place.</div>
+                <div class="text-xs text-gray-500 dark:text-gray-400">Kanban boards, repos, demos — all in one place.
+                </div>
               </div>
             </li>
 
             <li class="flex items-start gap-3">
-              <div class="w-8 h-8 bg-black rounded-full flex items-center justify-center text-white text-sm font-semibold">✓</div>
+              <div
+                class="w-8 h-8 bg-black dark:bg-white rounded-full flex items-center justify-center text-white dark:text-black text-sm font-semibold">
+                ✓</div>
               <div>
                 <div class="font-semibold">Learn together</div>
-                <div class="text-xs text-gray-500">Beginner-friendly Q&A and mentorship.</div>
+                <div class="text-xs text-gray-500 dark:text-gray-400">Beginner-friendly Q&A and mentorship.</div>
               </div>
             </li>
           </ul>
         </div>
 
-        <div class="mt-auto text-xs text-gray-400">
-          <p>Already have an account? <a href="signin.html" class="text-black font-semibold">Sign in</a></p>
+        <div class="mt-auto text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400">
+          <p>Already have an account? <a href="signin.html" class="text-black dark:text-white font-semibold">Sign in</a>
+          </p>
         </div>
       </div>
 
       <!-- Right: Signup form -->
-      <div class="p-8 rounded-3xl border border-gray-100 shadow-lg bg-white" data-aos="fade-left">
+      <div class="p-8 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-lg bg-white dark:bg-black"
+        data-aos="fade-left">
         <form id="signupForm" class="space-y-6" novalidate>
 
           <div>
             <h3 class="text-2xl font-extrabold">Create your account</h3>
-            <p class="text-sm text-gray-500 mt-1">A few details and you're ready to start building.</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">A few details and you're ready to start building.
+            </p>
           </div>
 
           <!-- Social sign-up -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <a href="https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fmail.google.com%2Fmail%2F&dsh=S1025476925%3A1764324082620896&ifkv=ARESoU0dBPgKOLq7k3Ue_sxpYs6B1o2rxFP6eKVBAQSAnotBwiEf5rw5YPzfbVvGC_6aOHkiygK0bg&rip=1&sacu=1&service=mail&flowName=GlifWebSignIn&flowEntry=ServiceLogin" class="social-btn flex items-center justify-center gap-3 border border-gray-200 rounded-lg px-3 py-2 text-sm focus-outline" aria-label="Sign up with Google">
+            <a href="https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fmail.google.com%2Fmail%2F&dsh=S1025476925%3A1764324082620896&ifkv=ARESoU0dBPgKOLq7k3Ue_sxpYs6B1o2rxFP6eKVBAQSAnotBwiEf5rw5YPzfbVvGC_6aOHkiygK0bg&rip=1&sacu=1&service=mail&flowName=GlifWebSignIn&flowEntry=ServiceLogin"
+              class="social-btn flex items-center justify-center gap-3 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm focus-outline"
+              aria-label="Sign up with Google">
               <!-- Google svg -->
-              <svg width="18" height="18" viewBox="0 0 533.5 544.3" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
-                <path d="M533.5 278.4c0-17.8-1.4-35-4-51.6H272v97.8h147.4c-6.3 34-25.3 62.8-54 82v68h87.1c50.9-46.9 80-115.7 80-196.2z" fill="#4285F4"/>
-                <path d="M272 544.3c73.7 0 135.6-24.6 180.8-66.8l-87.1-68c-24.2 16.2-55 25.8-93.7 25.8-72 0-133-48.6-154.8-113.9h-91.8v71.6C85.1 477.2 168.9 544.3 272 544.3z" fill="#34A853"/>
-                <path d="M117.2 327.6c-10.5-31.6-10.5-65.7 0-97.3V158.7H25.3c-44.1 88.8-44.1 192.7 0 281.5l91.9-112.6z" fill="#FBBC05"/>
-                <path d="M272 107.7c39.9 0 75.9 13.7 104.2 40.5l78.1-78.1C407.7 24.6 345.8 0 272 0 168.9 0 85.1 67.1 25.3 158.7l91.9 71.6C139 156.3 200 107.7 272 107.7z" fill="#EA4335"/>
+              <svg width="18" height="18" viewBox="0 0 533.5 544.3" fill="none" xmlns="http://www.w3.org/2000/svg"
+                aria-hidden>
+                <path
+                  d="M533.5 278.4c0-17.8-1.4-35-4-51.6H272v97.8h147.4c-6.3 34-25.3 62.8-54 82v68h87.1c50.9-46.9 80-115.7 80-196.2z"
+                  fill="#4285F4" />
+                <path
+                  d="M272 544.3c73.7 0 135.6-24.6 180.8-66.8l-87.1-68c-24.2 16.2-55 25.8-93.7 25.8-72 0-133-48.6-154.8-113.9h-91.8v71.6C85.1 477.2 168.9 544.3 272 544.3z"
+                  fill="#34A853" />
+                <path d="M117.2 327.6c-10.5-31.6-10.5-65.7 0-97.3V158.7H25.3c-44.1 88.8-44.1 192.7 0 281.5l91.9-112.6z"
+                  fill="#FBBC05" />
+                <path
+                  d="M272 107.7c39.9 0 75.9 13.7 104.2 40.5l78.1-78.1C407.7 24.6 345.8 0 272 0 168.9 0 85.1 67.1 25.3 158.7l91.9 71.6C139 156.3 200 107.7 272 107.7z"
+                  fill="#EA4335" />
               </svg>
               Google
             </a>
 
-            <a href="https://github.com/login" class="social-btn flex items-center justify-center gap-3 border border-gray-200 rounded-lg px-3 py-2 text-sm focus-outline" aria-label="Sign up with GitHub">
+            <a href="https://github.com/login"
+              class="social-btn flex items-center justify-center gap-3 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm focus-outline"
+              aria-label="Sign up with GitHub">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-                <path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.95 3.2 9.14 7.64 10.62.56.1.76-.24.76-.54 0-.27-.01-.99-.01-1.94-3.11.68-3.77-1.5-3.77-1.5-.5-1.27-1.22-1.61-1.22-1.61-.99-.68.08-.66.08-.66 1.1.08 1.68 1.13 1.68 1.13.97 1.66 2.53 1.18 3.15.9.1-.7.38-1.18.69-1.45-2.48-.28-5.09-1.24-5.09-5.51 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.45.11-3.02 0 0 .95-.3 3.11 1.15a10.8 10.8 0 0 1 2.83-.38c.96 0 1.93.13 2.83.38 2.16-1.45 3.11-1.15 3.11-1.15.62 1.57.24 2.73.12 3.02.72.78 1.15 1.78 1.15 3 0 4.28-2.61 5.23-5.1 5.51.39.34.74 1.02.74 2.06 0 1.49-.01 2.69-.01 3.05 0 .3.2.64.77.53C20.05 20.88 23.25 16.69 23.25 11.75 23.25 5.48 18.27.5 12 .5z"/>
+                <path
+                  d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.95 3.2 9.14 7.64 10.62.56.1.76-.24.76-.54 0-.27-.01-.99-.01-1.94-3.11.68-3.77-1.5-3.77-1.5-.5-1.27-1.22-1.61-1.22-1.61-.99-.68.08-.66.08-.66 1.1.08 1.68 1.13 1.68 1.13.97 1.66 2.53 1.18 3.15.9.1-.7.38-1.18.69-1.45-2.48-.28-5.09-1.24-5.09-5.51 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.45.11-3.02 0 0 .95-.3 3.11 1.15a10.8 10.8 0 0 1 2.83-.38c.96 0 1.93.13 2.83.38 2.16-1.45 3.11-1.15 3.11-1.15.62 1.57.24 2.73.12 3.02.72.78 1.15 1.78 1.15 3 0 4.28-2.61 5.23-5.1 5.51.39.34.74 1.02.74 2.06 0 1.49-.01 2.69-.01 3.05 0 .3.2.64.77.53C20.05 20.88 23.25 16.69 23.25 11.75 23.25 5.48 18.27.5 12 .5z" />
               </svg>
               GitHub
             </a>
 
-            <a href="https://www.linkedin.com/login?fromSignIn=true&session_redirect=https%3A%2F%2Fwww.linkedin.com%2Fjobs&trk=guest_homepage-jobseeker_nav-header-signin" class="social-btn flex items-center justify-center gap-3 border border-gray-200 rounded-lg px-3 py-2 text-sm focus-outline" aria-label="Sign up with LinkedIn">
+            <a href="https://www.linkedin.com/login?fromSignIn=true&session_redirect=https%3A%2F%2Fwww.linkedin.com%2Fjobs&trk=guest_homepage-jobseeker_nav-header-signin"
+              class="social-btn flex items-center justify-center gap-3 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm focus-outline"
+              aria-label="Sign up with LinkedIn">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-                <path d="M4.98 3.5C4.98 4.88 3.89 6 2.5 6 1.12 6 0 4.88 0 3.5 0 2.12 1.12 1 2.5 1c1.39 0 2.48 1.12 2.48 2.5zM0 8.99h5v14H0v-14zM7.5 8.99h4.8v2h.1c.7-1.3 2.4-2.7 4.9-2.7 5.3 0 6.3 3.5 6.3 8v6.7h-5v-5.9c0-1.4 0-3.2-1.9-3.2-1.9 0-2.2 1.5-2.2 3v6.1h-5v-14z"/>
+                <path
+                  d="M4.98 3.5C4.98 4.88 3.89 6 2.5 6 1.12 6 0 4.88 0 3.5 0 2.12 1.12 1 2.5 1c1.39 0 2.48 1.12 2.48 2.5zM0 8.99h5v14H0v-14zM7.5 8.99h4.8v2h.1c.7-1.3 2.4-2.7 4.9-2.7 5.3 0 6.3 3.5 6.3 8v6.7h-5v-5.9c0-1.4 0-3.2-1.9-3.2-1.9 0-2.2 1.5-2.2 3v6.1h-5v-14z" />
               </svg>
               LinkedIn
             </a>
@@ -122,49 +212,65 @@
 
           <div class="relative">
             <div class="absolute inset-0 flex items-center">
-              <div class="w-full border-t border-gray-200"></div>
+              <div class="w-full border-t border-gray-200 dark:border-gray-700"></div>
             </div>
-            <div class="relative flex justify-center text-xs text-gray-500 mt-3">Or sign up with email</div>
+            <div class="relative flex justify-center text-xs text-gray-500 dark:text-gray-400 mt-3">Or sign up with
+              email</div>
           </div>
 
           <!-- Name & username -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="fullname" class="block text-sm font-medium text-gray-700 mb-2">Full name</label>
-              <input id="fullname" name="fullname" required class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-transparent focus-outline" placeholder="Asha Kumar" />
+              <label for="fullname" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Full
+                name</label>
+              <input id="fullname" name="fullname" required
+                class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-transparent focus-outline dark:bg-gray-800 dark:text-white"
+                placeholder="Asha Kumar" />
               <p id="fullnameError" class="mt-2 text-xs text-red-600 hidden">Please enter your full name.</p>
             </div>
 
             <div>
-              <label for="username" class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+              <label for="username"
+                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Username</label>
               <div class="relative">
-                <input id="username" name="username" required class="w-full px-4 py-3 border border-gray-200 rounded-lg pr-28 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-transparent focus-outline" placeholder="username (no spaces)" />
-                <span class="absolute right-3 top-2/4 -translate-y-2/4 text-xs text-gray-400">@codehub</span>
+                <input id="username" name="username" required
+                  class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg pr-28 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-transparent focus-outline dark:bg-gray-800 dark:text-white"
+                  placeholder="username (no spaces)" />
+                <span
+                  class="absolute right-3 top-2/4 -translate-y-2/4 text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400">@codehub</span>
               </div>
-              <p id="usernameError" class="mt-2 text-xs text-red-600 hidden">Choose a username (3+ chars, letters/numbers/._-)</p>
+              <p id="usernameError" class="mt-2 text-xs text-red-600 hidden">Choose a username (3+ chars,
+                letters/numbers/._-)</p>
             </div>
           </div>
 
           <!-- Email -->
           <div>
-            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
-            <input id="email" name="email" type="email" required class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-transparent focus-outline" placeholder="you@domain.com" />
+            <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email</label>
+            <input id="email" name="email" type="email" required
+              class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-transparent focus-outline dark:bg-gray-800 dark:text-white"
+              placeholder="you@domain.com" />
             <p id="emailError" class="mt-2 text-xs text-red-600 hidden">Please enter a valid email.</p>
           </div>
 
           <!-- Password -->
           <div>
-            <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+            <label for="password"
+              class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Password</label>
             <div class="relative">
-              <input id="password" name="password" type="password" required minlength="8" class="w-full px-4 py-3 border border-gray-200 rounded-lg pr-32 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-transparent focus-outline" placeholder="Create a strong password" />
-              <button type="button" id="togglePassword" aria-label="Show password" class="absolute right-2 top-2/4 -translate-y-2/4 px-3 py-1 rounded-md text-sm border border-gray-200 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-200">Show</button>
+              <input id="password" name="password" type="password" required minlength="8"
+                class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg pr-32 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-transparent focus-outline dark:bg-gray-800 dark:text-white"
+                placeholder="Create a strong password" />
+              <button type="button" id="togglePassword" aria-label="Show password"
+                class="absolute right-2 top-2/4 -translate-y-2/4 px-3 py-1 rounded-md text-sm border border-gray-200 dark:border-gray-700 bg-white dark:bg-black hover:bg-gray-50 dark:hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-200">Show</button>
             </div>
 
             <!-- Strength -->
             <div class="mt-3 space-y-2">
-              <div class="text-xs text-gray-500">Password strength</div>
+              <div class="text-xs text-gray-500 dark:text-gray-400">Password strength</div>
               <div class="pw-strength"><i id="pwBar"></i></div>
-              <div id="pwHint" class="text-xs text-gray-400">Use 8+ characters with letters, numbers, and symbols.</div>
+              <div id="pwHint" class="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400">Use 8+ characters
+                with letters, numbers, and symbols.</div>
             </div>
 
             <p id="passwordError" class="mt-2 text-xs text-red-600 hidden">Password must be at least 8 characters.</p>
@@ -172,16 +278,20 @@
 
           <!-- Confirm password -->
           <div>
-            <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-2">Confirm password</label>
-            <input id="confirmPassword" name="confirmPassword" type="password" required class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-transparent focus-outline" placeholder="Repeat password" />
+            <label for="confirmPassword" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Confirm
+              password</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" required
+              class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-transparent focus-outline dark:bg-gray-800 dark:text-white"
+              placeholder="Repeat password" />
             <p id="confirmError" class="mt-2 text-xs text-red-600 hidden">Passwords do not match.</p>
           </div>
 
           <!-- Role & organization -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="role" class="block text-sm font-medium text-gray-700 mb-2">Role</label>
-              <select id="role" name="role" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-transparent focus-outline">
+              <label for="role" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Role</label>
+              <select id="role" name="role"
+                class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-transparent focus-outline dark:bg-gray-800 dark:text-white">
                 <option value="student">Student</option>
                 <option value="professional">Professional</option>
                 <option value="mentor">Mentor</option>
@@ -190,16 +300,21 @@
             </div>
 
             <div>
-              <label for="org" class="block text-sm font-medium text-gray-700 mb-2">University / Company (optional)</label>
-              <input id="org" name="org" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-transparent focus-outline" placeholder="IIT Bombay / Acme Inc." />
+              <label for="org" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">University /
+                Company (optional)</label>
+              <input id="org" name="org"
+                class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-transparent focus-outline dark:bg-gray-800 dark:text-white"
+                placeholder="IIT Bombay / Acme Inc." />
             </div>
           </div>
 
           <!-- Country / timezone -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="country" class="block text-sm font-medium text-gray-700 mb-2">Country</label>
-              <select id="country" name="country" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-transparent focus-outline">
+              <label for="country"
+                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Country</label>
+              <select id="country" name="country"
+                class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-transparent focus-outline dark:bg-gray-800 dark:text-white">
                 <option value="">Select country</option>
                 <option>India</option>
                 <option>United States</option>
@@ -211,8 +326,10 @@
             </div>
 
             <div>
-              <label for="timezone" class="block text-sm font-medium text-gray-700 mb-2">Timezone</label>
-              <select id="timezone" name="timezone" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-transparent focus-outline">
+              <label for="timezone"
+                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Timezone</label>
+              <select id="timezone" name="timezone"
+                class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-transparent focus-outline dark:bg-gray-800 dark:text-white">
                 <option value="">Select timezone</option>
                 <option>UTC+05:30 (India)</option>
                 <option>UTC (GMT)</option>
@@ -225,7 +342,7 @@
 
           <!-- Interests -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2">Interests</label>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Interests</label>
             <div class="flex flex-wrap gap-2">
               <label class="text-sm inline-flex items-center gap-2">
                 <input type="checkbox" name="interests" value="web" class="h-4 w-4" /> Web Dev
@@ -247,37 +364,47 @@
 
           <!-- Skills (comma separated tags) -->
           <div>
-            <label for="skills" class="block text-sm font-medium text-gray-700 mb-2">Skills (comma separated)</label>
-            <input id="skills" name="skills" placeholder="React, Node.js, Python" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-transparent focus-outline" />
-            <p class="mt-2 text-xs text-gray-400">These help us match you to projects and mentors.</p>
+            <label for="skills" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Skills (comma
+              separated)</label>
+            <input id="skills" name="skills" placeholder="React, Node.js, Python"
+              class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-transparent focus-outline dark:bg-gray-800 dark:text-white" />
+            <p class="mt-2 text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400">These help us match you to
+              projects and mentors.</p>
           </div>
 
           <!-- Terms + newsletter -->
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <label class="inline-flex items-center gap-2 text-sm text-gray-600">
-              <input type="checkbox" id="agree" required class="h-4 w-4 rounded border-gray-300 focus:ring-2 focus:ring-indigo-200" />
-              I agree to the <a href="#" class="underline">Terms</a> and <a href="#" class="underline">Privacy Policy</a>.
+            <label class="inline-flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+              <input type="checkbox" id="agree" required
+                class="h-4 w-4 rounded border-gray-300 focus:ring-2 focus:ring-indigo-200" />
+              I agree to the <a href="#" class="underline">Terms</a> and <a href="#" class="underline">Privacy
+                Policy</a>.
             </label>
 
-            <label class="inline-flex items-center gap-2 text-sm text-gray-600">
-              <input type="checkbox" id="newsletter" class="h-4 w-4 rounded border-gray-300 focus:ring-2 focus:ring-indigo-200" />
+            <label class="inline-flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+              <input type="checkbox" id="newsletter"
+                class="h-4 w-4 rounded border-gray-300 focus:ring-2 focus:ring-indigo-200" />
               Send me occasional product updates (optional)
             </label>
           </div>
 
           <!-- Placeholder for bot prevention -->
-          <div class="text-xs text-gray-500">
+          <div class="text-xs text-gray-500 dark:text-gray-400">
             <!-- Replace with reCAPTCHA / hCaptcha in production -->
-            <div class="p-3 border border-gray-100 rounded text-sm bg-gray-50">Bot check placeholder — add reCAPTCHA / hCaptcha in production</div>
+            <div class="p-3 border border-gray-100 dark:border-gray-800 rounded text-sm bg-gray-50 dark:bg-gray-900">Bot
+              check placeholder — add reCAPTCHA / hCaptcha in production</div>
           </div>
 
           <!-- Submit -->
           <div>
-            <button type="submit" class="w-full bg-black text-white px-5 py-3 rounded-full font-semibold text-sm btn-pop focus:outline-none focus:ring-2 focus:ring-indigo-200">Create account</button>
+            <button type="submit"
+              class="w-full bg-black text-white dark:bg-black dark:border dark:border-gray-800 px-5 py-3 rounded-full font-semibold text-sm btn-pop focus:outline-none focus:ring-2 focus:ring-indigo-200">Create
+              account</button>
           </div>
 
-          <div class="text-center text-xs text-gray-400 mt-2">
-            By creating an account you agree to our Terms. Already registered? <a href="signin.html" class="text-black font-semibold">Sign in</a>
+          <div class="text-center text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 mt-2">
+            By creating an account you agree to our Terms. Already registered? <a href="signin.html"
+              class="text-black dark:text-white font-semibold">Sign in</a>
           </div>
 
         </form>
@@ -285,7 +412,7 @@
     </div>
   </main>
 
-  <footer class="text-center text-xs text-gray-400 py-6">
+  <footer class="text-center text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 py-6">
     © <span id="year"></span> CodeHub®. All rights reserved.
   </footer>
 
@@ -328,7 +455,7 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       // hide previous errors
-      ['fullnameError','usernameError','emailError','passwordError','confirmError'].forEach(id => {
+      ['fullnameError', 'usernameError', 'emailError', 'passwordError', 'confirmError'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
       });
@@ -380,6 +507,39 @@
         window.location.href = 'signin.html';
       }, 1000);
     });
+
+    // --------------------------
+    // Dark Mode Toggle
+    // --------------------------
+    (function darkModeToggle() {
+      const themeIcon = document.getElementById('themeIcon');
+      const toggleBtn = document.getElementById('darkModeToggle');
+      if (!toggleBtn) return;
+
+      const setDarkMode = (isDark) => {
+        if (isDark) {
+          document.documentElement.classList.add('dark');
+          localStorage.theme = 'dark';
+          if (themeIcon) themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />';
+        } else {
+          document.documentElement.classList.remove('dark');
+          localStorage.theme = 'light';
+          if (themeIcon) themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />';
+        }
+      };
+
+      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        setDarkMode(true);
+      } else {
+        setDarkMode(false);
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        const isCurrentlyDark = document.documentElement.classList.contains('dark');
+        setDarkMode(!isCurrentlyDark);
+      });
+    })();
   </script>
 </body>
+
 </html>
