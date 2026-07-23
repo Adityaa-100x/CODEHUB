@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teams | CodeHub Workspace</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            notion: {
+              light: '#ffffff',
+              dark: '#191919',
+              sidebar: '#fbfbfa',
+              sidebarDark: '#202020',
+              border: '#e9e9e8',
+              borderDark: '#2f2f2f'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .glass {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #e2e8f0;
+      border-radius: 10px;
+    }
+
+    .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-notion-light dark:bg-[#0c0c0c] text-gray-900 dark:text-gray-100 min-h-screen flex transition-colors duration-300">
+
+  <!-- Sidebar -->
+  <aside
+    class="w-64 bg-notion-sidebar dark:bg-black border-r border-notion-border dark:border-gray-800 flex flex-col hidden md:flex shrink-0 h-screen sticky top-0">
+    <div class="p-6 flex items-center gap-3">
+      <div
+        class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-sm shadow-lg shadow-indigo-500/20">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+        </svg>
+      </div>
+      <span
+        class="font-bold text-sm tracking-tight text-gray-900 dark:text-white uppercase tracking-widest">CodeHub</span>
+    </div>
+
+    <nav class="flex-1 px-4 space-y-1 mt-2">
+      <a href="landing_page.html"
+        class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        Home
+      </a>
+      <div class="pt-6 pb-2 px-3 text-[11px] font-bold text-gray-400 dark:text-gray-600 uppercase tracking-widest">Main
+      </div>
+      <a href="tasks.html"
+        class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="2" />
+          <path d="M7 7h.01" />
+          <path d="M7 12h.01" />
+          <path d="M7 17h.01" />
+          <path d="M12 7h5" />
+          <path d="M12 12h5" />
+          <path d="M12 17h5" />
+        </svg>
+        Kanban Board
+      </a>
+      <a href="teammates.html"
+        class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold bg-gray-100 dark:bg-white/5 text-gray-900 dark:text-white shadow-sm ring-1 ring-gray-200/50 dark:ring-white/5 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        Teammates
+      </a>
+      <a href="qa.html"
+        class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+        Q&A Community
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-notion-border dark:border-gray-800">
+      <button id="darkModeToggle"
+        class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-xs text-gray-500 font-medium">
+        <div class="flex items-center gap-2">
+          <span id="themeIcon">☀️</span>
+          <span id="themeText">Light Mode</span>
+        </div>
+        <kbd class="px-1.5 py-0.5 rounded bg-gray-200 dark:bg-gray-800 text-[10px] font-mono">D</kbd>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col h-screen overflow-hidden">
+    <!-- Header -->
+    <header
+      class="h-14 border-b border-notion-border dark:border-gray-800 flex items-center justify-between px-8 shrink-0 bg-white/80 dark:bg-[#0c0c0c]/80 glass sticky top-0 z-30">
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2 text-xs text-gray-500">
+          <span class="text-gray-300 dark:text-gray-600">/</span>
+          <span class="font-semibold text-gray-900 dark:text-white uppercase tracking-wider">Project Hub</span>
+          <span class="text-gray-300 dark:text-gray-600">/</span>
+          <span class="font-medium text-indigo-500">Find Teammates</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="w-px h-6 bg-gray-200 dark:bg-gray-800 mx-1"></div>
+        <a href="profile.html"
+          class="flex items-center gap-2 bg-gray-50 dark:bg-white/5 pl-1 pr-3 py-1 rounded-full border border-gray-100 dark:border-gray-800 cursor-pointer hover:border-gray-300 dark:hover:border-gray-600 transition-all">
+          <div
+            class="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-[10px] text-white font-bold ring-2 ring-white dark:ring-black">
+            AK</div>
+          <span class="text-xs font-semibold text-gray-700 dark:text-gray-300">Ankita K.</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <div class="flex-1 overflow-y-auto custom-scrollbar bg-white dark:bg-[#0c0c0c]">
+      <div class="max-w-[1200px] mx-auto px-12 py-12">
+
+        <!-- Header Section -->
+        <div class="mb-12">
+          <div class="flex items-center gap-3 mb-2">
+            <span
+              class="px-2.5 py-1 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-[10px] font-black uppercase tracking-widest rounded-md">Collaboration</span>
+          </div>
+          <h1 class="text-4xl font-black tracking-tight text-gray-900 dark:text-white mb-4">Find your next project
+            partner.</h1>
+          <p class="text-gray-500 dark:text-gray-400 text-lg max-w-2xl font-medium">Match with people building similar
+            projects and skip the awkward DMs.</p>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="flex flex-col md:flex-row items-center gap-4 mb-8">
+          <div class="relative flex-1 group">
+            <svg xmlns="http://www.w3.org/2000/svg"
+              class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-500 transition-colors"
+              width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input type="text" placeholder="Search by skill, name, or project..."
+              class="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-gray-800 rounded-2xl pl-12 pr-6 py-3.5 text-sm font-semibold outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500/50 transition-all">
+          </div>
+          <div class="flex items-center gap-2 overflow-x-auto pb-4 md:pb-0 custom-scrollbar shrink-0">
+            <button
+              class="px-5 py-2.5 bg-gray-900 dark:bg-white text-white dark:text-black rounded-xl text-xs font-bold shadow-xl shadow-gray-900/10 dark:shadow-white/5 shrink-0 transition-transform active:scale-95">All
+              Tracks</button>
+            <button
+              class="px-5 py-2.5 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-xl text-xs font-bold text-gray-500 hover:text-gray-900 dark:hover:text-white transition-all shrink-0">Web
+              Dev</button>
+            <button
+              class="px-5 py-2.5 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-xl text-xs font-bold text-gray-500 hover:text-gray-900 dark:hover:text-white transition-all shrink-0">AI
+              & ML</button>
+            <button
+              class="px-5 py-2.5 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-xl text-xs font-bold text-gray-500 hover:text-gray-900 dark:hover:text-white transition-all shrink-0">App
+              Dev</button>
+            <button
+              class="px-5 py-2.5 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-xl text-xs font-bold text-gray-500 hover:text-gray-900 dark:hover:text-white transition-all shrink-0">IoT
+              & Hardware</button>
+            <button
+              class="px-5 py-2.5 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-xl text-xs font-bold text-gray-500 hover:text-gray-900 dark:hover:text-white transition-all shrink-0">Cybersecurity</button>
+            <button
+              class="px-5 py-2.5 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-xl text-xs font-bold text-gray-500 hover:text-gray-900 dark:hover:text-white transition-all shrink-0">Open
+              Source</button>
+          </div>
+        </div>
+
+        <!-- Teammate Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Card 1 -->
+          <div
+            class="group bg-white dark:bg-black border border-gray-100 dark:border-gray-800 rounded-3xl p-6 hover:shadow-2xl hover:shadow-indigo-500/5 hover:border-indigo-500/20 transition-all duration-300">
+            <div class="flex items-start justify-between mb-6">
+              <div
+                class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-pink-500 to-rose-500 flex items-center justify-center text-xl text-white font-bold shadow-lg shadow-rose-500/20 ring-4 ring-white dark:ring-[#0c0c0c] group-hover:scale-110 transition-transform duration-300">
+                AR</div>
+              <div class="flex flex-col items-end">
+                <span
+                  class="text-[10px] font-black uppercase tracking-widest text-emerald-500 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded">Active
+                  Now</span>
+              </div>
+            </div>
+            <h3 class="text-xl font-black text-gray-900 dark:text-white mb-1">Asha R.</h3>
+            <p class="text-xs font-bold text-indigo-500 mb-4 tracking-wide uppercase">Frontend Expert • 3rd Year</p>
+            <p class="text-gray-500 dark:text-gray-400 text-sm font-medium leading-relaxed mb-6">Looking for a backend
+              dev to help build a fitness tracking app with real-time stats.</p>
+
+            <div class="flex flex-wrap gap-2 mb-8">
+              <span
+                class="px-2.5 py-1 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-lg text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">React</span>
+              <span
+                class="px-2.5 py-1 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-lg text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">Tailwind</span>
+              <span
+                class="px-2.5 py-1 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-lg text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">TypeScript</span>
+            </div>
+
+            <button
+              class="w-full bg-gray-50 dark:bg-white/5 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-600 text-gray-900 dark:text-white py-3.5 rounded-2xl text-xs font-black uppercase tracking-widest border border-gray-100 dark:border-gray-800 hover:border-indigo-600 transition-all">Send
+              Message</button>
+          </div>
+
+          <!-- Card 2 -->
+          <div
+            class="group bg-white dark:bg-black border border-gray-100 dark:border-gray-800 rounded-3xl p-6 hover:shadow-2xl hover:shadow-indigo-500/5 hover:border-indigo-500/20 transition-all duration-300">
+            <div class="flex items-start justify-between mb-6">
+              <div
+                class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-500 to-indigo-500 flex items-center justify-center text-xl text-white font-bold shadow-lg shadow-indigo-500/20 ring-4 ring-white dark:ring-[#0c0c0c] group-hover:scale-110 transition-transform duration-300">
+                RM</div>
+              <div class="flex flex-col items-end">
+                <span
+                  class="text-[10px] font-black uppercase tracking-widest text-gray-400 bg-gray-50 dark:bg-white/5 px-2 py-0.5 rounded">Away</span>
+              </div>
+            </div>
+            <h3 class="text-xl font-black text-gray-900 dark:text-white mb-1">Rahul M.</h3>
+            <p class="text-xs font-bold text-indigo-500 mb-4 tracking-wide uppercase">AI Enthusiast • 4th Year</p>
+            <p class="text-gray-500 dark:text-gray-400 text-sm font-medium leading-relaxed mb-6">Building a sentiment
+              analysis tool for Twitter. Need someone with API experience.</p>
+
+            <div class="flex flex-wrap gap-2 mb-8">
+              <span
+                class="px-2.5 py-1 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-lg text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">Python</span>
+              <span
+                class="px-2.5 py-1 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-lg text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">PyTorch</span>
+              <span
+                class="px-2.5 py-1 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-lg text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">Scikit-learn</span>
+            </div>
+
+            <button
+              class="w-full bg-gray-50 dark:bg-white/5 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-600 text-gray-900 dark:text-white py-3.5 rounded-2xl text-xs font-black uppercase tracking-widest border border-gray-100 dark:border-gray-800 hover:border-indigo-600 transition-all">Send
+              Message</button>
+          </div>
+
+          <!-- Card 3 -->
+          <div
+            class="group bg-white dark:bg-black border border-gray-100 dark:border-gray-800 rounded-3xl p-6 hover:shadow-2xl hover:shadow-indigo-500/5 hover:border-indigo-500/20 transition-all duration-300">
+            <div class="flex items-start justify-between mb-6">
+              <div
+                class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-orange-400 to-amber-600 flex items-center justify-center text-xl text-white font-bold shadow-lg shadow-amber-500/20 ring-4 ring-white dark:ring-[#0c0c0c] group-hover:scale-110 transition-transform duration-300">
+                SG</div>
+              <div class="flex flex-col items-end">
+                <span
+                  class="text-[10px] font-black uppercase tracking-widest text-emerald-500 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded">Active
+                  Now</span>
+              </div>
+            </div>
+            <h3 class="text-xl font-black text-gray-900 dark:text-white mb-1">Sneha G.</h3>
+            <p class="text-xs font-bold text-indigo-500 mb-4 tracking-wide uppercase">App Developer • 2nd Year</p>
+            <p class="text-gray-500 dark:text-gray-400 text-sm font-medium leading-relaxed mb-6">Starting a campus food
+              delivery app. Looking for a designer or frontend dev.</p>
+
+            <div class="flex flex-wrap gap-2 mb-8">
+              <span
+                class="px-2.5 py-1 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-lg text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">Flutter</span>
+              <span
+                class="px-2.5 py-1 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-lg text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">Dart</span>
+              <span
+                class="px-2.5 py-1 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-lg text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">Firebase</span>
+            </div>
+
+            <button
+              class="w-full bg-gray-50 dark:bg-white/5 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-600 text-gray-900 dark:text-white py-3.5 rounded-2xl text-xs font-black uppercase tracking-widest border border-gray-100 dark:border-gray-800 hover:border-indigo-600 transition-all">Send
+              Message</button>
+          </div>
+
+          <!-- Card 4: IoT -->
+          <div
+            class="group bg-white dark:bg-black border border-gray-100 dark:border-gray-800 rounded-3xl p-6 hover:shadow-2xl hover:shadow-indigo-500/5 hover:border-indigo-500/20 transition-all duration-300">
+            <div class="flex items-start justify-between mb-6">
+              <div
+                class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-cyan-400 to-blue-600 flex items-center justify-center text-xl text-white font-bold shadow-lg shadow-cyan-500/20 ring-4 ring-white dark:ring-[#0c0c0c] group-hover:scale-110 transition-transform duration-300">
+                ZL</div>
+              <div class="flex flex-col items-end">
+                <span
+                  class="text-[10px] font-black uppercase tracking-widest text-emerald-500 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded">Active
+                  Now</span>
+              </div>
+            </div>
+            <h3 class="text-xl font-black text-gray-900 dark:text-white mb-1">Zayn L.</h3>
+            <p class="text-xs font-bold text-indigo-500 mb-4 tracking-wide uppercase">IoT & Hardware • 4th Year</p>
+            <p class="text-gray-500 dark:text-gray-400 text-sm font-medium leading-relaxed mb-6">Building a smart garden
+              automation system. Need help with the dashboard UI (Next.js).</p>
+            <div class="flex flex-wrap gap-2 mb-8">
+              <span
+                class="px-2.5 py-1 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-lg text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">Arduino</span>
+              <span
+                class="px-2.5 py-1 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-lg text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">ESP32</span>
+              <span
+                class="px-2.5 py-1 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-lg text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">Node.js</span>
+            </div>
+            <button
+              class="w-full bg-gray-50 dark:bg-white/5 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-600 text-gray-900 dark:text-white py-3.5 rounded-2xl text-xs font-black uppercase tracking-widest border border-gray-100 dark:border-gray-800 hover:border-indigo-600 transition-all">Send
+              Message</button>
+          </div>
+
+          <!-- Card 5: Cybersecurity -->
+          <div
+            class="group bg-white dark:bg-black border border-gray-100 dark:border-gray-800 rounded-3xl p-6 hover:shadow-2xl hover:shadow-indigo-500/5 hover:border-indigo-500/20 transition-all duration-300">
+            <div class="flex items-start justify-between mb-6">
+              <div
+                class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-gray-700 to-black flex items-center justify-center text-xl text-white font-bold shadow-lg shadow-black/20 ring-4 ring-white dark:ring-[#0c0c0c] group-hover:scale-110 transition-transform duration-300">
+                MK</div>
+              <div class="flex flex-col items-end">
+                <span
+                  class="text-[10px] font-black uppercase tracking-widest text-emerald-500 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded">Active
+                  Now</span>
+              </div>
+            </div>
+            <h3 class="text-xl font-black text-gray-900 dark:text-white mb-1">Mira K.</h3>
+            <p class="text-xs font-bold text-indigo-500 mb-4 tracking-wide uppercase">Ethical Hacker • Grad</p>
+            <p class="text-gray-500 dark:text-gray-400 text-sm font-medium leading-relaxed mb-6">Looking for a teammate
+              for upcoming CTF. Focus on Web Exploitation and Reversing.</p>
+            <div class="flex flex-wrap gap-2 mb-8">
+              <span
+                class="px-2.5 py-1 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-lg text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">BurpSuite</span>
+              <span
+                class="px-2.5 py-1 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-lg text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">Kali</span>
+              <span
+                class="px-2.5 py-1 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-lg text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">Python</span>
+            </div>
+            <button
+              class="w-full bg-gray-50 dark:bg-white/5 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-600 text-gray-900 dark:text-white py-3.5 rounded-2xl text-xs font-black uppercase tracking-widest border border-gray-100 dark:border-gray-800 hover:border-indigo-600 transition-all">Send
+              Message</button>
+          </div>
+
+          <!-- Card 6: Open Source -->
+          <div
+            class="group bg-white dark:bg-black border border-gray-100 dark:border-gray-800 rounded-3xl p-6 hover:shadow-2xl hover:shadow-indigo-500/5 hover:border-indigo-500/20 transition-all duration-300">
+            <div class="flex items-start justify-between mb-6">
+              <div
+                class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-600 flex items-center justify-center text-xl text-white font-bold shadow-lg shadow-teal-500/20 ring-4 ring-white dark:ring-[#0c0c0c] group-hover:scale-110 transition-transform duration-300">
+                OH</div>
+              <div class="flex flex-col items-end">
+                <span
+                  class="text-[10px] font-black uppercase tracking-widest text-emerald-500 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded">Active
+                  Now</span>
+              </div>
+            </div>
+            <h3 class="text-xl font-black text-gray-900 dark:text-white mb-1">Oscar H.</h3>
+            <p class="text-xs font-bold text-indigo-500 mb-4 tracking-wide uppercase">OSS Contributor • 3rd Year</p>
+            <p class="text-gray-500 dark:text-gray-400 text-sm font-medium leading-relaxed mb-6">Maintainer of
+              [Library]. Need help with documentation and unit tests for v2 release.</p>
+            <div class="flex flex-wrap gap-2 mb-8">
+              <span
+                class="px-2.5 py-1 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-lg text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">Git</span>
+              <span
+                class="px-2.5 py-1 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-lg text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">CI/CD</span>
+              <span
+                class="px-2.5 py-1 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-gray-800 rounded-lg text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">Testing</span>
+            </div>
+            <button
+              class="w-full bg-gray-50 dark:bg-white/5 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-600 text-gray-900 dark:text-white py-3.5 rounded-2xl text-xs font-black uppercase tracking-widest border border-gray-100 dark:border-gray-800 hover:border-indigo-600 transition-all">Send
+              Message</button>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div
+          class="mt-20 pt-12 border-t border-gray-100 dark:border-gray-800 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="flex items-center gap-6">
+            <div class="flex -space-x-3">
+              <div
+                class="w-10 h-10 rounded-full border-4 border-white dark:border-black bg-indigo-500 flex items-center justify-center text-[10px] font-bold text-white">
+                12k</div>
+              <div class="w-10 h-10 rounded-full border-4 border-white dark:border-black overflow-hidden"><img
+                  src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=100&auto=format&fit=crop"
+                  class="w-full h-full object-cover"></div>
+              <div class="w-10 h-10 rounded-full border-4 border-white dark:border-black overflow-hidden"><img
+                  src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100&auto=format&fit=crop"
+                  class="w-full h-full object-cover"></div>
+            </div>
+            <p class="text-sm font-bold text-gray-500">Over 12,000 developers matched last month.</p>
+          </div>
+          <button
+            class="bg-indigo-600 text-white px-8 py-3.5 rounded-2xl text-xs font-black uppercase tracking-widest shadow-xl shadow-indigo-500/25 transition-all hover:scale-105 active:scale-95">Post
+            your project</button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // --- Dark Mode ---
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const themeText = document.getElementById('themeText');
+    const themeIcon = document.getElementById('themeIcon');
+
+    function updateThemeUI(isDark) {
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        themeText.innerText = 'Dark Mode';
+        themeIcon.innerText = '🌙';
+      } else {
+        document.documentElement.classList.remove('dark');
+        themeText.innerText = 'Light Mode';
+        themeIcon.innerText = '☀️';
+      }
+    }
+
+    darkModeToggle.onclick = () => {
+      const isDark = !document.documentElement.classList.contains('dark');
+      localStorage.theme = isDark ? 'dark' : 'light';
+      updateThemeUI(isDark);
+    };
+
+    const initialIsDark = localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    updateThemeUI(initialIsDark);
+  </script>
+</body>
+
+</html>

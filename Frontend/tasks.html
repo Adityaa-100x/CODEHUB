@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasks | CodeHub Workspace</title>
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            notion: {
+              light: '#ffffff',
+              dark: '#191919',
+              sidebar: '#fbfbfa',
+              sidebarDark: '#202020',
+              border: '#e9e9e8',
+              borderDark: '#2f2f2f'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .kanban-column { min-height: calc(100vh - 300px); transition: background 0.2s; }
+    .task-card { cursor: grab; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+    .task-card:active { cursor: grabbing; }
+    .task-card.dragging { opacity: 0.5; transform: scale(0.95) rotate(-1deg); }
+    .drag-over { background-color: rgba(99, 102, 241, 0.05); border-radius: 12px; outline: 2px dashed rgba(99, 102, 241, 0.2); }
+    .dark .drag-over { background-color: rgba(99, 102, 241, 0.1); outline-color: rgba(99, 102, 241, 0.4); }
+    
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 10px; }
+    .dark ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); }
+    ::-webkit-scrollbar-track { background: transparent; }
+
+    /* Modal Animation */
+    @keyframes modalShow {
+      from { opacity: 0; transform: scale(0.98) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-content { animation: modalShow 0.15s ease-out; }
+
+    .custom-scrollbar::-webkit-scrollbar { width: 0px; background: transparent; }
+    .glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  </style>
+</head>
+<body class="bg-notion-light dark:bg-black text-gray-900 dark:text-gray-100 h-screen flex overflow-hidden transition-colors duration-300">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-notion-sidebar dark:bg-black border-r border-notion-border dark:border-gray-800 flex flex-col hidden md:flex shrink-0">
+    <div class="p-6 flex items-center gap-3">
+      <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-sm shadow-lg shadow-indigo-500/20">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+      </div>
+      <span class="font-bold text-sm tracking-tight text-gray-900 dark:text-white uppercase">CodeHub</span>
+    </div>
+    
+    <nav class="flex-1 px-4 space-y-1 mt-2">
+      <a href="landing_page.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Home
+      </a>
+      <div class="pt-6 pb-2 px-3 text-[11px] font-bold text-gray-400 dark:text-gray-600 uppercase tracking-widest">Main</div>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h.01"/><path d="M7 12h.01"/><path d="M7 17h.01"/><path d="M12 7h5"/><path d="M12 12h5"/><path d="M12 17h5"/></svg>
+        Kanban Board
+      </a>
+      <a href="teammates.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Teammates
+      </a>
+      <a href="qa.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Q&A Community
+      </a>
+    </nav>
+    
+    <div class="p-4 border-t border-notion-border dark:border-gray-800">
+      <button id="darkModeToggle" class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 transition-colors text-xs text-gray-500 font-medium">
+        <div class="flex items-center gap-2">
+          <span id="themeIcon">☀️</span>
+          <span id="themeText">Light Mode</span>
+        </div>
+        <kbd class="px-1.5 py-0.5 rounded bg-gray-200 dark:bg-gray-800 text-[10px] font-mono">D</kbd>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col h-full overflow-hidden bg-white dark:bg-[#0c0c0c]">
+    <!-- Header -->
+    <header class="h-14 border-b border-notion-border dark:border-gray-800 flex items-center justify-between px-8 shrink-0 bg-white/80 dark:bg-[#0c0c0c]/80 glass sticky top-0 z-30">
+      <div class="flex items-center gap-4">
+        <button class="md:hidden text-gray-400 p-2 hover:bg-gray-100 dark:hover:bg-white/5 rounded-lg transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+        <div class="flex items-center gap-2 text-xs text-gray-500">
+          <span class="text-gray-300 dark:text-gray-600">/</span>
+          <span class="font-semibold text-gray-900 dark:text-white">Workspace</span>
+          <span class="text-gray-300 dark:text-gray-600">/</span>
+          <span class="font-medium">Kanban Board</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="relative hidden sm:block">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="searchInput" placeholder="Search tasks..." class="w-64 bg-gray-50 dark:bg-white/5 border border-notion-border dark:border-gray-800 rounded-lg pl-9 pr-12 py-1.5 text-xs outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500/50 transition-all">
+          <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-1 py-0.5 rounded font-mono select-none">⌘K</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 rounded-lg transition-all relative">
+             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+             <span class="absolute top-2 right-2 w-1.5 h-1.5 bg-rose-500 rounded-full border-2 border-white dark:border-black"></span>
+          </button>
+          <div class="w-px h-6 bg-gray-200 dark:bg-gray-800 mx-1"></div>
+          <a href="profile.html" class="flex items-center gap-2 bg-gray-50 dark:bg-white/5 pl-1 pr-3 py-1 rounded-full border border-gray-100 dark:border-gray-800 cursor-pointer hover:border-gray-300 dark:hover:border-gray-600 transition-all">
+            <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-[10px] text-white font-bold ring-2 ring-white dark:ring-black">AK</div>
+            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300">Ankita K.</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex-1 overflow-hidden flex flex-col">
+      <!-- Title Section -->
+      <div class="px-12 pt-12 pb-6 shrink-0">
+        <div class="flex items-center justify-between mb-8">
+          <div class="flex items-center gap-4 group">
+            <div class="w-12 h-12 bg-gray-100 dark:bg-white/5 rounded-2xl flex items-center justify-center text-2xl shadow-sm group-hover:scale-110 transition-transform">📋</div>
+            <div>
+              <h1 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">Kanban Board</h1>
+              <p class="text-xs text-gray-500 mt-1">Manage and track your project tasks with ease.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 bg-gray-100 dark:bg-white/5 p-1 rounded-xl border border-gray-200 dark:border-gray-800">
+            <button id="btn-board-view" onclick="switchView('board')" class="flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-gray-800 shadow-sm text-gray-900 dark:text-white transition-all">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              Board
+            </button>
+            <button id="btn-table-view" onclick="switchView('table')" class="flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-medium text-gray-500 hover:text-gray-900 dark:hover:text-white transition-all">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+              Table
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- View Container -->
+      <div class="flex-1 overflow-auto custom-scrollbar px-12 pb-12">
+        <!-- Board Area -->
+        <div id="board-view" class="flex gap-6 items-start h-full min-w-max">
+          <!-- To Do Column -->
+          <div class="w-[320px] flex-shrink-0 flex flex-col h-full">
+            <div class="flex items-center justify-between mb-4 px-1">
+              <div class="flex items-center gap-2.5">
+                <div class="w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.4)]"></div>
+                <span class="text-[13px] font-bold text-gray-700 dark:text-gray-300">To Do</span>
+                <span class="bg-gray-100 dark:bg-white/5 text-gray-500 dark:text-gray-400 text-[10px] font-bold px-1.5 py-0.5 rounded-md min-w-[20px] text-center" id="count-todo">0</span>
+              </div>
+              <button onclick="openAddTaskModal('todo')" class="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 rounded-lg transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+              </button>
+            </div>
+            <div class="kanban-column flex-1 space-y-3 pb-8" id="todo-list" ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'todo')" ondragleave="handleDragLeave(event)">
+              <!-- Tasks injected here -->
+            </div>
+          </div>
+
+          <!-- In Progress Column -->
+          <div class="w-[320px] flex-shrink-0 flex flex-col h-full">
+            <div class="flex items-center justify-between mb-4 px-1">
+              <div class="flex items-center gap-2.5">
+                <div class="w-2 h-2 rounded-full bg-indigo-500 shadow-[0_0_8px_rgba(99,102,241,0.4)]"></div>
+                <span class="text-[13px] font-bold text-gray-700 dark:text-gray-300">In Progress</span>
+                <span class="bg-gray-100 dark:bg-white/5 text-gray-500 dark:text-gray-400 text-[10px] font-bold px-1.5 py-0.5 rounded-md min-w-[20px] text-center" id="count-inprogress">0</span>
+              </div>
+              <button onclick="openAddTaskModal('inprogress')" class="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 rounded-lg transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+              </button>
+            </div>
+            <div class="kanban-column flex-1 space-y-3 pb-8" id="inprogress-list" ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'inprogress')" ondragleave="handleDragLeave(event)">
+              <!-- Tasks injected here -->
+            </div>
+          </div>
+
+          <!-- Done Column -->
+          <div class="w-[320px] flex-shrink-0 flex flex-col h-full">
+            <div class="flex items-center justify-between mb-4 px-1">
+              <div class="flex items-center gap-2.5">
+                <div class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]"></div>
+                <span class="text-[13px] font-bold text-gray-700 dark:text-gray-300">Done</span>
+                <span class="bg-gray-100 dark:bg-white/5 text-gray-500 dark:text-gray-400 text-[10px] font-bold px-1.5 py-0.5 rounded-md min-w-[20px] text-center" id="count-done">0</span>
+              </div>
+              <button onclick="openAddTaskModal('done')" class="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 rounded-lg transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+              </button>
+            </div>
+            <div class="kanban-column flex-1 space-y-3 pb-8" id="done-list" ondragover="handleDragOver(event)" ondrop="handleDrop(event, 'done')" ondragleave="handleDragLeave(event)">
+              <!-- Tasks injected here -->
+            </div>
+          </div>
+        </div>
+        
+        <!-- Table View Area -->
+        <div id="table-view" class="max-w-[1600px] w-full hidden">
+          <div class="bg-white dark:bg-[#111] border border-notion-border dark:border-gray-800 rounded-2xl overflow-hidden shadow-sm">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead class="bg-gray-50/50 dark:bg-white/[0.02] border-b border-notion-border dark:border-gray-800 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">
+                <tr>
+                  <th class="px-8 py-5 w-1/3">Task Name</th>
+                  <th class="px-6 py-5">Status</th>
+                  <th class="px-6 py-5">Priority</th>
+                  <th class="px-6 py-5">Tag</th>
+                  <th class="px-6 py-5">Due Date</th>
+                </tr>
+              </thead>
+              <tbody id="table-body">
+                <!-- Rows injected here -->
+              </tbody>
+            </table>
+            <button onclick="openAddTaskModal('todo')" class="w-full text-left px-8 py-4 text-xs font-bold text-gray-400 hover:text-indigo-600 hover:bg-gray-50 dark:hover:bg-white/5 transition-all border-t border-notion-border dark:border-gray-800 flex items-center gap-2">
+               <span class="text-lg">+</span> Add New Task
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add/Edit Task Modal -->
+  <div id="taskModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm hidden">
+    <div class="bg-white dark:bg-[#1a1a1a] w-full max-w-xl rounded-2xl shadow-2xl border border-notion-border dark:border-gray-800 overflow-hidden modal-content">
+      <form id="taskForm">
+        <div class="px-8 py-6 border-b border-gray-100 dark:border-white/5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+             <div class="w-8 h-8 bg-indigo-50 dark:bg-indigo-500/10 rounded-lg flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+             </div>
+             <h2 id="modalTitle" class="text-lg font-bold tracking-tight text-gray-900 dark:text-white">New Task</h2>
+          </div>
+          <button type="button" onclick="closeModal()" class="text-gray-400 hover:text-gray-900 dark:hover:text-white p-2 hover:bg-gray-100 dark:hover:bg-white/5 rounded-lg transition-all">✕</button>
+        </div>
+
+        <div class="p-8 space-y-6">
+          <input type="hidden" id="editTaskId">
+          <input type="hidden" id="taskStatus">
+          
+          <div class="space-y-2">
+            <label class="block text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Task Title</label>
+            <input type="text" id="taskTitleInput" required class="w-full text-xl font-bold bg-transparent border-none focus:ring-0 p-0 placeholder-gray-300 dark:placeholder-gray-700 text-gray-900 dark:text-white" placeholder="What needs to be done?">
+          </div>
+
+          <div class="grid grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label class="block text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Priority</label>
+              <div class="relative">
+                <select id="taskPriorityInput" class="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-2.5 text-sm font-semibold outline-none focus:ring-2 focus:ring-indigo-500/20 appearance-none cursor-pointer">
+                  <option value="High">🔴 High Priority</option>
+                  <option value="Medium" selected>🟡 Medium Priority</option>
+                  <option value="Low">🟢 Low Priority</option>
+                </select>
+                <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
+                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <label class="block text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Due Date</label>
+              <input type="date" id="taskDateInput" class="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-2 text-sm font-semibold outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer">
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Description</label>
+            <textarea id="taskDescInput" class="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-gray-800 rounded-xl p-4 text-sm font-medium outline-none focus:ring-2 focus:ring-indigo-500/20 placeholder-gray-400 min-h-[100px]" placeholder="Add context or details..."></textarea>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Tags</label>
+            <div class="grid grid-cols-2 gap-4">
+              <select id="taskTagInput" class="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-2.5 text-sm font-semibold outline-none focus:ring-2 focus:ring-indigo-500/20 appearance-none cursor-pointer">
+                <option value="Web Development">Web Development</option>
+                <option value="AI & ML">AI & ML</option>
+                <option value="App Dev">App Dev</option>
+                <option value="IoT & Hardware">IoT & Hardware</option>
+                <option value="Cybersec">Cybersecurity</option>
+                <option value="Open Source">Open Source</option>
+                <option value="none">No Track</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-8 py-6 bg-gray-50 dark:bg-white/[0.02] border-t border-gray-100 dark:border-white/5 flex items-center justify-between">
+          <button type="button" id="deleteTaskBtn" onclick="deleteTask()" class="hidden px-4 py-2 text-sm font-bold text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-xl transition-all">Delete Task</button>
+          <div class="flex items-center gap-3 ml-auto">
+            <button type="button" onclick="closeModal()" class="px-5 py-2 text-sm font-bold text-gray-500 hover:text-gray-900 dark:hover:text-white transition-all">Cancel</button>
+            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-xl text-sm font-bold shadow-lg shadow-indigo-500/25 transition-all active:scale-95">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // --- State Management ---
+    let tasks = [];
+    const STORAGE_KEY = 'codehub_kanban_tasks';
+    let currentView = 'board';
+    let searchQuery = '';
+
+    const defaultTasks = [
+      { id: 1710672000000, title: 'Build Dashboard UI', desc: 'Implement the real-time sensor dashboard.', status: 'todo', tag: 'Web Development', priority: 'High', date: '2024-04-20' },
+      { id: 1710672010000, title: 'Train Sentiment Model', desc: 'Optimize the NLP model for microcopy.', status: 'inprogress', tag: 'AI & ML', priority: 'Medium', date: '2024-04-25' },
+      { id: 1710672020000, title: 'CTF Setup', desc: 'Prepare the playground for CTF event.', status: 'done', tag: 'Cybersec', priority: 'Low', date: '2024-04-18' }
+    ];
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      tasks = saved ? JSON.parse(saved) : defaultTasks;
+      render();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+      render();
+    }
+
+    function render() {
+      if (currentView === 'board') {
+        renderBoard();
+      } else {
+        renderTable();
+      }
+    }
+
+    // --- Rendering ---
+    const tagColors = {
+      'Web Development': 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300',
+      'AI & ML': 'bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300',
+      'App Dev': 'bg-pink-100 dark:bg-pink-900/40 text-pink-700 dark:text-pink-300',
+      'IoT & Hardware': 'bg-cyan-100 dark:bg-cyan-900/40 text-cyan-700 dark:text-cyan-300',
+      'Cybersec': 'bg-gray-100 dark:bg-white/10 text-gray-700 dark:text-gray-300',
+      'Open Source': 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300',
+      'none': 'hidden'
+    };
+
+    function renderBoard() {
+      const filteredTasks = tasks.filter(t => 
+        t.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+        t.desc.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+
+      const lists = {
+        todo: document.getElementById('todo-list'),
+        inprogress: document.getElementById('inprogress-list'),
+        done: document.getElementById('done-list')
+      };
+
+      // Clear all
+      Object.values(lists).forEach(l => l.innerHTML = '');
+
+      // Update counters
+      const counts = { todo: 0, inprogress: 0, done: 0 };
+
+      filteredTasks.forEach(task => {
+        counts[task.status]++;
+        const card = document.createElement('div');
+        card.className = 'task-card bg-white dark:bg-[#1a1a1a] border border-notion-border dark:border-gray-800 p-4 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:shadow-[0_8px_20px_rgba(0,0,0,0.06)] dark:hover:shadow-[0_8px_20px_rgba(0,0,0,0.4)] hover:border-indigo-500/30 dark:hover:border-indigo-500/30 group select-none transition-all duration-300';
+        card.draggable = true;
+        card.dataset.id = task.id;
+        card.onclick = () => openEditTaskModal(task);
+        
+        const priorityColors = {
+          'High': 'text-rose-600 bg-rose-50 dark:bg-rose-500/10',
+          'Medium': 'text-amber-600 bg-amber-50 dark:bg-amber-500/10',
+          'Low': 'text-indigo-600 bg-indigo-50 dark:bg-indigo-500/10'
+        };
+
+        const priorityDots = {
+          'High': 'bg-rose-500',
+          'Medium': 'bg-amber-500',
+          'Low': 'bg-indigo-500'
+        };
+
+        const taskDate = task.date ? new Date(task.date) : new Date(task.id);
+        const formattedDate = taskDate.toLocaleDateString(undefined, {month:'short', day:'numeric'});
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[9px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded-md ${priorityColors[task.priority || 'Medium']}">
+              ${task.priority || 'Medium'}
+            </span>
+            <div class="flex -space-x-1.5">
+               <div class="w-5 h-5 rounded-full border-2 border-white dark:border-[#1a1a1a] bg-indigo-500 flex items-center justify-center text-[8px] text-white font-bold">AK</div>
+            </div>
+          </div>
+          <h4 class="text-[14px] font-bold mb-1.5 tracking-tight text-gray-800 dark:text-gray-200 leading-snug ${task.status === 'done' ? 'text-gray-400 line-through opacity-60' : ''}">${escapeHtml(task.title)}</h4>
+          ${task.desc ? `<p class="text-[12px] text-gray-500 dark:text-gray-400 mb-4 line-clamp-2 leading-relaxed">${escapeHtml(task.desc)}</p>` : ''}
+          
+          <div class="flex items-center justify-between pt-3 border-t border-gray-50 dark:border-white/5">
+            <div class="flex items-center gap-2">
+               <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md ${tagColors[task.tag] || ''}">${task.tag}</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-gray-400 dark:text-gray-500">
+               <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+               <span class="text-[10px] font-bold uppercase tracking-tighter">${formattedDate}</span>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('dragstart', () => card.classList.add('dragging'));
+        card.addEventListener('dragend', () => card.classList.remove('dragging'));
+
+        lists[task.status].appendChild(card);
+      });
+
+      // Update items showing status for counts
+      Object.keys(counts).forEach(s => {
+        const countEl = document.getElementById(`count-${s}`);
+        if(countEl) countEl.innerText = counts[s];
+        
+        const listEl = lists[s];
+        if (counts[s] === 0) {
+          listEl.innerHTML = `
+            <div class="flex flex-col items-center justify-center py-12 border-2 border-dashed border-gray-100 dark:border-white/5 rounded-2xl">
+              <div class="w-10 h-10 rounded-full bg-gray-50 dark:bg-white/5 flex items-center justify-center text-gray-300 dark:text-gray-600 mb-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+              </div>
+              <p class="text-[11px] font-bold text-gray-400 uppercase tracking-widest">No tasks yet</p>
+            </div>
+          `;
+        }
+      });
+    }
+
+    function renderTable() {
+      const filteredTasks = tasks.filter(t => 
+        t.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+        t.desc.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+
+      const tableBody = document.getElementById('table-body');
+      tableBody.innerHTML = '';
+
+      const statusBadges = {
+        todo: 'bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-400',
+        inprogress: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-400',
+        done: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400'
+      };
+
+      const priorityBadges = {
+        'High': 'text-rose-600 bg-rose-50 dark:bg-rose-500/10',
+        'Medium': 'text-amber-600 bg-amber-50 dark:bg-amber-500/10',
+        'Low': 'text-indigo-600 bg-indigo-50 dark:bg-indigo-500/10'
+      };
+
+      filteredTasks.forEach(task => {
+        const row = document.createElement('tr');
+        row.className = 'border-b border-notion-border dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-white/[0.02] transition-colors cursor-pointer group';
+        row.onclick = () => openEditTaskModal(task);
+        
+        const taskDate = task.date ? new Date(task.date) : new Date(task.id);
+        const formattedDate = taskDate.toLocaleDateString(undefined, {year: 'numeric', month:'short', day:'numeric'});
+
+        row.innerHTML = `
+          <td class="px-8 py-5">
+            <div class="flex items-center gap-3">
+               <div class="w-2 h-2 rounded-full ${task.status === 'done' ? 'bg-gray-300' : 'bg-indigo-500 animate-pulse'}"></div>
+               <span class="font-bold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors ${task.status === 'done' ? 'line-through opacity-50' : ''}">${escapeHtml(task.title)}</span>
+            </div>
+          </td>
+          <td class="px-6 py-5">
+            <span class="text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md ${statusBadges[task.status]}">
+              ${task.status === 'inprogress' ? 'In Progress' : task.status === 'todo' ? 'To Do' : 'Done'}
+            </span>
+          </td>
+          <td class="px-6 py-5">
+            <span class="text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md ${priorityBadges[task.priority || 'Medium']}">
+              ${task.priority || 'Medium'}
+            </span>
+          </td>
+          <td class="px-6 py-5">
+            <span class="text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md ${tagColors[task.tag]}">
+              ${task.tag}
+            </span>
+          </td>
+          <td class="px-6 py-5">
+            <div class="flex items-center gap-2 text-gray-500 dark:text-gray-400 text-[11px] font-bold">
+               <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+               ${formattedDate}
+            </div>
+          </td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    function switchView(view) {
+      currentView = view;
+      const board = document.getElementById('board-view');
+      const table = document.getElementById('table-view');
+      const btnBoard = document.getElementById('btn-board-view');
+      const btnTable = document.getElementById('btn-table-view');
+
+      const activeClass = 'flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-gray-800 shadow-sm text-gray-900 dark:text-white transition-all';
+      const inactiveClass = 'flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-medium text-gray-500 hover:text-gray-900 dark:hover:text-white transition-all';
+
+      if (view === 'board') {
+        board.classList.remove('hidden');
+        table.classList.add('hidden');
+        btnBoard.className = activeClass;
+        btnTable.className = inactiveClass;
+      } else {
+        board.classList.add('hidden');
+        table.classList.remove('hidden');
+        btnTable.className = activeClass;
+        btnBoard.className = inactiveClass;
+      }
+      render();
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // --- Drag & Drop ---
+    function handleDragOver(e) {
+      e.preventDefault();
+      const column = e.currentTarget;
+      column.classList.add('drag-over');
+    }
+
+    function handleDragLeave(e) {
+      e.currentTarget.classList.remove('drag-over');
+    }
+
+    function handleDrop(e, status) {
+      e.preventDefault();
+      const column = e.currentTarget;
+      column.classList.remove('drag-over');
+      
+      const dragging = document.querySelector('.dragging');
+      if (!dragging) return;
+      
+      const taskId = parseInt(dragging.dataset.id);
+      tasks = tasks.map(t => t.id === taskId ? { ...t, status: status } : t);
+      saveState();
+    }
+
+    // --- Modal Logic ---
+    const modal = document.getElementById('taskModal');
+    const form = document.getElementById('taskForm');
+
+    function openAddTaskModal(status) {
+      document.getElementById('modalTitle').innerText = 'New Task';
+      document.getElementById('editTaskId').value = '';
+      document.getElementById('taskStatus').value = status;
+      document.getElementById('deleteTaskBtn').classList.add('hidden');
+      form.reset();
+      modal.classList.remove('hidden');
+      document.getElementById('taskTitleInput').focus();
+    }
+
+    function openEditTaskModal(task) {
+      document.getElementById('modalTitle').innerText = 'Edit Task';
+      document.getElementById('editTaskId').value = task.id;
+      document.getElementById('taskStatus').value = task.status;
+      document.getElementById('taskTitleInput').value = task.title;
+      document.getElementById('taskDescInput').value = task.desc;
+      document.getElementById('taskTagInput').value = task.tag || 'none';
+      document.getElementById('taskPriorityInput').value = task.priority || 'Medium';
+      document.getElementById('taskDateInput').value = task.date || new Date().toISOString().split('T')[0];
+      document.getElementById('deleteTaskBtn').classList.remove('hidden');
+      modal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+    }
+
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editTaskId').value;
+      const newTask = {
+        id: id ? parseInt(id) : Date.now(),
+        title: document.getElementById('taskTitleInput').value,
+        desc: document.getElementById('taskDescInput').value,
+        status: document.getElementById('taskStatus').value,
+        tag: document.getElementById('taskTagInput').value,
+        priority: document.getElementById('taskPriorityInput').value,
+        date: document.getElementById('taskDateInput').value || new Date().toISOString().split('T')[0]
+      };
+
+      if (id) {
+        tasks = tasks.map(t => t.id === newTask.id ? newTask : t);
+      } else {
+        tasks.push(newTask);
+      }
+
+      saveState();
+      closeModal();
+    };
+
+    function deleteTask() {
+      const id = parseInt(document.getElementById('editTaskId').value);
+      if (confirm('Delete this task?')) {
+        tasks = tasks.filter(t => t.id !== id);
+        saveState();
+        closeModal();
+      }
+    }
+
+    // --- Dark Mode ---
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const themeText = document.getElementById('themeText');
+    const themeIcon = document.getElementById('themeIcon');
+
+    function updateThemeUI(isDark) {
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        themeText.innerText = 'Dark Mode';
+        themeIcon.innerText = '🌙';
+      } else {
+        document.documentElement.classList.remove('dark');
+        themeText.innerText = 'Light Mode';
+        themeIcon.innerText = '☀️';
+      }
+    }
+
+    darkModeToggle.onclick = () => {
+      const isDark = !document.documentElement.classList.contains('dark');
+      localStorage.theme = isDark ? 'dark' : 'light';
+      updateThemeUI(isDark);
+    };
+
+    // --- Search Logic ---
+    const searchInput = document.getElementById('searchInput');
+    searchInput.oninput = (e) => {
+      searchQuery = e.target.value;
+      render();
+    };
+
+    window.onkeydown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    };
+
+    // Initial Load
+    const initialIsDark = localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    updateThemeUI(initialIsDark);
+    loadState();
+
+    // Close modal on outside click
+    window.onclick = (e) => { if (e.target === modal) closeModal(); };
+  </script>
+</body>
+</html>

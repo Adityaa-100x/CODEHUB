@@ -39,8 +39,8 @@
           </svg>
         </button>
       <nav class="flex items-center space-x-3 text-sm">
-        <a href="landing_page.html" class="text-gray-600 dark:text-gray-300 dark:text-gray-300 hover:text-black dark:text-white">Home</a>
-        <a href="#" class="text-gray-600 dark:text-gray-300 dark:text-gray-300 hover:text-black dark:text-white">Help</a>
+        <a href="landing_page.html" class="text-gray-600 dark:text-gray-300 hover:text-black dark:text-white">Home</a>
+        <a href="#" class="text-gray-600 dark:text-gray-300 hover:text-black dark:text-white">Help</a>
       </nav>
       </div>
     </div>
@@ -54,7 +54,7 @@
            data-aos="fade-right">
         <div>
           <h2 class="text-3xl font-extrabold">Welcome back to <span class="text-black dark:text-white">CodeHub</span></h2>
-          <p class="text-gray-500 dark:text-gray-400 dark:text-gray-500 mt-2">Sign in and continue building with your community — projects, Q&A, teams and more.</p>
+          <p class="text-gray-500 dark:text-gray-400 mt-2">Sign in and continue building with your community — projects, Q&A, teams and more.</p>
         </div>
 
         <div class="mt-4">
@@ -63,21 +63,21 @@
               <div class="w-8 h-8 bg-black dark:bg-white rounded-full flex items-center justify-center text-white dark:text-black text-sm font-semibold">✓</div>
               <div>
                 <div class="font-semibold">Project workspaces</div>
-                <div class="text-xs text-gray-500 dark:text-gray-400 dark:text-gray-500">Create or join open projects and collaborate.</div>
+                <div class="text-xs text-gray-500 dark:text-gray-400">Create or join open projects and collaborate.</div>
               </div>
             </li>
             <li class="flex items-start gap-3">
               <div class="w-8 h-8 bg-black dark:bg-white rounded-full flex items-center justify-center text-white dark:text-black text-sm font-semibold">✓</div>
               <div>
                 <div class="font-semibold">Q&A for beginners</div>
-                <div class="text-xs text-gray-500 dark:text-gray-400 dark:text-gray-500">Ask without fear — earn rep and help others.</div>
+                <div class="text-xs text-gray-500 dark:text-gray-400">Ask without fear — earn rep and help others.</div>
               </div>
             </li>
             <li class="flex items-start gap-3">
               <div class="w-8 h-8 bg-black dark:bg-white rounded-full flex items-center justify-center text-white dark:text-black text-sm font-semibold">✓</div>
               <div>
                 <div class="font-semibold">Ship real work</div>
-                <div class="text-xs text-gray-500 dark:text-gray-400 dark:text-gray-500">Showcase projects on your profile.</div>
+                <div class="text-xs text-gray-500 dark:text-gray-400">Showcase projects on your profile.</div>
               </div>
             </li>
           </ul>
@@ -94,7 +94,7 @@
         <form id="signinForm" class="space-y-6" novalidate>
           <div>
             <h3 class="text-2xl font-extrabold">Sign in to your account</h3>
-            <p class="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500 mt-1">Use your email and password, or sign in with a provider.</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Use your email and password, or sign in with a provider.</p>
           </div>
 
           <!-- Email -->
@@ -159,7 +159,7 @@
             <div class="absolute inset-0 flex items-center">
               <div class="w-full border-t border-gray-200 dark:border-gray-700"></div>
             </div>
-            <div class="relative flex justify-center text-xs text-gray-500 dark:text-gray-400 dark:text-gray-500">Or continue with</div>
+            <div class="relative flex justify-center text-xs text-gray-500 dark:text-gray-400">Or continue with</div>
           </div>
 
           <!-- Social buttons -->
@@ -181,7 +181,7 @@
               GitHub
             </a>
 
-            <a href="https://www.linkedin.com/login?fromSignIn=true&session_redirect=https%3A%2F%2Fwww.linkedin.com%2Fjobs&trk=guest_homepage-jobseeker_nav-header-signin" class="social-btn flex items-center justify-center gap-3 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm focus-outline" aria-label="Sign in with LinkedIn">
+            <a href="https://www.linkedin.com/login" class="social-btn flex items-center justify-center gap-3 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm focus-outline" aria-label="Sign in with LinkedIn">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
                 <path d="M4.98 3.5C4.98 4.88 3.89 6 2.5 6 1.12 6 0 4.88 0 3.5 0 2.12 1.12 1 2.5 1c1.39 0 2.48 1.12 2.48 2.5zM0 8.99h5v14H0v-14zM7.5 8.99h4.8v2h.1c.7-1.3 2.4-2.7 4.9-2.7 5.3 0 6.3 3.5 6.3 8v6.7h-5v-5.9c0-1.4 0-3.2-1.9-3.2-1.9 0-2.2 1.5-2.2 3v6.1h-5v-14z"/>
               </svg>
@@ -189,7 +189,7 @@
             </a>
           </div>
 
-          <div class="text-center text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 mt-2">
+          <div class="text-center text-xs text-gray-400 mt-2">
             By continuing, you agree to CodeHub's <a href="#" class="underline">Terms</a> and <a href="#" class="underline">Privacy Policy</a>.
           </div>
 
@@ -244,8 +244,6 @@
 
       if (!ok) return;
 
-      // Replace this with real auth flow (POST to your API / OAuth)
-      // For now we show a simple success microcopy
       const btn = form.querySelector('button[type="submit"]');
       btn.textContent = 'Signing in...';
       btn.setAttribute('disabled', 'disabled');
@@ -253,9 +251,7 @@
       setTimeout(() => {
         btn.removeAttribute('disabled');
         btn.textContent = 'Sign in';
-        alert('Demo: sign in successful (replace this with real request).');
-        // Redirect to app home:
-        // window.location.href = 'index.html';
+        window.location.href = 'tasks.html';
       }, 900);
     });
   
@@ -279,11 +275,8 @@
         }
       };
 
-      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        setDarkMode(true);
-      } else {
-        setDarkMode(false);
-      }
+      const initialIsDark = localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      setDarkMode(initialIsDark);
 
       toggleBtn.addEventListener('click', () => {
         const isCurrentlyDark = document.documentElement.classList.contains('dark');
