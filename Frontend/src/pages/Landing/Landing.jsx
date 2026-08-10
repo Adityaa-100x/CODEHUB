@@ -19,6 +19,8 @@ import {
   Layers,
   BookOpen,
   ChevronDown,
+  Sparkles,
+  ShieldCheck,
 } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 
@@ -186,19 +188,19 @@ const Landing = () => {
     ? tracks
     : tracks.filter(t => t.category === selectedDomainFilter);
 
-  // Sample matchmaker candidates for interactive preview
+  // Rich Fake Candidate Demo Profiles defined strictly per role
   const candidateProfiles = {
     Frontend: [
-      { name: 'Asha K.', initials: 'AK', college: 'IIT Bombay', stack: ['React', 'TypeScript', 'Tailwind'], bio: 'Building a SaaS prototype. Looking for a backend developer!' },
-      { name: 'Rahul S.', initials: 'RS', college: 'UCLA', stack: ['Next.js', 'Figma', 'GraphQL'], bio: 'Forming a squad for an upcoming AI hackathon.' },
+      { name: 'Asha K.', initials: 'AK', college: 'IIT Bombay', matchRate: '98%', stack: ['React 19', 'Next.js', 'Tailwind'], bio: 'Building responsive UI component libraries & design systems. Looking for a backend teammate to integrate REST APIs!' },
+      { name: 'Rahul S.', initials: 'RS', college: 'UCLA', matchRate: '96%', stack: ['Vue.js', 'Figma', 'TypeScript'], bio: 'Crafting pixel-perfect web interfaces & micro-interactions for an upcoming college AI hackathon MVP.' },
     ],
     Backend: [
-      { name: 'Marcus M.', initials: 'MM', college: 'MIT', stack: ['Node.js', 'PostgreSQL', 'Docker'], bio: 'Backend specialist ready to build REST APIs & databases.' },
-      { name: 'Sneha P.', initials: 'SP', college: 'Stanford', stack: ['Python', 'FastAPI', 'Redis'], bio: 'ML enthusiast looking to deploy LLM endpoints.' },
+      { name: 'Marcus M.', initials: 'MM', college: 'MIT', matchRate: '99%', stack: ['Node.js', 'PostgreSQL', 'Docker'], bio: 'Architecting high-performance backend microservices, SQL databases & JWT auth middleware. Ready to pair up!' },
+      { name: 'Sneha P.', initials: 'SP', college: 'Stanford', matchRate: '95%', stack: ['Python', 'FastAPI', 'Redis'], bio: 'Deploying high-throughput Redis caching, database workers & asynchronous API endpoints for squad projects.' },
     ],
     AI: [
-      { name: 'David L.', initials: 'DL', college: 'UC Berkeley', stack: ['PyTorch', 'LangChain', 'Python'], bio: 'Building RAG applications. Need fullstack teammates!' },
-      { name: 'Ananya R.', initials: 'AR', college: 'BITS Pilani', stack: ['TensorFlow', 'OpenCV', 'FastAPI'], bio: 'Working on Computer Vision for capstone project.' },
+      { name: 'David L.', initials: 'DL', college: 'UC Berkeley', matchRate: '97%', stack: ['PyTorch', 'LangChain', 'OpenAI'], bio: 'Building RAG vector search pipelines & LLM fine-tuning scripts. Looking for fullstack teammates to ship!' },
+      { name: 'Ananya R.', initials: 'AR', college: 'BITS Pilani', matchRate: '94%', stack: ['TensorFlow', 'OpenCV', 'FastAPI'], bio: 'Training real-time computer vision models & deploying low-latency inference APIs for capstone project.' },
     ],
   };
 
@@ -257,11 +259,14 @@ const Landing = () => {
     <div className="bg-white dark:bg-black text-gray-900 dark:text-gray-100 font-sans transition-colors duration-300 overflow-x-hidden">
 
       {/* ─────────────────────────────────────────────
-         HERO SECTION (ELEGANT FONT ANIMATION & SCROLL DOWN NUDGE)
+         HERO SECTION (EXPANDED SCREEN FILLING LAYOUT, CONSTANT MODAL HEIGHT, BACKGROUND PATTERN)
       ───────────────────────────────────────────── */}
-      <section className="relative pt-20 pb-12 px-6 max-w-5xl mx-auto text-center" id="heroSection">
-        {/* 1. Main Headline with Enhanced Spring-Blur Font Animation */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-[1.1] max-w-4xl mx-auto pb-2">
+      <section className="relative pt-20 pb-16 px-4 sm:px-6 max-w-6xl lg:max-w-7xl mx-auto text-center" id="heroSection">
+        {/* Subtle Background Grid Dots to Eliminate Empty Void Backdrops */}
+        <div className="absolute inset-0 -z-10 pointer-events-none opacity-40 dark:opacity-25 bg-[radial-gradient(#d1d5db_1px,transparent_1px)] dark:bg-[radial-gradient(#374151_1px,transparent_1px)] [background-size:24px_24px]" />
+
+        {/* 1. Main Headline */}
+        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-[1.1] max-w-5xl mx-auto pb-2">
           <HeroTextAnimation text="Find your dev squad." delayOffset={0} />
           <br />
           <span className="text-gray-500 dark:text-gray-400 font-extrabold block mt-2">
@@ -359,318 +364,360 @@ const Landing = () => {
         </motion.div>
 
         {/* ─────────────────────────────────────────────
-           CODEHUB PLATFORM FEATURE EXPLORER (CLICKABLE NAV BAR)
+           CODEHUB PLATFORM FEATURE EXPLORER (FIXED MODAL HEIGHT FOR ALL TABS, WIDE SCREEN FILLING CONTAINER)
         ───────────────────────────────────────────── */}
-        <motion.div
-          id="platformExplorer"
-          initial={{ opacity: 0, y: 35 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.4 }}
-          className="mt-8 w-full rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-xl overflow-hidden text-left"
-        >
-          {/* Top Window Navigation Bar (Clickable Feature Switcher) */}
-          <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900">
-            <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-gray-300 dark:bg-gray-700" />
-              <div className="w-3 h-3 rounded-full bg-gray-300 dark:bg-gray-700" />
-              <div className="w-3 h-3 rounded-full bg-gray-300 dark:bg-gray-700" />
-              <div className="flex items-center gap-1.5 ml-3 px-3 py-1 rounded-lg bg-gray-200/70 dark:bg-gray-800 text-[11px] font-mono text-gray-600 dark:text-gray-300">
-                <Lock className="w-3 h-3 text-gray-400" />
-                <span>codehub.app/platform-features</span>
+        <div className="relative mt-8">
+          {/* Subtle Ambient Flanking Highlights to eliminate void side gaps */}
+          <div className="hidden lg:flex justify-between items-center text-[11px] font-mono text-gray-400 dark:text-gray-500 mb-3 px-2">
+            <span className="flex items-center gap-1.5 font-bold">
+              <Sparkles className="w-3.5 h-3.5 text-gray-400" />
+              FEATURE PLAYGROUND
+            </span>
+            <span className="flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-gray-400" />
+              VERIFIED STUDENT WORKSPACES
+            </span>
+          </div>
+
+          <motion.div
+            id="platformExplorer"
+            initial={{ opacity: 0, y: 35 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.4 }}
+            className="w-full rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-black shadow-2xl overflow-hidden text-left"
+          >
+            {/* Top Window Navigation Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900">
+              {/* Top Left: Mac Window Control Buttons */}
+              <div className="flex items-center gap-2">
+                <div className="w-3.5 h-3.5 rounded-full bg-[#FF5F56] border border-[#E0443E] shadow-xs" />
+                <div className="w-3.5 h-3.5 rounded-full bg-[#FFBD2E] border border-[#DEA123] shadow-xs" />
+                <div className="w-3.5 h-3.5 rounded-full bg-[#27C93F] border border-[#1AAB29] shadow-xs" />
+
+                <div className="flex items-center gap-1.5 ml-4 px-3 py-1 rounded-xl bg-white dark:bg-black text-[11px] font-mono text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-800">
+                  <Lock className="w-3 h-3 text-gray-400" />
+                  <span>codehub.app/platform-features</span>
+                </div>
+              </div>
+
+              {/* Top Right: Clickable Feature Navigation Tabs */}
+              <div className="flex bg-gray-100 dark:bg-gray-800/90 p-1.5 rounded-2xl text-xs font-bold gap-1 border border-gray-200 dark:border-gray-700">
+                <button
+                  onClick={() => setSandboxTab('matchmaker')}
+                  className={`px-3.5 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2 ${
+                    sandboxTab === 'matchmaker'
+                      ? 'bg-black text-white dark:bg-white dark:text-black shadow-md'
+                      : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                  }`}
+                >
+                  <Users className="w-4 h-4" />
+                  <span>Teammate Matchmaker</span>
+                </button>
+
+                <button
+                  onClick={() => setSandboxTab('workspace')}
+                  className={`px-3.5 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2 ${
+                    sandboxTab === 'workspace'
+                      ? 'bg-black text-white dark:bg-white dark:text-black shadow-md'
+                      : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                  }`}
+                >
+                  <Zap className="w-4 h-4" />
+                  <span>Live Workspaces</span>
+                </button>
+
+                <button
+                  onClick={() => setSandboxTab('kanban')}
+                  className={`px-3.5 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2 ${
+                    sandboxTab === 'kanban'
+                      ? 'bg-black text-white dark:bg-white dark:text-black shadow-md'
+                      : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                  }`}
+                >
+                  <Kanban className="w-4 h-4" />
+                  <span>Sprint Kanban</span>
+                </button>
+
+                <button
+                  onClick={() => setSandboxTab('qa')}
+                  className={`px-3.5 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2 ${
+                    sandboxTab === 'qa'
+                      ? 'bg-black text-white dark:bg-white dark:text-black shadow-md'
+                      : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                  }`}
+                >
+                  <MessageSquare className="w-4 h-4" />
+                  <span>Dev Q&A</span>
+                </button>
               </div>
             </div>
 
-            {/* Clickable Feature Navigation Tabs */}
-            <div className="flex bg-gray-200/80 dark:bg-gray-800 p-1.5 rounded-2xl text-xs font-bold gap-1">
-              <button
-                onClick={() => setSandboxTab('matchmaker')}
-                className={`px-3.5 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2 ${
-                  sandboxTab === 'matchmaker'
-                    ? 'bg-black text-white dark:bg-white dark:text-black shadow-sm'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
-                }`}
-              >
-                <Users className="w-4 h-4" />
-                <span>Teammate Matchmaker</span>
-              </button>
+            {/* Canvas Body: CONSTANT IDENTICAL MODAL HEIGHT FOR ALL FEATURES (h-[440px] sm:h-[420px]) */}
+            <div className="p-6 md:p-8 h-[440px] sm:h-[420px] bg-white dark:bg-black flex flex-col justify-between overflow-hidden">
+              <AnimatePresence mode="wait">
+                {/* FEATURE 1: TEAMMATE MATCHMAKER */}
+                {sandboxTab === 'matchmaker' && (
+                  <motion.div
+                    key="matchmaker"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.25 }}
+                    className="h-full flex flex-col justify-between"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-gray-200 dark:border-gray-800">
+                      <div>
+                        <h4 className="font-extrabold text-xl text-gray-900 dark:text-white flex items-center gap-2">
+                          <span>Teammate Matchmaker Engine</span>
+                        </h4>
+                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                          CodeHub connects you with college coders matching your exact tech stack affinity, timezone, and project commitment.
+                        </p>
+                      </div>
 
-              <button
-                onClick={() => setSandboxTab('workspace')}
-                className={`px-3.5 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2 ${
-                  sandboxTab === 'workspace'
-                    ? 'bg-black text-white dark:bg-white dark:text-black shadow-sm'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
-                }`}
-              >
-                <Zap className="w-4 h-4" />
-                <span>Live Workspaces</span>
-              </button>
-
-              <button
-                onClick={() => setSandboxTab('kanban')}
-                className={`px-3.5 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2 ${
-                  sandboxTab === 'kanban'
-                    ? 'bg-black text-white dark:bg-white dark:text-black shadow-sm'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
-                }`}
-              >
-                <Kanban className="w-4 h-4" />
-                <span>Sprint Kanban</span>
-              </button>
-
-              <button
-                onClick={() => setSandboxTab('qa')}
-                className={`px-3.5 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2 ${
-                  sandboxTab === 'qa'
-                    ? 'bg-black text-white dark:bg-white dark:text-black shadow-sm'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
-                }`}
-              >
-                <MessageSquare className="w-4 h-4" />
-                <span>Dev Q&A</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Feature Explanation Canvas Body */}
-          <div className="p-6 md:p-8 min-h-[380px] bg-gray-50/40 dark:bg-gray-950 flex flex-col justify-between">
-            <AnimatePresence mode="wait">
-              {/* FEATURE 1: TEAMMATE MATCHMAKER */}
-              {sandboxTab === 'matchmaker' && (
-                <motion.div
-                  key="matchmaker"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.25 }}
-                  className="space-y-6"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-gray-200 dark:border-gray-800">
-                    <div>
-                      <h4 className="font-extrabold text-lg text-gray-900 dark:text-white flex items-center gap-2">
-                        <span>Teammate Matchmaker Engine</span>
-                      </h4>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                        CodeHub connects you with college coders matching your exact tech stack affinity, timezone, and project commitment.
-                      </p>
-                    </div>
-
-                    {/* Role Filter Preview Selector */}
-                    <div className="flex bg-gray-200 dark:bg-gray-800 p-1 rounded-xl text-xs font-bold gap-1">
-                      {['Frontend', 'Backend', 'AI'].map((role) => (
+                      {/* Interactive Role Filter Buttons (Frontend / Backend / AI) */}
+                      <div className="flex bg-gray-100 dark:bg-gray-900 p-1 rounded-xl text-xs font-bold gap-1 border border-gray-200 dark:border-gray-800">
                         <button
-                          key={role}
-                          onClick={() => setMatchRole(role)}
-                          className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
-                            matchRole === role
-                              ? 'bg-white dark:bg-gray-900 text-black dark:text-white shadow-sm'
-                              : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                          onClick={() => setMatchRole('Frontend')}
+                          className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
+                            matchRole === 'Frontend'
+                              ? 'bg-black text-white dark:bg-white dark:text-black shadow-xs'
+                              : 'text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white'
                           }`}
                         >
-                          {role} Devs
+                          <Code className="w-3.5 h-3.5" />
+                          <span>Frontend</span>
                         </button>
-                      ))}
-                    </div>
-                  </div>
 
-                  {/* Candidate Demo Cards */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    {candidateProfiles[matchRole].map((dev, idx) => (
-                      <div
-                        key={idx}
-                        className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-5 rounded-2xl shadow-sm hover:border-gray-400 dark:hover:border-gray-700 transition flex flex-col justify-between"
-                      >
-                        <div>
-                          <div className="flex items-center justify-between mb-3">
-                            <div className="flex items-center gap-3">
-                              <div className="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center font-bold text-xs text-gray-800 dark:text-gray-200">
-                                {dev.initials}
+                        <button
+                          onClick={() => setMatchRole('Backend')}
+                          className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
+                            matchRole === 'Backend'
+                              ? 'bg-black text-white dark:bg-white dark:text-black shadow-xs'
+                              : 'text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                          }`}
+                        >
+                          <Terminal className="w-3.5 h-3.5" />
+                          <span>Backend</span>
+                        </button>
+
+                        <button
+                          onClick={() => setMatchRole('AI')}
+                          className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
+                            matchRole === 'AI'
+                              ? 'bg-black text-white dark:bg-white dark:text-black shadow-xs'
+                              : 'text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                          }`}
+                        >
+                          <Zap className="w-3.5 h-3.5" />
+                          <span>AI</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Unclickable Visual Fake Candidate Cards (Controlled purely by Frontend/Backend/AI buttons) */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pointer-events-none select-none my-auto">
+                      {candidateProfiles[matchRole].map((dev, idx) => (
+                        <div
+                          key={idx}
+                          className="bg-gray-50 dark:bg-gray-900/90 border border-gray-200 dark:border-gray-800 p-4 rounded-2xl shadow-xs flex flex-col justify-between"
+                        >
+                          <div>
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center gap-3">
+                                <div className="w-9 h-9 rounded-full bg-white dark:bg-black border border-gray-200 dark:border-gray-700 flex items-center justify-center font-bold text-xs text-gray-900 dark:text-white">
+                                  {dev.initials}
+                                </div>
+                                <div>
+                                  <h5 className="font-bold text-sm text-gray-900 dark:text-white">{dev.name}</h5>
+                                  <span className="text-[11px] text-gray-500 dark:text-gray-400 font-semibold">{dev.matchRate} Stack Match</span>
+                                </div>
                               </div>
-                              <div>
-                                <h5 className="font-bold text-sm text-gray-900 dark:text-white">{dev.name}</h5>
-                                <span className="text-[11px] text-gray-500 dark:text-gray-400 font-semibold">98% Stack Match</span>
-                              </div>
+
+                              <span className="flex items-center gap-1 text-[11px] bg-white dark:bg-black text-gray-800 dark:text-gray-200 px-2.5 py-1 rounded-full font-semibold border border-gray-200 dark:border-gray-800">
+                                <GraduationCap className="w-3.5 h-3.5 text-gray-400" />
+                                <span>{dev.college}</span>
+                              </span>
                             </div>
 
-                            <span className="flex items-center gap-1 text-[11px] bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-2.5 py-1 rounded-full font-semibold border border-gray-200 dark:border-gray-700">
-                              <GraduationCap className="w-3.5 h-3.5 text-gray-500" />
-                              <span>{dev.college}</span>
-                            </span>
+                            <p className="text-xs text-gray-600 dark:text-gray-400 mb-3 leading-relaxed italic">
+                              "{dev.bio}"
+                            </p>
+
+                            <div className="flex flex-wrap gap-1.5 mb-3">
+                              {dev.stack.map((s, sIdx) => (
+                                <span key={sIdx} className="text-[10px] bg-white dark:bg-black text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-800 px-2 py-0.5 rounded-md font-mono font-semibold">
+                                  {s}
+                                </span>
+                              ))}
+                            </div>
                           </div>
 
-                          <p className="text-xs text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
-                            "{dev.bio}"
-                          </p>
-
-                          <div className="flex flex-wrap gap-1.5 mb-5">
-                            {dev.stack.map((s, sIdx) => (
-                              <span key={sIdx} className="text-[11px] bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-700 px-2.5 py-0.5 rounded-md font-mono font-semibold">
-                                {s}
-                              </span>
-                            ))}
+                          {/* Unclickable Visual Badge Button */}
+                          <div className="w-full bg-black text-white dark:bg-white dark:text-black font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 opacity-90 cursor-default">
+                            <span>Send Match Request</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
                           </div>
                         </div>
+                      ))}
+                    </div>
 
-                        <a
-                          href="/teammates"
-                          className="w-full bg-black text-white dark:bg-white dark:text-black hover:opacity-90 transition font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-sm"
-                        >
-                          <span>Send Match Request</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </a>
+                    {/* Bottom Status Bar */}
+                    <div className="pt-3 border-t border-gray-200 dark:border-gray-800 text-xs text-gray-500 dark:text-gray-400 text-center font-medium">
+                      Click Frontend / Backend / AI buttons above to preview domain-specific teammate matches
+                    </div>
+                  </motion.div>
+                )}
+
+                {/* FEATURE 2: LIVE COLLABORATIVE WORKSPACES */}
+                {sandboxTab === 'workspace' && (
+                  <motion.div
+                    key="workspace"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.25 }}
+                    className="h-full flex flex-col justify-between font-mono text-xs select-none pointer-events-none"
+                  >
+                    <div className="flex items-center justify-between pb-3 border-b border-gray-200 dark:border-gray-800 font-sans">
+                      <div>
+                        <h4 className="font-extrabold text-xl text-gray-900 dark:text-white">Real-Time Collaborative Workspaces</h4>
+                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                          Code live together with multi-cursor sync, integrated audio lounge & terminal output logs.
+                        </p>
                       </div>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
+                      <span className="text-xs font-mono text-gray-800 dark:text-gray-200 font-bold bg-gray-50 dark:bg-gray-900 px-3 py-1 rounded-full border border-gray-200 dark:border-gray-800">
+                        ROOM: #capstone-ai-squad
+                      </span>
+                    </div>
 
-              {/* FEATURE 2: LIVE COLLABORATIVE WORKSPACES */}
-              {sandboxTab === 'workspace' && (
-                <motion.div
-                  key="workspace"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.25 }}
-                  className="space-y-4 font-mono text-xs"
-                >
-                  <div className="flex items-center justify-between pb-3 border-b border-gray-200 dark:border-gray-800 font-sans">
-                    <div>
-                      <h4 className="font-extrabold text-base text-gray-900 dark:text-white">Real-Time Collaborative Workspaces</h4>
+                    <div className="bg-black text-gray-200 p-5 rounded-2xl space-y-2.5 leading-relaxed shadow-md border border-gray-800 my-auto">
+                      <p><span className="text-purple-400">import</span> &#123; createRoom, syncState &#125; <span className="text-purple-400">from</span> <span className="text-gray-300">'@codehub/realtime'</span>;</p>
+                      <p><span className="text-purple-400">import</span> &#123; aiCodeReview &#125; <span className="text-purple-400">from</span> <span className="text-gray-300">'@codehub/ai'</span>;</p>
+                      <br />
+                      <p><span className="text-blue-400 font-bold">export default function</span> <span className="text-yellow-300">SquadSession</span>() &#123;</p>
+                      <p className="pl-4"><span className="text-purple-400">const</span> [squad] = useState([<span className="text-gray-300">'Asha'</span>, <span className="text-gray-300">'Marcus'</span>, <span className="text-gray-300">'You'</span>]);</p>
+                      <p className="pl-4 flex items-center gap-2">
+                        <span className="text-purple-400">const</span> state = syncState(<span className="text-gray-300">'LIVE_SYNC'</span>);
+                        <span className="bg-gray-800 text-gray-200 border border-gray-700 text-[10px] px-2 py-0.5 rounded font-sans font-semibold">
+                          Asha is editing line 14...
+                        </span>
+                      </p>
+                      <p className="pl-4 text-gray-500">// Squad audio lounge connected 🎧</p>
+                      <p>&#123;</p>
+                    </div>
+
+                    <div className="pt-3 border-t border-gray-200 dark:border-gray-800 flex items-center justify-between text-xs text-gray-600 dark:text-gray-400 font-sans">
+                      <span className="flex items-center gap-1.5">
+                        <CheckCircle2 className="w-4 h-4 text-gray-500" /> Multi-cursor live editing
+                      </span>
+                      <span className="flex items-center gap-1.5">
+                        <CheckCircle2 className="w-4 h-4 text-gray-500" /> Integrated voice lounge
+                      </span>
+                    </div>
+                  </motion.div>
+                )}
+
+                {/* FEATURE 3: TASK KANBAN SPRINTS */}
+                {sandboxTab === 'kanban' && (
+                  <motion.div
+                    key="kanban"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.25 }}
+                    className="h-full flex flex-col justify-between select-none pointer-events-none"
+                  >
+                    <div className="flex items-center justify-between pb-3 border-b border-gray-200 dark:border-gray-800">
+                      <div>
+                        <h4 className="font-extrabold text-xl text-gray-900 dark:text-white">Project Sprint Kanban Boards</h4>
+                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                          Simple drag-and-drop task tracking so your student squad stays accountable and meets deadlines.
+                        </p>
+                      </div>
+                      <span className="text-xs font-bold text-gray-800 dark:text-gray-200 bg-gray-50 dark:bg-gray-900 px-3 py-1 rounded-full border border-gray-200 dark:border-gray-800">
+                        80% Sprint Completed
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs my-auto">
+                      <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-4 rounded-2xl">
+                        <p className="font-bold text-gray-500 mb-3 uppercase text-[10px] tracking-wider">TO DO (1)</p>
+                        <div className="bg-white dark:bg-black p-3 rounded-xl border border-gray-200 dark:border-gray-800">
+                          <p className="font-semibold text-gray-900 dark:text-gray-100">Setup Redis Caching</p>
+                          <span className="text-[10px] text-gray-400 mt-1 block">Assigned to Marcus</span>
+                        </div>
+                      </div>
+
+                      <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-4 rounded-2xl">
+                        <p className="font-bold text-gray-700 dark:text-gray-300 mb-3 uppercase text-[10px] tracking-wider">IN PROGRESS (1)</p>
+                        <div className="bg-white dark:bg-black p-3 rounded-xl border border-gray-200 dark:border-gray-800">
+                          <p className="font-semibold text-gray-900 dark:text-gray-100">Build Landing Page UI</p>
+                          <span className="text-[10px] text-gray-400 mt-1 block">Assigned to Asha</span>
+                        </div>
+                      </div>
+
+                      <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-4 rounded-2xl">
+                        <p className="font-bold text-gray-500 mb-3 uppercase text-[10px] tracking-wider">DONE (3)</p>
+                        <div className="bg-white dark:bg-black p-3 rounded-xl border border-gray-200 dark:border-gray-800 line-through text-gray-400">
+                          Database Schema Setup
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="pt-3 border-t border-gray-200 dark:border-gray-800 text-xs text-gray-500 dark:text-gray-400 text-center font-medium">
+                      Visual preview of project sprint task board
+                    </div>
+                  </motion.div>
+                )}
+
+                {/* FEATURE 4: ZERO-TOXIC DEV Q&A */}
+                {sandboxTab === 'qa' && (
+                  <motion.div
+                    key="qa"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.25 }}
+                    className="h-full flex flex-col justify-between select-none pointer-events-none"
+                  >
+                    <div className="pb-3 border-b border-gray-200 dark:border-gray-800">
+                      <h4 className="font-extrabold text-xl text-gray-900 dark:text-white">Zero-Toxic Developer Q&A Community</h4>
                       <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                        Code live together with multi-cursor sync, integrated audio lounge & terminal output logs.
+                        Ask questions without fear of toxic moderation, earn Aura Points, and build verified reputation badges.
                       </p>
                     </div>
-                    <span className="text-xs font-mono text-gray-600 dark:text-gray-300 font-bold bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded-full border border-gray-200 dark:border-gray-700">
-                      ROOM: #capstone-ai-squad
-                    </span>
-                  </div>
 
-                  <div className="bg-black text-gray-200 p-5 rounded-2xl space-y-2.5 leading-relaxed shadow-md">
-                    <p><span className="text-purple-400">import</span> &#123; createRoom, syncState &#125; <span className="text-purple-400">from</span> <span className="text-gray-300">'@codehub/realtime'</span>;</p>
-                    <p><span className="text-purple-400">import</span> &#123; aiCodeReview &#125; <span className="text-purple-400">from</span> <span className="text-gray-300">'@codehub/ai'</span>;</p>
-                    <br />
-                    <p><span className="text-blue-400 font-bold">export default function</span> <span className="text-yellow-300">SquadSession</span>() &#123;</p>
-                    <p className="pl-4"><span className="text-purple-400">const</span> [squad] = useState([<span className="text-gray-300">'Asha'</span>, <span className="text-gray-300">'Marcus'</span>, <span className="text-gray-300">'You'</span>]);</p>
-                    <p className="pl-4 flex items-center gap-2">
-                      <span className="text-purple-400">const</span> state = syncState(<span className="text-gray-300">'LIVE_SYNC'</span>);
-                      <span className="bg-gray-800 text-gray-200 border border-gray-700 text-[10px] px-2 py-0.5 rounded font-sans font-semibold">
-                        Asha is editing line 14...
-                      </span>
-                    </p>
-                    <p className="pl-4 text-gray-500">// Squad audio lounge connected 🎧</p>
-                    <p>&#123;</p>
-                  </div>
+                    <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-5 rounded-2xl shadow-xs my-auto">
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="bg-white dark:bg-black text-gray-800 dark:text-gray-200 text-[11px] font-bold px-3 py-1 rounded-full border border-gray-200 dark:border-gray-800">
+                          ✓ SOLVED (+50 AURA POINTS)
+                        </span>
+                        <span className="text-xs text-gray-500">Asked in #web-development</span>
+                      </div>
 
-                  <div className="flex flex-wrap items-center justify-between text-xs text-gray-600 dark:text-gray-400 font-sans pt-2">
-                    <span className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-4 h-4 text-gray-500" /> Multi-cursor live editing
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-4 h-4 text-gray-500" /> Integrated voice lounge
-                    </span>
-                  </div>
-                </motion.div>
-              )}
+                      <h5 className="font-extrabold text-base text-gray-900 dark:text-white mb-2">
+                        "How to fix React 19 hydration mismatch when using LocalStorage?"
+                      </h5>
 
-              {/* FEATURE 3: TASK KANBAN SPRINTS */}
-              {sandboxTab === 'kanban' && (
-                <motion.div
-                  key="kanban"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.25 }}
-                  className="space-y-4"
-                >
-                  <div className="flex items-center justify-between pb-3 border-b border-gray-200 dark:border-gray-800">
-                    <div>
-                      <h4 className="font-extrabold text-base text-gray-900 dark:text-white">Project Sprint Kanban Boards</h4>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                        Simple drag-and-drop task tracking so your student squad stays accountable and meets deadlines.
+                      <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed mb-3">
+                        Top Answer by Marcus M. (UCLA Senior): "Wrap your state read inside a useEffect hook..."
                       </p>
-                    </div>
-                    <span className="text-xs font-bold text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded-full border border-gray-200 dark:border-gray-700">
-                      80% Sprint Completed
-                    </span>
-                  </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-                    <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-4 rounded-2xl">
-                      <p className="font-bold text-gray-500 mb-3 uppercase text-[10px] tracking-wider">TO DO (1)</p>
-                      <div className="bg-gray-50 dark:bg-gray-800 p-3 rounded-xl border border-gray-200 dark:border-gray-700">
-                        <p className="font-semibold text-gray-800 dark:text-gray-200">Setup Redis Caching</p>
-                        <span className="text-[10px] text-gray-400 mt-1 block">Assigned to Marcus</span>
+                      <div className="bg-black text-gray-200 p-3 rounded-xl font-mono text-xs border border-gray-800">
+                        <p><span className="text-purple-400">useEffect</span>(() =&gt; &#123; setTheme(localStorage.getItem(<span className="text-gray-300">'theme'</span>)); &#125;, []);</p>
                       </div>
                     </div>
 
-                    <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-4 rounded-2xl">
-                      <p className="font-bold text-gray-700 dark:text-gray-300 mb-3 uppercase text-[10px] tracking-wider">IN PROGRESS (1)</p>
-                      <div className="bg-gray-50 dark:bg-gray-800 p-3 rounded-xl border border-gray-200 dark:border-gray-700">
-                        <p className="font-semibold text-gray-900 dark:text-gray-100">Build Landing Page UI</p>
-                        <span className="text-[10px] text-gray-400 mt-1 block">Assigned to Asha</span>
-                      </div>
+                    <div className="pt-3 border-t border-gray-200 dark:border-gray-800 text-xs text-gray-500 dark:text-gray-400 text-center font-medium">
+                      Visual preview of zero-judgment developer Q&A post
                     </div>
-
-                    <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-4 rounded-2xl">
-                      <p className="font-bold text-gray-500 mb-3 uppercase text-[10px] tracking-wider">DONE (3)</p>
-                      <div className="bg-gray-50 dark:bg-gray-800 p-3 rounded-xl border border-gray-200 dark:border-gray-700 line-through text-gray-400">
-                        Database Schema Setup
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-
-              {/* FEATURE 4: ZERO-TOXIC DEV Q&A */}
-              {sandboxTab === 'qa' && (
-                <motion.div
-                  key="qa"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.25 }}
-                  className="space-y-4"
-                >
-                  <div className="pb-3 border-b border-gray-200 dark:border-gray-800">
-                    <h4 className="font-extrabold text-base text-gray-900 dark:text-white">Zero-Toxic Developer Q&A Community</h4>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                      Ask questions without fear of toxic moderation, earn Aura Points, and build verified reputation badges.
-                    </p>
-                  </div>
-
-                  <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-5 rounded-2xl shadow-sm">
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 text-[11px] font-bold px-3 py-1 rounded-full border border-gray-200 dark:border-gray-700">
-                        ✓ SOLVED (+50 AURA POINTS)
-                      </span>
-                      <span className="text-xs text-gray-500">Asked in #web-development</span>
-                    </div>
-
-                    <h5 className="font-extrabold text-base text-gray-900 dark:text-white mb-2">
-                      "How to fix React 19 hydration mismatch when using LocalStorage?"
-                    </h5>
-
-                    <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
-                      Top Answer by Marcus M. (UCLA Senior): "Wrap your state read inside a useEffect hook to ensure client-side execution after initial render..."
-                    </p>
-
-                    <div className="bg-black text-gray-200 p-3.5 rounded-xl font-mono text-xs">
-                      <p><span className="text-purple-400">useEffect</span>(() =&gt; &#123;</p>
-                      <p className="pl-4">setTheme(localStorage.getItem(<span className="text-gray-300">'theme'</span>));</p>
-                      <p>&#125;, []);</p>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            {/* Bottom Status Bar */}
-            <div className="pt-4 border-t border-gray-200 dark:border-gray-800 text-xs text-gray-500 dark:text-gray-400 text-center font-medium">
-              Click tabs in the navigation bar above to explore CodeHub features
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </section>
 
       {/* ─────────────────────────────────────────────
