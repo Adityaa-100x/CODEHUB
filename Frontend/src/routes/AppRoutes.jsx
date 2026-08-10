@@ -1,0 +1,117 @@
+import React, { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+import ThreeBackground from '../components/ThreeBackground';
+import DemoModal from '../components/DemoModal';
+import OnboardingModal from '../components/OnboardingModal';
+import { useAppStore } from '../store/useAppStore';
+
+import Landing from '../pages/Landing/Landing';
+import SignIn from '../pages/Auth/SignIn';
+import SignUp from '../pages/Auth/SignUp';
+import ForgotPassword from '../pages/Auth/ForgotPassword';
+import ResetPassword from '../pages/Auth/ResetPassword';
+import Profile from '../pages/Profile/Profile';
+import QA from '../pages/QA/QA';
+import Tasks from '../pages/Tasks/Tasks';
+import Teammates from '../pages/Teammates/Teammates';
+import News from '../pages/News/News';
+
+// Protected Route Wrapper - Requires Authenticated User Session
+const ProtectedRoute = ({ children }) => {
+  const { user } = useAppStore();
+  if (!user) {
+    return <Navigate to="/signin" replace />;
+  }
+  return children;
+};
+
+const AppRoutes = () => {
+  const { theme } = useAppStore();
+
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [theme]);
+
+  return (
+    <BrowserRouter>
+      <div className="relative min-h-screen flex flex-col bg-white text-black dark:bg-black dark:text-white transition-colors duration-300 selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
+        {/* Ambient Subtle Background */}
+        <ThreeBackground />
+
+        {/* Global Navigation Header */}
+        <Navbar />
+
+        {/* Global Demo Modal Popup */}
+        <DemoModal />
+
+        {/* First Time OAuth User Onboarding Popup */}
+        <OnboardingModal />
+
+        {/* Dynamic Route Pages */}
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<Landing />} />
+            <Route path="/signin" element={<SignIn />} />
+            <Route path="/signup" element={<SignUp />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
+            
+            {/* Protected Workspace Content Routes */}
+            <Route
+              path="/profile"
+              element={
+                <ProtectedRoute>
+                  <Profile />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/qa"
+              element={
+                <ProtectedRoute>
+                  <QA />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/tasks"
+              element={
+                <ProtectedRoute>
+                  <Tasks />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/teammates"
+              element={
+                <ProtectedRoute>
+                  <Teammates />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/news"
+              element={
+                <ProtectedRoute>
+                  <News />
+                </ProtectedRoute>
+              }
+            />
+          </Routes>
+        </main>
+
+        {/* Global Footer */}
+        <Footer />
+      </div>
+    </BrowserRouter>
+  );
+};
+
+export default AppRoutes;
