@@ -28,14 +28,15 @@ import { useAppStore } from '../../store/useAppStore';
    TEXT ANIMATION EFFECTS (SPRING & BLUR REVEALS)
 ───────────────────────────────────────────── */
 
-// Premium word-by-word staggered spring + blur pop-in text effect (guarantees words never break mid-word)
+// Premium word-by-word staggered spring + blur pop-in text effect (guarantees text is immediately visible on visit)
 const HeroTextAnimation = ({ text, delayOffset = 0 }) => {
+  if (!text) return null;
   const words = text.split(' ');
   const container = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 1 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.09, delayChildren: 0.08 + delayOffset },
+      transition: { staggerChildren: 0.08, delayChildren: delayOffset },
     },
   };
   const child = {
@@ -47,10 +48,10 @@ const HeroTextAnimation = ({ text, delayOffset = 0 }) => {
       transition: { type: 'spring', damping: 14, stiffness: 120 },
     },
     hidden: {
-      opacity: 0,
-      y: 24,
-      filter: 'blur(10px)',
-      scale: 0.95,
+      opacity: 1,
+      y: 0,
+      filter: 'blur(0px)',
+      scale: 1,
     },
   };
 
@@ -58,7 +59,7 @@ const HeroTextAnimation = ({ text, delayOffset = 0 }) => {
     <motion.span
       className="inline-flex flex-wrap justify-center gap-x-3 sm:gap-x-4 gap-y-1"
       variants={container}
-      initial="hidden"
+      initial="visible"
       animate="visible"
     >
       {words.map((word, index) => (
@@ -75,14 +76,15 @@ const HeroTextAnimation = ({ text, delayOffset = 0 }) => {
   );
 };
 
-// Word-by-word Blur & Fade Reveal
+// Word-by-word Reveal (Guaranteed 100% visible immediately when user visits the page)
 const BlurTextAnimation = ({ text }) => {
+  if (!text) return null;
   const words = text.split(' ');
   const container = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 1 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.06 },
+      transition: { staggerChildren: 0.05 },
     },
   };
   const child = {
@@ -90,12 +92,12 @@ const BlurTextAnimation = ({ text }) => {
       opacity: 1,
       filter: 'blur(0px)',
       y: 0,
-      transition: { duration: 0.4 },
+      transition: { duration: 0.3 },
     },
     hidden: {
-      opacity: 0,
-      filter: 'blur(8px)',
-      y: 12,
+      opacity: 1,
+      filter: 'blur(0px)',
+      y: 0,
     },
   };
 
@@ -103,9 +105,8 @@ const BlurTextAnimation = ({ text }) => {
     <motion.span
       className="inline-block"
       variants={container}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
+      initial="visible"
+      animate="visible"
     >
       {words.map((word, index) => (
         <motion.span variants={child} key={index} className="inline-block mr-2 sm:mr-3">
@@ -368,12 +369,12 @@ const Landing = () => {
         ───────────────────────────────────────────── */}
         <div className="relative mt-8">
           {/* Subtle Ambient Flanking Highlights to eliminate void side gaps */}
-          <div className="hidden lg:flex justify-between items-center text-[11px] font-mono text-gray-400 dark:text-gray-500 mb-3 px-2">
-            <span className="flex items-center gap-1.5 font-bold">
+          <div className="hidden lg:flex justify-between items-center text-xs sm:text-sm font-tagline text-gray-400 dark:text-gray-400 mb-3 px-2">
+            <span className="flex items-center gap-1.5 font-extrabold">
               <Sparkles className="w-3.5 h-3.5 text-gray-400" />
               FEATURE PLAYGROUND
             </span>
-            <span className="flex items-center gap-1.5">
+            <span className="flex items-center gap-1.5 font-extrabold">
               <ShieldCheck className="w-3.5 h-3.5 text-gray-400" />
               VERIFIED STUDENT WORKSPACES
             </span>
@@ -724,52 +725,86 @@ const Landing = () => {
          WHAT IS CODEHUB? DEEP-DIVE FEATURE BLOCKS
       ───────────────────────────────────────────── */}
       <section className="py-20 px-6 max-w-6xl mx-auto space-y-20" id="community">
-        <div className="text-center max-w-3xl mx-auto">
-          <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">WHAT IS CODEHUB?</p>
-          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-gray-900 dark:text-white">
-            <BlurTextAnimation text="Everything a college developer needs." />
+        <div className="text-center max-w-4xl mx-auto">
+          <p className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 mb-3 flex items-center justify-center gap-2">
+            <Sparkles className="w-4 h-4 text-gray-400" />
+            <span>THE CODEHUB ECOSYSTEM</span>
+            <Sparkles className="w-4 h-4 text-gray-400" />
+          </p>
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-[1.15]">
+            <BlurTextAnimation text="Stop coding alone." />
+            <span className="text-gray-500 dark:text-gray-400 font-extrabold block mt-2">
+              <BlurTextAnimation text="Match squadmates, collaborate & ship real projects." />
+            </span>
           </h2>
-          <p className="text-gray-600 dark:text-gray-400 text-base md:text-lg mt-3">
-            Designed specifically for student squads, hackathon teams, and self-taught coders.
+          <p className="text-gray-600 dark:text-gray-400 text-base md:text-lg mt-4 max-w-2xl mx-auto font-medium">
+            Designed specifically for student developers, hackathon teams, capstone squads, and self-taught builders.
           </p>
         </div>
 
         {/* Feature 1: Teammate Matchmaker */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <motion.div
+          initial={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
+        >
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-gray-400 block mb-2">01 / MATCHMAKING</span>
-            <h3 className="text-3xl font-black text-gray-900 dark:text-white leading-tight">
+            <span className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 block mb-2">01 / MATCHMAKING</span>
+            <h3 className="text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white leading-tight font-tagline tracking-tight">
               Teammate Matchmaker — Stop Solo-Queuing Your Projects.
             </h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base mt-4 leading-relaxed">
+            <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base mt-4 leading-relaxed">
               Finding reliable team members for hackathons, capstones, or side hustles shouldn't feel like cold-messaging strangers. CodeHub matches you with coders based on tech stack affinity (React, Python, Flutter, Go), college/batch, and project commitment.
             </p>
-            <ul className="mt-6 space-y-2 text-xs font-semibold text-gray-700 dark:text-gray-300">
-              <li className="flex items-center gap-2">✓ Filter by stack, availability & college chapter</li>
-              <li className="flex items-center gap-2">✓ Zero awkward DMs or ghosting</li>
-              <li className="flex items-center gap-2">✓ Build squads for hackathons & capstone projects</li>
+            <ul className="mt-6 space-y-3">
+              {[
+                'Filter by stack, availability & college chapter',
+                'Zero awkward DMs or ghosting',
+                'Build squads for hackathons & capstone projects'
+              ].map((item, i) => (
+                <motion.li
+                  key={i}
+                  whileHover={{ x: 5 }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                  className="flex items-center gap-3 text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200"
+                >
+                  <span className="w-5 h-5 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center font-extrabold text-[11px] shrink-0 shadow-xs">✓</span>
+                  <span>{item}</span>
+                </motion.li>
+              ))}
             </ul>
           </div>
 
-          <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-6 rounded-3xl space-y-3">
-            <div className="text-xs font-bold uppercase text-gray-400">Match Preview</div>
-            <div className="bg-white dark:bg-gray-950 p-4 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
-              <p className="font-bold text-sm text-gray-900 dark:text-white">Asha K. (React + Tailwind)</p>
-              <p className="text-xs text-gray-500 mt-1">"Looking for a backend developer to build a GenAI SaaS MVP."</p>
-              <div className="mt-3 flex items-center justify-between">
-                <span className="text-[11px] text-gray-600 dark:text-gray-400 font-bold">98% Match Affinity</span>
-                <a href="/teammates" className="text-xs font-bold underline">Match Squad</a>
+          <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-6 rounded-3xl space-y-3 pointer-events-none select-none shadow-sm">
+            <div className="text-xs font-bold uppercase text-gray-400 font-tagline">Match Preview</div>
+            <div className="bg-white dark:bg-gray-950 p-5 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+              <p className="font-bold text-sm sm:text-base text-gray-900 dark:text-white">Asha K. (React + Tailwind)</p>
+              <p className="text-xs sm:text-sm text-gray-500 mt-1.5 italic">"Looking for a backend developer to build a GenAI SaaS MVP."</p>
+              <div className="mt-4 flex items-center justify-between">
+                <span className="text-xs text-gray-600 dark:text-gray-400 font-extrabold font-mono">98% Match Affinity</span>
+                <span className="text-xs font-bold bg-black text-white dark:bg-white dark:text-black px-3 py-1 rounded-lg">Match Squad</span>
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Feature 2: Real-time Workspaces */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div className="order-2 md:order-1 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-6 rounded-3xl font-mono text-xs">
-            <div className="text-xs font-bold uppercase text-gray-400 font-sans mb-3">Workspace Output Stream</div>
-            <div className="bg-black text-gray-300 p-4 rounded-2xl space-y-2">
-              <p className="text-gray-300">&gt; Socket room #web-squad active</p>
+        <motion.div
+          initial={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
+        >
+          <div className="order-2 md:order-1 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-6 rounded-3xl font-mono text-xs pointer-events-none select-none shadow-sm">
+            <div className="text-xs font-bold uppercase text-gray-400 font-tagline mb-3">Workspace Output Stream</div>
+            <div className="bg-black text-gray-300 p-5 rounded-2xl space-y-2.5 shadow-inner">
+              <p className="text-gray-300 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span>&gt; Socket room #web-squad active</span>
+              </p>
               <p>&gt; Asha pushed commit "Updated navbar responsive layout"</p>
               <p>&gt; Marcus joined audio lounge</p>
               <p className="text-gray-400">&gt; Sub-15ms live state synchronization</p>
@@ -777,46 +812,81 @@ const Landing = () => {
           </div>
 
           <div className="order-1 md:order-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-gray-400 block mb-2">02 / WORKSPACES</span>
-            <h3 className="text-3xl font-black text-gray-900 dark:text-white leading-tight">
+            <span className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 block mb-2">02 / WORKSPACES</span>
+            <h3 className="text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white leading-tight font-tagline tracking-tight">
               Real-Time Workspaces — Cook Code Together.
             </h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base mt-4 leading-relaxed">
+            <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base mt-4 leading-relaxed">
               Dedicated project spaces for your squad. Multi-cursor live code editing, integrated dev audio rooms, shared env variables, and terminal logs so everyone stays synchronized without switching between five different apps.
             </p>
-            <ul className="mt-6 space-y-2 text-xs font-semibold text-gray-700 dark:text-gray-300">
-              <li className="flex items-center gap-2">✓ Multi-cursor live editing with instant state sync</li>
-              <li className="flex items-center gap-2">✓ Integrated squad voice lounge & terminal streaming</li>
-              <li className="flex items-center gap-2">✓ Zero lag collaborative environment</li>
+            <ul className="mt-6 space-y-3">
+              {[
+                'Multi-cursor live editing with instant state sync',
+                'Integrated squad voice lounge & terminal streaming',
+                'Zero lag collaborative environment'
+              ].map((item, i) => (
+                <motion.li
+                  key={i}
+                  whileHover={{ x: 5 }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                  className="flex items-center gap-3 text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200"
+                >
+                  <span className="w-5 h-5 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center font-extrabold text-[11px] shrink-0 shadow-xs">✓</span>
+                  <span>{item}</span>
+                </motion.li>
+              ))}
             </ul>
           </div>
-        </div>
+        </motion.div>
 
         {/* Feature 3: Kanban & Task Management */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <motion.div
+          initial={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
+        >
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-gray-400 block mb-2">03 / PROJECT SPRINTS</span>
-            <h3 className="text-3xl font-black text-gray-900 dark:text-white leading-tight">
+            <span className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 block mb-2">03 / PROJECT SPRINTS</span>
+            <h3 className="text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white leading-tight font-tagline tracking-tight">
               Kanban Boards — Keep Your Team Accountable.
             </h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base mt-4 leading-relaxed">
+            <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base mt-4 leading-relaxed">
               Simple drag-and-drop task tracking built specifically for student teams. Assign tasks, track progress, set milestones, and avoid night-before-deadline panics.
             </p>
-            <ul className="mt-6 space-y-2 text-xs font-semibold text-gray-700 dark:text-gray-300">
-              <li className="flex items-center gap-2">✓ Drag & drop task columns (To Do, In Progress, Done)</li>
-              <li className="flex items-center gap-2">✓ Milestone countdowns & deadline notifications</li>
-              <li className="flex items-center gap-2">✓ Simple enough for 2-person college squads</li>
+            <ul className="mt-6 space-y-3">
+              {[
+                'Drag & drop task columns (To Do, In Progress, Done)',
+                'Milestone countdowns & deadline notifications',
+                'Simple enough for 2-person college squads'
+              ].map((item, i) => (
+                <motion.li
+                  key={i}
+                  whileHover={{ x: 5 }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                  className="flex items-center gap-3 text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200"
+                >
+                  <span className="w-5 h-5 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center font-extrabold text-[11px] shrink-0 shadow-xs">✓</span>
+                  <span>{item}</span>
+                </motion.li>
+              ))}
             </ul>
           </div>
 
-          <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-6 rounded-3xl space-y-3">
-            <div className="text-xs font-bold uppercase text-gray-400">Sprint Health Bar</div>
+          <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-6 rounded-3xl space-y-4 pointer-events-none select-none shadow-sm">
+            <div className="text-xs font-bold uppercase text-gray-400 font-tagline">Sprint Health Bar</div>
             <div className="w-full bg-gray-200 dark:bg-gray-800 h-3 rounded-full overflow-hidden">
-              <div className="bg-gray-800 dark:bg-gray-200 h-full w-4/5" />
+              <motion.div
+                initial={{ width: 0 }}
+                whileInView={{ width: '80%' }}
+                transition={{ duration: 1, ease: 'easeOut' }}
+                className="bg-black dark:bg-white h-full"
+              />
             </div>
-            <p className="text-xs font-bold text-right text-gray-700 dark:text-gray-300">80% Sprint Completed (4/5 Tasks Done)</p>
+            <p className="text-xs font-mono font-bold text-right text-gray-700 dark:text-gray-300">80% Sprint Completed (4/5 Tasks Done)</p>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* ─────────────────────────────────────────────
@@ -826,9 +896,12 @@ const Landing = () => {
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">EXPLORE DOMAINS</p>
-              <h2 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white">
-                <BlurTextAnimation text="Pick a track, or mix them." />
+              <p className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 mb-2">EXPLORE DOMAINS</p>
+              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-[1.15]">
+                <BlurTextAnimation text="Pick your tech domain." />
+                <span className="text-gray-500 dark:text-gray-400 font-extrabold block mt-1 text-2xl sm:text-3xl">
+                  <BlurTextAnimation text="Find teammates matched to your stack." />
+                </span>
               </h2>
             </div>
 
@@ -852,21 +925,19 @@ const Landing = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredTracks.map((track, idx) => (
-              <motion.a
+              <motion.div
                 key={idx}
-                href={`/teammates?domain=${encodeURIComponent(track.title)}`}
-                onClick={() => setActiveTrack(track.title)}
                 initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: idx * 0.06 }}
-                className="group block rounded-3xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-6 hover:shadow-xl transition-all border-gray-200 dark:hover:border-gray-700"
+                className="group block rounded-3xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-6 pointer-events-none select-none cursor-default"
               >
                 <div className="h-40 rounded-2xl overflow-hidden mb-4 bg-gray-100 dark:bg-gray-800">
-                  <img src={track.img} alt={track.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <img src={track.img} alt={track.title} className="w-full h-full object-cover" />
                 </div>
                 <div className="flex items-center justify-between mb-2">
-                  <h3 className="font-bold text-lg text-gray-900 dark:text-white group-hover:underline">{track.title}</h3>
+                  <h3 className="font-bold text-lg text-gray-900 dark:text-white">{track.title}</h3>
                   <span className="text-[11px] font-bold text-gray-400">{track.activeSquads}</span>
                 </div>
                 <p className="text-xs text-gray-500 dark:text-gray-400 mb-4 line-clamp-2">{track.desc}</p>
@@ -877,7 +948,7 @@ const Landing = () => {
                     </span>
                   ))}
                 </div>
-              </motion.a>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -887,43 +958,52 @@ const Landing = () => {
          HOW CODEHUB WORKS (3-STEP TIMELINE)
       ───────────────────────────────────────────── */}
       <section className="py-20 px-6 max-w-6xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">SIMPLE WORKFLOW</p>
-          <h2 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white">
-            <BlurTextAnimation text="From idea to shipped MVP in 3 steps." />
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <p className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 mb-3">SIMPLE WORKFLOW</p>
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-[1.15]">
+            <BlurTextAnimation text="From concept to shipped project." />
+            <span className="text-gray-500 dark:text-gray-400 font-extrabold block mt-2 text-2xl sm:text-3xl">
+              <BlurTextAnimation text="Three simple steps to build with your squad." />
+            </span>
           </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-8 rounded-3xl">
-            <div className="w-10 h-10 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center font-bold text-sm mb-6">
-              1
-            </div>
-            <h3 className="font-bold text-lg text-gray-900 dark:text-white mb-2">Create Your Profile</h3>
-            <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-              List your tech stack (React, Python, Flutter), your college chapter, and what you want to build next.
-            </p>
-          </div>
-
-          <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-8 rounded-3xl">
-            <div className="w-10 h-10 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center font-bold text-sm mb-6">
-              2
-            </div>
-            <h3 className="font-bold text-lg text-gray-900 dark:text-white mb-2">Match or Join a Squad</h3>
-            <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-              Find developers with complementary skills or start your own public project space to recruit teammates.
-            </p>
-          </div>
-
-          <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-8 rounded-3xl">
-            <div className="w-10 h-10 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center font-bold text-sm mb-6">
-              3
-            </div>
-            <h3 className="font-bold text-lg text-gray-900 dark:text-white mb-2">Build, Ship & Flex</h3>
-            <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-              Code live in real-time workspaces, complete Kanban sprints, collect Aura Points, and publish your live app.
-            </p>
-          </div>
+          {[
+            {
+              step: '1',
+              title: 'Create Your Profile',
+              desc: 'List your tech stack (React, Python, Flutter), your college chapter, and what you want to build next.'
+            },
+            {
+              step: '2',
+              title: 'Match or Join a Squad',
+              desc: 'Find developers with complementary skills or start your own public project space to recruit teammates.'
+            },
+            {
+              step: '3',
+              title: 'Build, Ship & Flex',
+              desc: 'Code live in real-time workspaces, complete Kanban sprints, collect Aura Points, and publish your live app.'
+            }
+          ].map((item, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 1, y: 0 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: idx * 0.1 }}
+              whileHover={{ y: -6 }}
+              className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-8 rounded-3xl pointer-events-none select-none cursor-default shadow-xs hover:shadow-md transition-all"
+            >
+              <div className="w-11 h-11 rounded-2xl bg-black text-white dark:bg-white dark:text-black flex items-center justify-center font-extrabold text-base mb-6 font-mono shadow-xs">
+                {item.step}
+              </div>
+              <h3 className="font-tagline font-extrabold text-xl text-gray-900 dark:text-white mb-2">{item.title}</h3>
+              <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed font-sans">
+                {item.desc}
+              </p>
+            </motion.div>
+          ))}
         </div>
       </section>
 
@@ -932,14 +1012,17 @@ const Landing = () => {
       ───────────────────────────────────────────── */}
       <section className="py-16 px-6 bg-gray-50 dark:bg-gray-950 border-y border-gray-200 dark:border-gray-800">
         <div className="max-w-6xl mx-auto text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">INTEGRATIONS</p>
-          <h2 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white mb-8">
-            Works with the tools you already use.
+          <p className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 mb-3">DEV ECOSYSTEM</p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-[1.15] mb-8">
+            <BlurTextAnimation text="Natively integrated with your dev stack." />
+            <span className="text-gray-500 dark:text-gray-400 font-extrabold block mt-2 text-xl sm:text-2xl">
+              <BlurTextAnimation text="Connect GitHub, VS Code, Slack & cloud platforms in seconds." />
+            </span>
           </h2>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
             {['GitHub', 'VS Code', 'Slack', 'Discord', 'Docker', 'Supabase', 'Vercel', 'Firebase'].map((tool, idx) => (
-              <div key={idx} className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-3.5 rounded-2xl font-bold text-xs text-gray-800 dark:text-gray-200 shadow-sm">
+              <div key={idx} className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-3.5 rounded-2xl font-bold text-xs text-gray-800 dark:text-gray-200 shadow-sm pointer-events-none select-none cursor-default">
                 {tool}
               </div>
             ))}
@@ -951,22 +1034,24 @@ const Landing = () => {
          TECH NEWS & PULSE
       ───────────────────────────────────────────── */}
       <section className="py-20 px-6 max-w-4xl mx-auto" id="news">
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-1">STAY INFORMED</p>
-            <h2 className="text-2xl sm:text-4xl font-black text-gray-900 dark:text-white">Tech & Code News</h2>
+            <p className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 mb-2">STAY INFORMED</p>
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-[1.15]">
+              <BlurTextAnimation text="Community pulse & tech news." />
+              <span className="text-gray-500 dark:text-gray-400 font-extrabold block mt-1 text-xl sm:text-2xl">
+                <BlurTextAnimation text="Articles, dev trends & student project showcases." />
+              </span>
+            </h2>
           </div>
-          <a href="/news" className="text-xs font-bold underline">View All →</a>
+          <a href="/news" className="text-xs font-bold underline shrink-0 hover:opacity-80 transition">View All →</a>
         </div>
 
         <div className="space-y-4">
           {newsItems.map((item, idx) => (
-            <a
+            <div
               key={idx}
-              href={item.url}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-5 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 hover:shadow-md transition block"
+              className="flex items-center gap-5 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 pointer-events-none select-none cursor-default"
             >
               <img src={item.img} alt={item.title} className="w-16 h-16 rounded-xl object-cover shrink-0" />
               <div className="flex-1 min-w-0">
@@ -981,7 +1066,7 @@ const Landing = () => {
                   ))}
                 </div>
               </div>
-            </a>
+            </div>
           ))}
         </div>
       </section>
@@ -993,8 +1078,13 @@ const Landing = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* FAQ */}
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">FAQ</p>
-            <h2 className="text-3xl font-black text-gray-900 dark:text-white mb-6">Frequently Asked Questions</h2>
+            <p className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 mb-2">GOT QUESTIONS?</p>
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white mb-6 leading-tight">
+              <BlurTextAnimation text="Everything you need to know." />
+              <span className="text-gray-500 dark:text-gray-400 font-extrabold block mt-1 text-xl sm:text-2xl">
+                <BlurTextAnimation text="Clear answers about CodeHub squads & workspaces." />
+              </span>
+            </h2>
 
             <div className="space-y-3">
               {faqs.map((faq, idx) => {
@@ -1022,13 +1112,16 @@ const Landing = () => {
 
           {/* CTA Card */}
           <div className="flex flex-col justify-center">
-            <div className="rounded-3xl border border-gray-200 dark:border-gray-800 p-8 shadow-xl bg-white dark:bg-gray-900 text-left">
-              <span className="text-xs font-bold uppercase tracking-widest text-gray-400 block mb-3">READY TO BUILD?</span>
-              <h3 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white leading-snug">
-                Spin up your first squad project workspace today.
+            <div className="rounded-3xl border border-gray-200 dark:border-gray-800 p-8 sm:p-10 shadow-xl bg-white dark:bg-gray-900 text-left">
+              <span className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 block mb-3">READY TO BUILD?</span>
+              <h3 className="text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white leading-tight">
+                Stop coding solo.
+                <span className="text-gray-500 dark:text-gray-400 font-extrabold block mt-1 text-xl sm:text-2xl">
+                  Spin up your squad workspace in 2 minutes.
+                </span>
               </h3>
               <p className="text-gray-600 dark:text-gray-400 text-sm mt-3 leading-relaxed">
-                Invite friends or get matched with complementary developers. Zero setup fee, 100% free forever.
+                Match with complementary coders, organize sprints, and build proof-of-work projects together. 100% free forever.
               </p>
 
               <div className="mt-8 flex flex-col sm:flex-row gap-4">

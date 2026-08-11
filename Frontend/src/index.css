@@ -23,6 +23,17 @@
   }
 }
 
+/* Custom font styles for section category sub-headings */
+.font-tagline {
+  font-family: 'Space Grotesk', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.18em;
+}
+
+.font-mono-tag {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.16em;
+}
+
 /* Explicit class-based dark mode fallbacks */
 .dark body {
   background-color: #000000 !important;
