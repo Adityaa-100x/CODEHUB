@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -18,6 +18,17 @@ import QA from '../pages/QA/QA';
 import Tasks from '../pages/Tasks/Tasks';
 import Teammates from '../pages/Teammates/Teammates';
 import News from '../pages/News/News';
+
+// Auto Scroll To Top Component on Route / Search Query Navigation
+const ScrollToTop = () => {
+  const { pathname, search } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname, search]);
+
+  return null;
+};
 
 // Protected Route Wrapper - Requires Authenticated User Session
 const ProtectedRoute = ({ children }) => {
@@ -41,6 +52,7 @@ const AppRoutes = () => {
 
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <div className="relative min-h-screen flex flex-col bg-white text-black dark:bg-black dark:text-white transition-colors duration-300 selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
         {/* Ambient Subtle Background */}
         <ThreeBackground />

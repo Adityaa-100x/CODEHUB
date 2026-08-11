@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Users,
@@ -138,50 +139,56 @@ const Landing = () => {
     {
       title: 'Web Development',
       category: 'Web Dev',
-      desc: 'React, Next.js, Node.js, TypeScript & full-stack applications.',
-      tags: ['React', 'Next.js', 'Node.js', 'Tailwind'],
-      img: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=600&auto=format&fit=crop',
+      desc: 'React 19, Next.js 15, Node.js, TypeScript & full-stack web applications.',
+      tags: ['React 19', 'Next.js', 'Node.js', 'Tailwind CSS'],
+      img: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop',
       activeSquads: '142 Active Squads',
+      badge: 'POPULAR TRACK',
     },
     {
       title: 'AI & Machine Learning',
       category: 'AI & ML',
-      desc: 'GenAI, LLMs, Computer Vision, PyTorch & Python backend.',
+      desc: 'GenAI SaaS MVPs, LLM RAG pipelines, PyTorch & Python backends.',
       tags: ['PyTorch', 'Python', 'OpenAI', 'FastAPI'],
-      img: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=600&auto=format&fit=crop',
+      img: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=800&auto=format&fit=crop',
       activeSquads: '98 Active Squads',
+      badge: 'TRENDING',
     },
     {
-      title: 'Mobile Apps',
+      title: 'Mobile App Development',
       category: 'Mobile',
-      desc: 'Flutter, React Native, Swift & cross-platform mobile apps.',
+      desc: 'Flutter 3, React Native, Swift & cross-platform iOS/Android apps.',
       tags: ['Flutter', 'React Native', 'Firebase', 'Swift'],
-      img: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=600&auto=format&fit=crop',
+      img: 'https://images.unsplash.com/photo-1526498460520-4c246339dccb?q=80&w=800&auto=format&fit=crop',
       activeSquads: '76 Active Squads',
+      badge: 'HIGH DEMAND',
     },
     {
-      title: 'Cybersecurity',
+      title: 'Cybersecurity & CTF',
       category: 'Cybersecurity',
-      desc: 'CTF challenges, ethical hacking, bounty hunting & security tools.',
+      desc: 'Ethical hacking, CTF challenges, bounty hunting & security tools.',
       tags: ['Linux', 'Python', 'CTF', 'Wireshark'],
-      img: 'https://images.unsplash.com/photo-1504805572947-34fad45aed93?q=80&w=600&auto=format&fit=crop',
+      img: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=800&auto=format&fit=crop',
       activeSquads: '54 Active Squads',
+      badge: 'ACTIVE COMMUNITY',
     },
     {
-      title: 'Open Source',
+      title: 'Open Source Squads',
       category: 'Open Source',
-      desc: 'First pull requests, GitHub contributions & public repositories.',
+      desc: 'First pull requests, public repo contributions & open dev tooling.',
       tags: ['Git', 'GitHub', 'Documentation', 'PRs'],
-      img: 'https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=600&auto=format&fit=crop',
+      img: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop',
       activeSquads: '110 Active Squads',
+      badge: 'BEGINNER FRIENDLY',
     },
     {
-      title: 'IoT & Hardware',
+      title: 'IoT & Hardware Systems',
       category: 'Hardware',
-      desc: 'Arduino, ESP32, microcontrollers, robotics & sensors.',
+      desc: 'Arduino, ESP32, microcontrollers, robotics & embedded C++.',
       tags: ['C++', 'Arduino', 'ESP32', 'Raspberry Pi'],
-      img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=600&auto=format&fit=crop',
+      img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop',
       activeSquads: '38 Active Squads',
+      badge: 'HARDWARE LAB',
     },
   ];
 
@@ -209,23 +216,26 @@ const Landing = () => {
     {
       title: 'Why Real-Time Pair Coding Is Saving College Project Teams',
       date: 'Aug 08, 2026',
-      tags: ['collaboration', 'student-devs'],
-      url: 'https://dev.to',
-      img: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=300&auto=format&fit=crop',
+      readTime: '4 min read',
+      tags: ['Collaboration', 'Student Devs'],
+      url: '/news',
+      img: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop',
     },
     {
       title: 'How to Build a Proof-of-Work Portfolio That Recruiters Actually Read',
       date: 'Aug 05, 2026',
-      tags: ['careers', 'portfolio'],
-      url: 'https://dev.to',
-      img: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=300&auto=format&fit=crop',
+      readTime: '6 min read',
+      tags: ['Careers', 'Portfolio'],
+      url: '/news',
+      img: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=800&auto=format&fit=crop',
     },
     {
       title: 'Overcoming Imposter Syndrome in Your First Open Source PR',
       date: 'Aug 01, 2026',
-      tags: ['open-source', 'beginners'],
-      url: 'https://dev.to',
-      img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=300&auto=format&fit=crop',
+      readTime: '5 min read',
+      tags: ['Open Source', 'Beginners'],
+      url: '/news',
+      img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800&auto=format&fit=crop',
     },
   ];
 
@@ -892,9 +902,9 @@ const Landing = () => {
       {/* ─────────────────────────────────────────────
          DISCOVER TRACKS & DOMAINS
       ───────────────────────────────────────────── */}
-      <section className="py-20 px-6 bg-gray-50 dark:bg-gray-950" id="projects">
+      <section className="py-20 px-6 bg-white dark:bg-black border-y border-gray-200/60 dark:border-gray-900" id="projects">
         <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
             <div>
               <p className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 mb-2">EXPLORE DOMAINS</p>
               <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-[1.15]">
@@ -905,16 +915,16 @@ const Landing = () => {
               </h2>
             </div>
 
-            {/* Filter Pills */}
-            <div className="flex flex-wrap gap-2 text-xs font-bold">
+            {/* Styled Filter Pills */}
+            <div className="flex flex-wrap gap-2 text-xs font-bold font-tagline">
               {['All', 'Web Dev', 'AI & ML', 'Mobile', 'Cybersecurity', 'Open Source', 'Hardware'].map((filter) => (
                 <button
                   key={filter}
                   onClick={() => setSelectedDomainFilter(filter)}
-                  className={`px-3 py-1.5 rounded-full transition cursor-pointer ${
+                  className={`px-4 py-2 rounded-full transition-all cursor-pointer shadow-xs border ${
                     selectedDomainFilter === filter
-                      ? 'bg-black text-white dark:bg-white dark:text-black'
-                      : 'bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-800 hover:border-gray-400'
+                      ? 'bg-black text-white dark:bg-white dark:text-black border-black dark:border-white shadow-md'
+                      : 'bg-gray-50 dark:bg-gray-900 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-800 hover:border-gray-400 dark:hover:border-gray-600'
                   }`}
                 >
                   {filter}
@@ -923,30 +933,72 @@ const Landing = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredTracks.map((track, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 1, y: 0 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.06 }}
-                className="group block rounded-3xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-6 pointer-events-none select-none cursor-default"
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                whileHover={{ y: -6 }}
+                className="group relative rounded-3xl bg-white dark:bg-gray-900/90 border border-gray-200 dark:border-gray-800 p-6 shadow-sm hover:shadow-xl hover:border-gray-400 dark:hover:border-gray-700 transition-all duration-300 overflow-hidden flex flex-col justify-between"
               >
-                <div className="h-40 rounded-2xl overflow-hidden mb-4 bg-gray-100 dark:bg-gray-800">
-                  <img src={track.img} alt={track.title} className="w-full h-full object-cover" />
+                <div>
+                  {/* Image Thumbnail with Overlay Badges */}
+                  <div className="relative h-48 rounded-2xl overflow-hidden mb-5 bg-gray-100 dark:bg-gray-800">
+                    <img
+                      src={track.img}
+                      alt={track.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                    
+                    {/* Badge Pill on Thumbnail Top-Left */}
+                    <div className="absolute top-3 left-3 bg-black/80 backdrop-blur-md border border-white/20 text-white text-[10px] font-mono font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-xs">
+                      {track.badge}
+                    </div>
+
+                    {/* Active Squads Counter Pill on Bottom-Left */}
+                    <div className="absolute bottom-3 left-3 flex items-center gap-2 bg-black/80 backdrop-blur-md border border-white/20 text-white text-xs font-mono font-bold px-3 py-1 rounded-full">
+                      <span>{track.activeSquads}</span>
+                    </div>
+                  </div>
+
+                  {/* Title & Category Description */}
+                  <div className="mb-2">
+                    <h3 className="font-tagline font-extrabold text-xl text-gray-900 dark:text-white leading-snug">
+                      {track.title}
+                    </h3>
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 mb-5 line-clamp-2 leading-relaxed font-sans">
+                    {track.desc}
+                  </p>
                 </div>
-                <div className="flex items-center justify-between mb-2">
-                  <h3 className="font-bold text-lg text-gray-900 dark:text-white">{track.title}</h3>
-                  <span className="text-[11px] font-bold text-gray-400">{track.activeSquads}</span>
-                </div>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mb-4 line-clamp-2">{track.desc}</p>
-                <div className="flex flex-wrap gap-1.5">
-                  {track.tags.map((tag, tIdx) => (
-                    <span key={tIdx} className="text-[10px] bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 px-2.5 py-0.5 rounded-full font-mono font-semibold">
-                      {tag}
-                    </span>
-                  ))}
+
+                <div>
+                  {/* Tech Stack Tags */}
+                  <div className="pt-4 border-t border-gray-100 dark:border-gray-800/80 flex flex-wrap gap-1.5 mb-5">
+                    {track.tags.map((tag, tIdx) => (
+                      <span
+                        key={tIdx}
+                        className="text-[11px] bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-700 px-2.5 py-1 rounded-lg font-mono font-semibold"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Redirect Button to Respective Community Page */}
+                  <Link
+                    to={`/teammates?domain=${encodeURIComponent(track.title)}`}
+                    onClick={() => setActiveTrack(track.title)}
+                    className="w-full bg-black text-white dark:bg-white dark:text-black font-extrabold text-xs py-3 px-4 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer hover:bg-gray-800 dark:hover:bg-gray-200"
+                  >
+                    <span>Explore {track.category} Community</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
                 </div>
               </motion.div>
             ))}
@@ -1033,118 +1085,162 @@ const Landing = () => {
       {/* ─────────────────────────────────────────────
          TECH NEWS & PULSE
       ───────────────────────────────────────────── */}
-      <section className="py-20 px-6 max-w-4xl mx-auto" id="news">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <section className="py-20 px-6 max-w-6xl mx-auto" id="news">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
           <div>
             <p className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 mb-2">STAY INFORMED</p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-[1.15]">
+            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-[1.15]">
               <BlurTextAnimation text="Community pulse & tech news." />
-              <span className="text-gray-500 dark:text-gray-400 font-extrabold block mt-1 text-xl sm:text-2xl">
+              <span className="text-gray-500 dark:text-gray-400 font-extrabold block mt-1 text-2xl sm:text-3xl">
                 <BlurTextAnimation text="Articles, dev trends & student project showcases." />
               </span>
             </h2>
           </div>
-          <a href="/news" className="text-xs font-bold underline shrink-0 hover:opacity-80 transition">View All →</a>
+          <Link
+            to="/news"
+            className="text-xs sm:text-sm font-extrabold text-gray-900 dark:text-white flex items-center gap-2 shrink-0 hover:underline font-tagline bg-gray-100 dark:bg-gray-900 px-5 py-2.5 rounded-full border border-gray-200 dark:border-gray-800 transition-all hover:border-gray-400 dark:hover:border-gray-600 shadow-xs"
+          >
+            <span>View All Articles</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
 
-        <div className="space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {newsItems.map((item, idx) => (
-            <div
+            <motion.div
               key={idx}
-              className="flex items-center gap-5 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 pointer-events-none select-none cursor-default"
+              initial={{ opacity: 1, y: 0 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: idx * 0.1 }}
+              whileHover={{ y: -6 }}
+              className="group rounded-3xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-6 flex flex-col justify-between shadow-xs hover:shadow-xl transition-all duration-300 overflow-hidden"
             >
-              <img src={item.img} alt={item.title} className="w-16 h-16 rounded-xl object-cover shrink-0" />
-              <div className="flex-1 min-w-0">
-                <h3 className="font-bold text-sm sm:text-base text-gray-900 dark:text-white truncate">{item.title}</h3>
-                <div className="flex items-center gap-2 mt-1 text-xs text-gray-400">
+              <div>
+                {/* Image Banner */}
+                <div className="h-48 rounded-2xl overflow-hidden mb-5 bg-gray-100 dark:bg-gray-800 relative">
+                  <img
+                    src={item.img}
+                    alt={item.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  />
+                  <div className="absolute top-3 left-3 bg-black/80 backdrop-blur-md border border-white/20 text-white text-[10px] font-mono font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-xs">
+                    {item.tags[0]}
+                  </div>
+                </div>
+
+                {/* Date & Read Time */}
+                <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-3 font-mono font-semibold">
                   <span>{item.date}</span>
                   <span>•</span>
-                  {item.tags.map((tag, tIdx) => (
-                    <span key={tIdx} className="bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded text-[10px] font-semibold text-gray-600 dark:text-gray-300">
-                      {tag}
-                    </span>
-                  ))}
+                  <span>{item.readTime}</span>
                 </div>
+
+                {/* Article Title */}
+                <h3 className="font-tagline font-extrabold text-lg sm:text-xl text-gray-900 dark:text-white leading-snug mb-3 group-hover:text-emerald-500 transition-colors">
+                  {item.title}
+                </h3>
               </div>
-            </div>
+
+              {/* Read Article Button Link */}
+              <div className="pt-4 border-t border-gray-100 dark:border-gray-800/80 flex items-center justify-between mt-4">
+                <Link
+                  to="/news"
+                  className="text-xs font-bold text-gray-900 dark:text-white flex items-center gap-1.5 hover:underline font-mono"
+                >
+                  <span>Read Article</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </div>
+            </motion.div>
           ))}
         </div>
       </section>
 
       {/* ─────────────────────────────────────────────
-         FAQ ACCORDION & CTA BANNER
+         FAQ ACCORDION & JOINING PLATFORM HERO BANNER
       ───────────────────────────────────────────── */}
-      <section className="py-20 px-6 max-w-6xl mx-auto" id="questions">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* FAQ */}
-          <div>
-            <p className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 mb-2">GOT QUESTIONS?</p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white mb-6 leading-tight">
-              <BlurTextAnimation text="Everything you need to know." />
-              <span className="text-gray-500 dark:text-gray-400 font-extrabold block mt-1 text-xl sm:text-2xl">
-                <BlurTextAnimation text="Clear answers about CodeHub squads & workspaces." />
-              </span>
-            </h2>
-
-            <div className="space-y-3">
-              {faqs.map((faq, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div
-                    key={idx}
-                    onClick={() => toggleFaq(idx)}
-                    className="border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden cursor-pointer hover:border-gray-400 transition"
-                  >
-                    <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 font-bold text-sm text-gray-900 dark:text-white">
-                      <span>{faq.q}</span>
-                      <span className="text-lg font-bold ml-2">{isOpen ? '−' : '+'}</span>
-                    </div>
-                    {isOpen && (
-                      <div className="p-4 bg-white dark:bg-gray-950 text-xs text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-200 dark:border-gray-800">
-                        {faq.a}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* CTA Card */}
-          <div className="flex flex-col justify-center">
-            <div className="rounded-3xl border border-gray-200 dark:border-gray-800 p-8 sm:p-10 shadow-xl bg-white dark:bg-gray-900 text-left">
-              <span className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 block mb-3">READY TO BUILD?</span>
-              <h3 className="text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white leading-tight">
-                Stop coding solo.
-                <span className="text-gray-500 dark:text-gray-400 font-extrabold block mt-1 text-xl sm:text-2xl">
-                  Spin up your squad workspace in 2 minutes.
-                </span>
-              </h3>
-              <p className="text-gray-600 dark:text-gray-400 text-sm mt-3 leading-relaxed">
-                Match with complementary coders, organize sprints, and build proof-of-work projects together. 100% free forever.
-              </p>
-
-              <div className="mt-8 flex flex-col sm:flex-row gap-4">
-                <a
-                  href="/signup"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-black text-white dark:bg-white dark:text-black px-7 py-3 rounded-full font-bold text-sm text-center hover:opacity-90 transition shadow-md"
-                >
-                  Create Workspace
-                </a>
-                <a
-                  href="/tasks"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 px-7 py-3 rounded-full font-bold text-sm text-center hover:bg-gray-100 dark:hover:bg-gray-800 transition"
-                >
-                  Browse Projects
-                </a>
-              </div>
-            </div>
-          </div>
+      <section className="py-20 px-6 max-w-5xl mx-auto" id="questions">
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <p className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 mb-3">GOT QUESTIONS?</p>
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-[1.15]">
+            <BlurTextAnimation text="Everything you need to know." />
+            <span className="text-gray-500 dark:text-gray-400 font-extrabold block mt-2 text-2xl sm:text-3xl">
+              <BlurTextAnimation text="Clear answers about CodeHub squads & workspaces." />
+            </span>
+          </h2>
         </div>
+
+        <div className="space-y-4">
+          {faqs.map((faq, idx) => {
+            const isOpen = openFaq === idx;
+            return (
+              <motion.div
+                key={idx}
+                className="border border-gray-200 dark:border-gray-800 rounded-3xl overflow-hidden transition-all shadow-xs hover:border-gray-400 dark:hover:border-gray-700 bg-white dark:bg-gray-900/60"
+              >
+                <button
+                  onClick={() => toggleFaq(idx)}
+                  className="w-full flex items-center justify-between p-6 text-left font-tagline font-extrabold text-base sm:text-lg text-gray-900 dark:text-white cursor-pointer select-none gap-4"
+                >
+                  <span>{faq.q}</span>
+                  <div className={`w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center font-bold text-sm shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 bg-black text-white dark:bg-white dark:text-black' : ''}`}>
+                    <ChevronDown className="w-4 h-4" />
+                  </div>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="px-6 pb-6 text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed font-sans border-t border-gray-100 dark:border-gray-800/80 pt-4"
+                    >
+                      {faq.a}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Full-Width Grand Joining Platform Banner */}
+        <motion.div
+          initial={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="relative mt-20 rounded-3xl border border-gray-200 dark:border-gray-800 p-8 sm:p-14 text-center bg-gray-50 dark:bg-gray-900/90 shadow-2xl overflow-hidden"
+        >
+          <h3 className="text-3xl sm:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight tracking-tight max-w-3xl mx-auto">
+            Stop coding solo.
+            <span className="text-gray-500 dark:text-gray-400 font-extrabold block mt-2 text-2xl sm:text-4xl">
+              Build proof-of-work projects together.
+            </span>
+          </h3>
+
+          <p className="text-gray-600 dark:text-gray-300 text-base sm:text-lg mt-4 max-w-2xl mx-auto leading-relaxed font-medium">
+            Connect with complementary coders, organize project sprints, and launch real-world applications with your squad. 100% free forever for students.
+          </p>
+
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              to="/signup"
+              className="w-full sm:w-auto bg-black text-white dark:bg-white dark:text-black px-9 py-4 rounded-full font-bold text-sm text-center hover:opacity-90 transition shadow-xl flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Spin Up Workspace</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              to="/tasks"
+              className="w-full sm:w-auto border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 px-9 py-4 rounded-full font-bold text-sm text-center hover:bg-white dark:hover:bg-gray-800 transition cursor-pointer"
+            >
+              Browse Public Projects
+            </Link>
+          </div>
+        </motion.div>
       </section>
     </div>
   );

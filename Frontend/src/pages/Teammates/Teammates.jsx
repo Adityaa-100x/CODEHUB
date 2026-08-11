@@ -113,8 +113,15 @@ const Teammates = () => {
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const domainParam = params.get('domain');
-    if (domainParam && domains.includes(domainParam)) {
-      setSelectedDomain(domainParam);
+    if (domainParam) {
+      const lower = domainParam.toLowerCase();
+      if (lower.includes('web')) setSelectedDomain('Web Development');
+      else if (lower.includes('ai') || lower.includes('machine') || lower.includes('ml')) setSelectedDomain('AI & ML');
+      else if (lower.includes('app') || lower.includes('mobile')) setSelectedDomain('App Dev');
+      else if (lower.includes('hardware') || lower.includes('iot')) setSelectedDomain('IoT & Hardware');
+      else if (lower.includes('cyber') || lower.includes('security') || lower.includes('ctf')) setSelectedDomain('Cybersecurity');
+      else if (lower.includes('open') || lower.includes('source')) setSelectedDomain('Open Source');
+      else if (domains.includes(domainParam)) setSelectedDomain(domainParam);
     }
   }, [location.search]);
 
