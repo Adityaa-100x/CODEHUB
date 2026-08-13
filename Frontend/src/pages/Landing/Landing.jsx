@@ -77,40 +77,49 @@ const HeroTextAnimation = ({ text, delayOffset = 0 }) => {
   );
 };
 
-// Word-by-word Reveal (Guaranteed 100% visible immediately when user visits the page)
-const BlurTextAnimation = ({ text }) => {
+// Word-by-word Scroll Text Generation Animation (smoothly generates text as user scrolls down into view)
+const BlurTextAnimation = ({ text, delay = 0, speed = 0.05, className = "" }) => {
   if (!text) return null;
   const words = text.split(' ');
   const container = {
-    hidden: { opacity: 1 },
+    hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.05 },
+      transition: {
+        staggerChildren: speed,
+        delayChildren: delay,
+      },
     },
   };
   const child = {
+    hidden: {
+      opacity: 0,
+      filter: 'blur(12px)',
+      y: 16,
+      scale: 0.95,
+    },
     visible: {
       opacity: 1,
       filter: 'blur(0px)',
       y: 0,
-      transition: { duration: 0.3 },
-    },
-    hidden: {
-      opacity: 1,
-      filter: 'blur(0px)',
-      y: 0,
+      scale: 1,
+      transition: {
+        duration: 0.4,
+        ease: [0.25, 0.1, 0.25, 1.0],
+      },
     },
   };
 
   return (
     <motion.span
-      className="inline-block"
+      className={`inline-flex flex-wrap gap-x-[0.25em] gap-y-1 ${className}`}
       variants={container}
-      initial="visible"
-      animate="visible"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.25 }}
     >
       {words.map((word, index) => (
-        <motion.span variants={child} key={index} className="inline-block mr-2 sm:mr-3">
+        <motion.span variants={child} key={index} className="inline-block whitespace-nowrap">
           {word}
         </motion.span>
       ))}
@@ -734,7 +743,7 @@ const Landing = () => {
       {/* ─────────────────────────────────────────────
          WHAT IS CODEHUB? DEEP-DIVE FEATURE BLOCKS
       ───────────────────────────────────────────── */}
-      <section className="py-20 px-6 max-w-6xl mx-auto space-y-20" id="community">
+      <section className="py-20 px-6 max-w-6xl mx-auto space-y-24" id="community">
         <div className="text-center max-w-4xl mx-auto">
           <p className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 mb-3 flex items-center justify-center gap-2">
             <Sparkles className="w-4 h-4 text-gray-400" />
@@ -744,29 +753,31 @@ const Landing = () => {
           <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-[1.15]">
             <BlurTextAnimation text="Stop coding alone." />
             <span className="text-gray-500 dark:text-gray-400 font-extrabold block mt-2">
-              <BlurTextAnimation text="Match squadmates, collaborate & ship real projects." />
+              <BlurTextAnimation text="Match squadmates, collaborate & ship real projects." delay={0.2} />
             </span>
           </h2>
           <p className="text-gray-600 dark:text-gray-400 text-base md:text-lg mt-4 max-w-2xl mx-auto font-medium">
-            Designed specifically for student developers, hackathon teams, capstone squads, and self-taught builders.
+            <BlurTextAnimation text="Designed specifically for student developers, hackathon teams, capstone squads, and self-taught builders." delay={0.4} speed={0.03} />
           </p>
         </div>
 
         {/* Feature 1: Teammate Matchmaker */}
         <motion.div
-          initial={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
         >
           <div>
-            <span className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 block mb-2">01 / MATCHMAKING</span>
-            <h3 className="text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white leading-tight font-tagline tracking-tight">
-              Teammate Matchmaker — Stop Solo-Queuing Your Projects.
+            <span className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 block mb-2">
+              01 / MATCHMAKING
+            </span>
+            <h3 className="text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white leading-tight font-tagline tracking-tight mb-4">
+              <BlurTextAnimation text="Teammate Matchmaker — Stop Solo-Queuing Your Projects." delay={0.1} />
             </h3>
-            <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base mt-4 leading-relaxed">
-              Finding reliable team members for hackathons, capstones, or side hustles shouldn't feel like cold-messaging strangers. CodeHub matches you with coders based on tech stack affinity (React, Python, Flutter, Go), college/batch, and project commitment.
+            <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
+              <BlurTextAnimation text="Finding reliable team members for hackathons, capstones, or side hustles shouldn't feel like cold-messaging strangers. CodeHub matches you with coders based on tech stack affinity (React, Python, Flutter, Go), college/batch, and project commitment." delay={0.25} speed={0.02} />
             </p>
             <ul className="mt-6 space-y-3">
               {[
@@ -776,8 +787,11 @@ const Landing = () => {
               ].map((item, i) => (
                 <motion.li
                   key={i}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.3 + i * 0.1 }}
                   whileHover={{ x: 5 }}
-                  transition={{ type: 'spring', stiffness: 400, damping: 25 }}
                   className="flex items-center gap-3 text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200"
                 >
                   <span className="w-5 h-5 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center font-extrabold text-[11px] shrink-0 shadow-xs">✓</span>
@@ -787,7 +801,13 @@ const Landing = () => {
             </ul>
           </div>
 
-          <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-6 rounded-3xl space-y-3 pointer-events-none select-none shadow-sm">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-6 rounded-3xl space-y-3 pointer-events-none select-none shadow-sm"
+          >
             <div className="text-xs font-bold uppercase text-gray-400 font-tagline">Match Preview</div>
             <div className="bg-white dark:bg-gray-950 p-5 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
               <p className="font-bold text-sm sm:text-base text-gray-900 dark:text-white">Asha K. (React + Tailwind)</p>
@@ -797,18 +817,24 @@ const Landing = () => {
                 <span className="text-xs font-bold bg-black text-white dark:bg-white dark:text-black px-3 py-1 rounded-lg">Match Squad</span>
               </div>
             </div>
-          </div>
+          </motion.div>
         </motion.div>
 
         {/* Feature 2: Real-time Workspaces */}
         <motion.div
-          initial={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
         >
-          <div className="order-2 md:order-1 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-6 rounded-3xl font-mono text-xs pointer-events-none select-none shadow-sm">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="order-2 md:order-1 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-6 rounded-3xl font-mono text-xs pointer-events-none select-none shadow-sm"
+          >
             <div className="text-xs font-bold uppercase text-gray-400 font-tagline mb-3">Workspace Output Stream</div>
             <div className="bg-black text-gray-300 p-5 rounded-2xl space-y-2.5 shadow-inner">
               <p className="text-gray-300 flex items-center gap-2">
@@ -819,15 +845,17 @@ const Landing = () => {
               <p>&gt; Marcus joined audio lounge</p>
               <p className="text-gray-400">&gt; Sub-15ms live state synchronization</p>
             </div>
-          </div>
+          </motion.div>
 
           <div className="order-1 md:order-2">
-            <span className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 block mb-2">02 / WORKSPACES</span>
-            <h3 className="text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white leading-tight font-tagline tracking-tight">
-              Real-Time Workspaces — Cook Code Together.
+            <span className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 block mb-2">
+              02 / WORKSPACES
+            </span>
+            <h3 className="text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white leading-tight font-tagline tracking-tight mb-4">
+              <BlurTextAnimation text="Real-Time Workspaces — Cook Code Together." delay={0.1} />
             </h3>
-            <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base mt-4 leading-relaxed">
-              Dedicated project spaces for your squad. Multi-cursor live code editing, integrated dev audio rooms, shared env variables, and terminal logs so everyone stays synchronized without switching between five different apps.
+            <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
+              <BlurTextAnimation text="Dedicated project spaces for your squad. Multi-cursor live code editing, integrated dev audio rooms, shared env variables, and terminal logs so everyone stays synchronized without switching between five different apps." delay={0.25} speed={0.02} />
             </p>
             <ul className="mt-6 space-y-3">
               {[
@@ -837,8 +865,11 @@ const Landing = () => {
               ].map((item, i) => (
                 <motion.li
                   key={i}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.3 + i * 0.1 }}
                   whileHover={{ x: 5 }}
-                  transition={{ type: 'spring', stiffness: 400, damping: 25 }}
                   className="flex items-center gap-3 text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200"
                 >
                   <span className="w-5 h-5 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center font-extrabold text-[11px] shrink-0 shadow-xs">✓</span>
@@ -851,19 +882,21 @@ const Landing = () => {
 
         {/* Feature 3: Kanban & Task Management */}
         <motion.div
-          initial={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
         >
           <div>
-            <span className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 block mb-2">03 / PROJECT SPRINTS</span>
-            <h3 className="text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white leading-tight font-tagline tracking-tight">
-              Kanban Boards — Keep Your Team Accountable.
+            <span className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 block mb-2">
+              03 / PROJECT SPRINTS
+            </span>
+            <h3 className="text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white leading-tight font-tagline tracking-tight mb-4">
+              <BlurTextAnimation text="Kanban Boards — Keep Your Team Accountable." delay={0.1} />
             </h3>
-            <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base mt-4 leading-relaxed">
-              Simple drag-and-drop task tracking built specifically for student teams. Assign tasks, track progress, set milestones, and avoid night-before-deadline panics.
+            <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
+              <BlurTextAnimation text="Simple drag-and-drop task tracking built specifically for student teams. Assign tasks, track progress, set milestones, and avoid night-before-deadline panics." delay={0.25} speed={0.02} />
             </p>
             <ul className="mt-6 space-y-3">
               {[
@@ -873,8 +906,11 @@ const Landing = () => {
               ].map((item, i) => (
                 <motion.li
                   key={i}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.3 + i * 0.1 }}
                   whileHover={{ x: 5 }}
-                  transition={{ type: 'spring', stiffness: 400, damping: 25 }}
                   className="flex items-center gap-3 text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200"
                 >
                   <span className="w-5 h-5 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center font-extrabold text-[11px] shrink-0 shadow-xs">✓</span>
@@ -884,7 +920,13 @@ const Landing = () => {
             </ul>
           </div>
 
-          <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-6 rounded-3xl space-y-4 pointer-events-none select-none shadow-sm">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-6 rounded-3xl space-y-4 pointer-events-none select-none shadow-sm"
+          >
             <div className="text-xs font-bold uppercase text-gray-400 font-tagline">Sprint Health Bar</div>
             <div className="w-full bg-gray-200 dark:bg-gray-800 h-3 rounded-full overflow-hidden">
               <motion.div
@@ -895,7 +937,7 @@ const Landing = () => {
               />
             </div>
             <p className="text-xs font-mono font-bold text-right text-gray-700 dark:text-gray-300">80% Sprint Completed (4/5 Tasks Done)</p>
-          </div>
+          </motion.div>
         </motion.div>
       </section>
 

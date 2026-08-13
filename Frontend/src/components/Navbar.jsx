@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Moon, Sun, Menu, X, LogOut, User as UserIcon, Bell } from 'lucide-react';
+import { Moon, Sun, Menu, X, LogOut, User as UserIcon, Bell, Code2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useAppStore } from '../store/useAppStore';
 
@@ -73,7 +73,10 @@ const Navbar = () => {
       id="mainNav"
     >
       {/* Brand Logo */}
-      <Link to="/" className="flex items-center gap-1 group">
+      <Link to="/" className="flex items-center gap-2 group">
+        <span className="w-8 h-8 rounded-lg bg-black text-white dark:bg-neutral-900 dark:text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+          <Code2 className="w-4 h-4 text-white" />
+        </span>
         <span className="text-xl md:text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white transition-transform group-hover:scale-105">
           CodeHub®
         </span>

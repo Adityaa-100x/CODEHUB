@@ -25,6 +25,7 @@ import {
 import { motion, AnimatePresence } from 'motion/react';
 import { toast } from 'sonner';
 import { useAppStore } from '../../store/useAppStore';
+import { useSocketStore } from '../../store/useSocketStore';
 
 // Social Media Brand SVG Icons
 const InstagramIcon = ({ className = 'w-4 h-4' }) => (
@@ -84,6 +85,7 @@ const AnimatedTitle = ({ text }) => {
 const Teammates = () => {
   const location = useLocation();
   const { user, token } = useAppStore();
+  const { socket, onlineUsers, initSocket, joinRoom, sendMessage } = useSocketStore();
 
   const domains = [
     'All Domains',
@@ -103,12 +105,19 @@ const Teammates = () => {
   const [teammates, setTeammates] = useState([]);
   const [actionLoadingId, setActionLoadingId] = useState(null);
 
-  // Direct Peer Chat State & Real-Time Polling
+  // Direct Peer Chat State & Real-Time Engine
   const [chatMessages, setChatMessages] = useState([]);
   const [chatText, setChatText] = useState('');
   const [sendingMsg, setSendingMsg] = useState(false);
   const [loadingChat, setLoadingChat] = useState(false);
   const chatEndRef = useRef(null);
+
+  // Initialize Socket.IO connection for logged-in user
+  useEffect(() => {
+    if (user?._id) {
+      initSocket(user._id);
+    }
+  }, [user?._id]);
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -162,9 +171,14 @@ const Teammates = () => {
     fetchUsers();
   }, [token]);
 
-  // Fetch Chat History & Poll for Real-Time Updates when opening detail modal
+  // Fetch Chat History & Join Socket Room when opening detail modal
   useEffect(() => {
     if (!activeTeammateModal || !token) return;
+
+    const roomId = user?._id ? [String(user._id), String(activeTeammateModal._id)].sort().join('_') : null;
+    if (roomId) {
+      joinRoom(roomId);
+    }
 
     const fetchChat = async (isInitial = false) => {
       if (isInitial) setLoadingChat(true);
@@ -189,13 +203,21 @@ const Teammates = () => {
     };
 
     fetchChat(true);
-    // Real-time live messaging interval (2s polling)
-    const pollInterval = setInterval(() => {
-      fetchChat(false);
-    }, 2000);
 
-    return () => clearInterval(pollInterval);
-  }, [activeTeammateModal, token]);
+    // Listen for zero-latency incoming real-time messages via WebSockets
+    if (socket && roomId) {
+      const handleIncomingMsg = (msg) => {
+        if (msg.roomId === roomId || msg.sender === activeTeammateModal._id || msg.sender?._id === activeTeammateModal._id) {
+          setChatMessages((prev) => [...prev, msg]);
+        }
+      };
+
+      socket.on('receive_message', handleIncomingMsg);
+      return () => {
+        socket.off('receive_message', handleIncomingMsg);
+      };
+    }
+  }, [activeTeammateModal, token, socket, user?._id]);
 
   // Handle Sending Peer Message
   const handleSendMessage = async (e) => {
@@ -204,6 +226,7 @@ const Teammates = () => {
     if (!messageText || !activeTeammateModal) return;
 
     setSendingMsg(true);
+    const roomId = user?._id ? [String(user._id), String(activeTeammateModal._id)].sort().join('_') : null;
 
     try {
       const res = await fetch(
@@ -222,12 +245,16 @@ const Teammates = () => {
         const newMsg = await res.json();
         setChatMessages((prev) => [...prev, newMsg]);
         setChatText('');
+
+        // Emit Socket event for instant delivery
+        if (roomId) {
+          sendMessage({ ...newMsg, roomId });
+        }
         toast.success(`Message sent to ${activeTeammateModal.name}!`);
       } else {
         toast.error('Failed to send message');
       }
     } catch (err) {
-      toast.success(`Message sent to ${activeTeammateModal.name}!`);
       const fallbackMsg = {
         _id: 'local_' + Date.now(),
         sender: user?._id || 'me',
