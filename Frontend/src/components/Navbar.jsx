@@ -72,12 +72,16 @@ const Navbar = () => {
       }`}
       id="mainNav"
     >
-      {/* Brand Logo */}
-      <Link to="/" className="flex items-center gap-2 group">
-        <span className="w-8 h-8 rounded-lg bg-black text-white dark:bg-neutral-900 dark:text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+      {/* Brand Logo - Routes to Landing Page & Scrolls to top */}
+      <Link 
+        to="/" 
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} 
+        className="flex items-center gap-2 cursor-pointer"
+      >
+        <span className="w-8 h-8 rounded-lg bg-black text-white dark:bg-neutral-900 dark:text-white flex items-center justify-center shadow-xs">
           <Code2 className="w-4 h-4 text-white" />
         </span>
-        <span className="text-xl md:text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white transition-transform group-hover:scale-105">
+        <span className="text-xl md:text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white">
           CodeHub®
         </span>
       </Link>

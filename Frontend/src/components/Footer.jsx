@@ -50,8 +50,12 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-5 gap-10 md:gap-12 pb-6">
           {/* Brand Column */}
           <div className="md:col-span-2 space-y-4">
-            <Link to="/" className="inline-flex items-center gap-2.5 text-2xl font-extrabold text-gray-900 dark:text-white font-tagline tracking-tight group">
-              <span className="w-9 h-9 rounded-xl bg-black text-white dark:bg-neutral-900 dark:text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <Link 
+              to="/" 
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} 
+              className="inline-flex items-center gap-2.5 text-2xl font-extrabold text-gray-900 dark:text-white font-tagline tracking-tight cursor-pointer"
+            >
+              <span className="w-9 h-9 rounded-xl bg-black text-white dark:bg-neutral-900 dark:text-white flex items-center justify-center shadow-md">
                 <Code2 className="w-5 h-5 text-white" />
               </span>
               <span>CodeHub®</span>
@@ -156,9 +160,15 @@ const Footer = () => {
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium text-gray-500 dark:text-gray-400">
           <p>© 2026 CodeHub Inc. All rights reserved. Built for student developers worldwide.</p>
           <div className="flex items-center gap-6 text-xs">
-            <span className="hover:text-black dark:hover:text-white transition-colors cursor-pointer">Privacy Policy</span>
-            <span className="hover:text-black dark:hover:text-white transition-colors cursor-pointer">Terms of Service</span>
-            <span className="hover:text-black dark:hover:text-white transition-colors cursor-pointer">Security Standards</span>
+            <Link to="/privacy" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-black dark:hover:text-white transition-colors cursor-pointer">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-black dark:hover:text-white transition-colors cursor-pointer">
+              Terms of Service
+            </Link>
+            <Link to="/security" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-black dark:hover:text-white transition-colors cursor-pointer">
+              Security Standards
+            </Link>
           </div>
         </div>
       </div>

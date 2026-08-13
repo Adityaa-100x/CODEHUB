@@ -18,6 +18,9 @@ import QA from '../pages/QA/QA';
 import Tasks from '../pages/Tasks/Tasks';
 import Teammates from '../pages/Teammates/Teammates';
 import News from '../pages/News/News';
+import PrivacyPolicy from '../pages/Legal/PrivacyPolicy';
+import TermsOfService from '../pages/Legal/TermsOfService';
+import SecurityStandards from '../pages/Legal/SecurityStandards';
 
 // Auto Scroll To Top Component on Route / Search Query Navigation
 const ScrollToTop = () => {
@@ -74,6 +77,9 @@ const AppRoutes = () => {
             <Route path="/signup" element={<SignUp />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
+            <Route path="/privacy" element={<PrivacyPolicy />} />
+            <Route path="/terms" element={<TermsOfService />} />
+            <Route path="/security" element={<SecurityStandards />} />
             
             {/* Protected Workspace Content Routes */}
             <Route
