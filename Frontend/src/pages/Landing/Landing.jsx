@@ -1034,7 +1034,7 @@ const Landing = () => {
 
                   {/* Redirect Button to Respective Community Page */}
                   <Link
-                    to={`/teammates?domain=${encodeURIComponent(track.title)}`}
+                    to={`/community?tab=matchmaker&domain=${encodeURIComponent(track.title)}`}
                     onClick={() => setActiveTrack(track.title)}
                     className="w-full bg-black text-white dark:bg-white dark:text-black font-extrabold text-xs py-3 px-4 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer hover:bg-gray-800 dark:hover:bg-gray-200"
                   >

@@ -71,8 +71,8 @@ const Footer = () => {
             <h4 className="font-tagline font-extrabold text-xs uppercase tracking-widest text-gray-900 dark:text-white">Platform</h4>
             <ul className="space-y-2.5 text-xs font-medium">
               <li>
-                <Link to="/teammates" className="hover:text-black dark:hover:text-white transition-colors">
-                  Teammate Matchmaker
+                <Link to="/community" className="hover:text-black dark:hover:text-white transition-colors">
+                  Teammate Matchmaker & Hub
                 </Link>
               </li>
               <li>
@@ -98,27 +98,27 @@ const Footer = () => {
             <h4 className="font-tagline font-extrabold text-xs uppercase tracking-widest text-gray-900 dark:text-white">Explore Tracks</h4>
             <ul className="space-y-2.5 text-xs font-medium">
               <li>
-                <Link to="/teammates?domain=Web%20Development" className="hover:text-black dark:hover:text-white transition-colors">
+                <Link to="/community?tab=matchmaker&domain=Web%20Development" className="hover:text-black dark:hover:text-white transition-colors">
                   Web Development
                 </Link>
               </li>
               <li>
-                <Link to="/teammates?domain=AI%20%26%20ML" className="hover:text-black dark:hover:text-white transition-colors">
+                <Link to="/community?tab=matchmaker&domain=AI%20%26%20ML" className="hover:text-black dark:hover:text-white transition-colors">
                   AI & Machine Learning
                 </Link>
               </li>
               <li>
-                <Link to="/teammates?domain=App%20Dev" className="hover:text-black dark:hover:text-white transition-colors">
+                <Link to="/community?tab=matchmaker&domain=App%20Dev" className="hover:text-black dark:hover:text-white transition-colors">
                   Mobile App Development
                 </Link>
               </li>
               <li>
-                <Link to="/teammates?domain=Cybersecurity" className="hover:text-black dark:hover:text-white transition-colors">
+                <Link to="/community?tab=matchmaker&domain=Cybersecurity" className="hover:text-black dark:hover:text-white transition-colors">
                   Cybersecurity & CTF
                 </Link>
               </li>
               <li>
-                <Link to="/teammates?domain=Open%20Source" className="hover:text-black dark:hover:text-white transition-colors">
+                <Link to="/community?tab=matchmaker&domain=Open%20Source" className="hover:text-black dark:hover:text-white transition-colors">
                   Open Source Squads
                 </Link>
               </li>

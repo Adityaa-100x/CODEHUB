@@ -16,7 +16,7 @@ import ResetPassword from '../pages/Auth/ResetPassword';
 import Profile from '../pages/Profile/Profile';
 import QA from '../pages/QA/QA';
 import Tasks from '../pages/Tasks/Tasks';
-import Teammates from '../pages/Teammates/Teammates';
+import Community from '../pages/Community/Community';
 import News from '../pages/News/News';
 import PrivacyPolicy from '../pages/Legal/PrivacyPolicy';
 import TermsOfService from '../pages/Legal/TermsOfService';
@@ -107,10 +107,10 @@ const AppRoutes = () => {
               }
             />
             <Route
-              path="/teammates"
+              path="/community"
               element={
                 <ProtectedRoute>
-                  <Teammates />
+                  <Community />
                 </ProtectedRoute>
               }
             />

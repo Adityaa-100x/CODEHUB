@@ -21,6 +21,7 @@ import {
   Clock,
   Save,
   Share2,
+  MessageSquare,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { toast } from 'sonner';
@@ -829,7 +830,7 @@ const Profile = () => {
                   <span>Confirmed Friends ({friendsList.length})</span>
                 </h3>
                 <Link
-                  to="/teammates"
+                  to="/community"
                   className="text-xs font-semibold text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white underline"
                 >
                   Find More Peers in Community ↗
@@ -848,7 +849,7 @@ const Profile = () => {
                     Visit the CodeHub Community page to connect with developers and expand your peer network.
                   </p>
                   <Link
-                    to="/teammates"
+                    to="/community"
                     className="inline-block bg-black text-white dark:bg-white dark:text-black px-5 py-2 rounded-full font-semibold text-xs transition shadow-sm"
                   >
                     Explore Community
@@ -859,52 +860,62 @@ const Profile = () => {
                   {friendsList.map((friend) => (
                     <div
                       key={friend._id}
-                      className="bg-white dark:bg-gray-900 p-6 rounded-3xl border border-gray-200 dark:border-gray-800 space-y-4 shadow-sm"
+                      className="bg-white dark:bg-gray-900 p-6 rounded-3xl border border-gray-200 dark:border-gray-800 space-y-4 shadow-sm flex flex-col justify-between"
                     >
-                      <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-2xl bg-black text-white dark:bg-white dark:text-black flex items-center justify-center font-bold text-lg overflow-hidden shrink-0">
-                          {friend.avatar ? (
-                            <img src={friend.avatar} alt={friend.name} className="w-full h-full object-cover" />
-                          ) : (
-                            <span>{friend.name ? friend.name[0] : 'U'}</span>
+                      <div className="space-y-4">
+                        <div className="flex items-center gap-4">
+                          <div className="w-12 h-12 rounded-2xl bg-black text-white dark:bg-white dark:text-black flex items-center justify-center font-bold text-lg overflow-hidden shrink-0">
+                            {friend.avatar ? (
+                              <img src={friend.avatar} alt={friend.name} className="w-full h-full object-cover" />
+                            ) : (
+                              <span>{friend.name ? friend.name[0] : 'U'}</span>
+                            )}
+                          </div>
+                          <div>
+                            <h4 className="font-bold text-base text-gray-900 dark:text-white">{friend.name}</h4>
+                            <p className="text-xs text-gray-500">{friend.domainTrack || 'Developer'}</p>
+                          </div>
+                        </div>
+
+                        <p className="text-xs text-gray-600 dark:text-gray-400 line-clamp-2">{friend.bio || 'CodeHub Community Friend'}</p>
+
+                        {/* Social handles */}
+                        <div className="pt-2 flex flex-wrap gap-2 text-xs border-t border-gray-100 dark:border-gray-800">
+                          {friend.githubUsername && (
+                            <a href={`https://github.com/${friend.githubUsername}`} target="_blank" rel="noreferrer" className="text-gray-700 dark:text-gray-300 hover:underline flex items-center gap-1 font-semibold">
+                              <GithubIcon className="w-3.5 h-3.5" /> GitHub
+                            </a>
+                          )}
+                          {friend.instagramUsername && (
+                            <a href={`https://instagram.com/${friend.instagramUsername}`} target="_blank" rel="noreferrer" className="text-pink-600 hover:underline flex items-center gap-1 font-semibold">
+                              <InstagramIcon className="w-3.5 h-3.5" /> Instagram
+                            </a>
+                          )}
+                          {friend.linkedinUsername && (
+                            <a href={`https://linkedin.com/in/${friend.linkedinUsername}`} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline flex items-center gap-1 font-semibold">
+                              <LinkedinIcon className="w-3.5 h-3.5" /> LinkedIn
+                            </a>
+                          )}
+                          {friend.leetcodeUsername && (
+                            <a href={`https://leetcode.com/u/${friend.leetcodeUsername}`} target="_blank" rel="noreferrer" className="text-amber-600 hover:underline flex items-center gap-1 font-semibold">
+                              <LeetcodeIcon className="w-3.5 h-3.5" /> LeetCode
+                            </a>
+                          )}
+                          {friend.xUsername && (
+                            <a href={`https://x.com/${friend.xUsername}`} target="_blank" rel="noreferrer" className="text-gray-900 dark:text-white hover:underline flex items-center gap-1 font-semibold">
+                              <XIcon className="w-3.5 h-3.5" /> X
+                            </a>
                           )}
                         </div>
-                        <div>
-                          <h4 className="font-bold text-base text-gray-900 dark:text-white">{friend.name}</h4>
-                          <p className="text-xs text-gray-500">{friend.domainTrack || 'Developer'}</p>
-                        </div>
                       </div>
 
-                      <p className="text-xs text-gray-600 dark:text-gray-400 line-clamp-2">{friend.bio || 'CodeHub Community Friend'}</p>
-
-                      {/* Social handles */}
-                      <div className="pt-2 flex flex-wrap gap-2 text-xs border-t border-gray-100 dark:border-gray-800">
-                        {friend.githubUsername && (
-                          <a href={`https://github.com/${friend.githubUsername}`} target="_blank" rel="noreferrer" className="text-gray-700 dark:text-gray-300 hover:underline flex items-center gap-1 font-semibold">
-                            <GithubIcon className="w-3.5 h-3.5" /> GitHub
-                          </a>
-                        )}
-                        {friend.instagramUsername && (
-                          <a href={`https://instagram.com/${friend.instagramUsername}`} target="_blank" rel="noreferrer" className="text-pink-600 hover:underline flex items-center gap-1 font-semibold">
-                            <InstagramIcon className="w-3.5 h-3.5" /> Instagram
-                          </a>
-                        )}
-                        {friend.linkedinUsername && (
-                          <a href={`https://linkedin.com/in/${friend.linkedinUsername}`} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline flex items-center gap-1 font-semibold">
-                            <LinkedinIcon className="w-3.5 h-3.5" /> LinkedIn
-                          </a>
-                        )}
-                        {friend.leetcodeUsername && (
-                          <a href={`https://leetcode.com/u/${friend.leetcodeUsername}`} target="_blank" rel="noreferrer" className="text-amber-600 hover:underline flex items-center gap-1 font-semibold">
-                            <LeetcodeIcon className="w-3.5 h-3.5" /> LeetCode
-                          </a>
-                        )}
-                        {friend.xUsername && (
-                          <a href={`https://x.com/${friend.xUsername}`} target="_blank" rel="noreferrer" className="text-gray-900 dark:text-white hover:underline flex items-center gap-1 font-semibold">
-                            <XIcon className="w-3.5 h-3.5" /> X
-                          </a>
-                        )}
-                      </div>
+                      <Link
+                        to={`/community?tab=chat&peerId=${friend._id}`}
+                        className="w-full bg-black text-white dark:bg-white dark:text-black font-extrabold text-xs py-2.5 rounded-xl flex items-center justify-center gap-2 shadow-xs hover:opacity-90 transition cursor-pointer"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" />
+                        <span>Send Squad Message</span>
+                      </Link>
                     </div>
                   ))}
                 </div>
