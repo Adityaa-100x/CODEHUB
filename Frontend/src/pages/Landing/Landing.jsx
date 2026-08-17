@@ -100,7 +100,7 @@ const BlurTextAnimation = ({ text, delay = 0, speed = 0.05, className = "" }) =>
     },
     visible: {
       opacity: 1,
-      filter: 'blur(0px)',
+      filter: 'none',
       y: 0,
       scale: 1,
       transition: {
@@ -112,7 +112,7 @@ const BlurTextAnimation = ({ text, delay = 0, speed = 0.05, className = "" }) =>
 
   return (
     <motion.span
-      className={`inline-flex flex-wrap gap-x-[0.25em] gap-y-1 ${className}`}
+      className={`inline-flex flex-wrap justify-center gap-x-[0.25em] gap-y-1 ${className}`}
       variants={container}
       initial="hidden"
       whileInView="visible"
@@ -752,7 +752,7 @@ const Landing = () => {
           </p>
           <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-[1.15]">
             <BlurTextAnimation text="Stop coding alone." />
-            <span className="text-gray-500 dark:text-gray-400 font-extrabold block mt-2">
+            <span className="text-gray-600 dark:text-gray-300 font-extrabold block mt-2">
               <BlurTextAnimation text="Match squadmates, collaborate & ship real projects." delay={0.2} />
             </span>
           </h2>
@@ -946,26 +946,29 @@ const Landing = () => {
       ───────────────────────────────────────────── */}
       <section className="py-20 px-6 bg-white dark:bg-black border-y border-gray-200/60 dark:border-gray-900" id="projects">
         <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+          {/* Heading on top, pills beneath heading, tiles below pills */}
+          <div className="flex flex-col gap-6 mb-12">
             <div>
-              <p className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 mb-2">EXPLORE DOMAINS</p>
-              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-[1.15]">
-                <BlurTextAnimation text="Pick your tech domain." />
-                <span className="text-gray-500 dark:text-gray-400 font-extrabold block mt-1 text-2xl sm:text-3xl">
-                  <BlurTextAnimation text="Find teammates matched to your stack." />
+              <p className="font-tagline text-xs sm:text-sm font-extrabold uppercase tracking-wider text-gray-400 dark:text-gray-400 mb-2">
+                EXPLORE DOMAINS
+              </p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-tight">
+                Pick your tech domain.
+                <span className="text-gray-500 dark:text-gray-400 font-extrabold block mt-1 text-xl sm:text-2xl md:text-3xl">
+                  Find teammates matched to your stack.
                 </span>
               </h2>
             </div>
 
-            {/* Styled Filter Pills */}
-            <div className="flex flex-wrap gap-2 text-xs font-bold font-tagline">
+            {/* Styled Filter Pills placed directly beneath heading */}
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs font-bold font-tagline">
               {['All', 'Web Dev', 'AI & ML', 'Mobile', 'Cybersecurity', 'Open Source', 'Hardware'].map((filter) => (
                 <button
                   key={filter}
                   onClick={() => setSelectedDomainFilter(filter)}
-                  className={`px-4 py-2 rounded-full transition-all cursor-pointer shadow-xs border ${
+                  className={`px-4 py-2 rounded-full transition-all cursor-pointer whitespace-nowrap shadow-xs border ${
                     selectedDomainFilter === filter
-                      ? 'bg-black text-white dark:bg-white dark:text-black border-black dark:border-white shadow-md'
+                      ? 'bg-black text-white dark:bg-white dark:text-black border-black dark:border-white shadow-md font-extrabold'
                       : 'bg-gray-50 dark:bg-gray-900 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-800 hover:border-gray-400 dark:hover:border-gray-600'
                   }`}
                 >
