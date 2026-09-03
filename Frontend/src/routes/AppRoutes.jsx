@@ -17,7 +17,6 @@ import Profile from '../pages/Profile/Profile';
 import QA from '../pages/QA/QA';
 import Tasks from '../pages/Tasks/Tasks';
 import Community from '../pages/Community/Community';
-import News from '../pages/News/News';
 import PrivacyPolicy from '../pages/Legal/PrivacyPolicy';
 import TermsOfService from '../pages/Legal/TermsOfService';
 import SecurityStandards from '../pages/Legal/SecurityStandards';
@@ -111,14 +110,6 @@ const AppRoutes = () => {
               element={
                 <ProtectedRoute>
                   <Community />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/news"
-              element={
-                <ProtectedRoute>
-                  <News />
                 </ProtectedRoute>
               }
             />

@@ -63,7 +63,6 @@ const Navbar = () => {
   const navLinks = [
     { label: 'Community', path: '/community', badge: pendingRequestsCount },
     { label: 'Projects', path: '/tasks' },
-    { label: 'Tech News', path: '/news' },
     { label: 'Questions', path: '/qa' },
   ];
 

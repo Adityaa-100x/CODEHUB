@@ -81,11 +81,6 @@ const Footer = () => {
                   Dev Q&A Community
                 </Link>
               </li>
-              <li>
-                <Link to="/news" className="hover:text-black dark:hover:text-white transition-colors">
-                  Tech News & Pulse
-                </Link>
-              </li>
             </ul>
           </div>
 

@@ -262,33 +262,6 @@ const Landing = () => {
     ],
   };
 
-  const newsItems = [
-    {
-      title: 'Why Real-Time Pair Coding Is Saving College Project Teams',
-      date: 'Aug 08, 2026',
-      readTime: '4 min read',
-      tags: ['Collaboration', 'Student Devs'],
-      url: '/news',
-      img: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop',
-    },
-    {
-      title: 'How to Build a Proof-of-Work Portfolio That Recruiters Actually Read',
-      date: 'Aug 05, 2026',
-      readTime: '6 min read',
-      tags: ['Careers', 'Portfolio'],
-      url: '/news',
-      img: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=800&auto=format&fit=crop',
-    },
-    {
-      title: 'Overcoming Imposter Syndrome in Your First Open Source PR',
-      date: 'Aug 01, 2026',
-      readTime: '5 min read',
-      tags: ['Open Source', 'Beginners'],
-      url: '/news',
-      img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800&auto=format&fit=crop',
-    },
-  ];
-
   const faqs = [
     {
       q: 'What is CodeHub and how does it help college developers?',
@@ -1225,88 +1198,6 @@ const Landing = () => {
             ))}
           </motion.div>
         </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────
-         TECH NEWS & PULSE
-      ───────────────────────────────────────────── */}
-      <section className="py-20 px-6 max-w-6xl mx-auto" id="news">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
-          <div>
-            <p className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 mb-2">STAY INFORMED</p>
-            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-[1.15]">
-              <BlurTextAnimation text="Community pulse & tech news." />
-              <span className="text-gray-500 dark:text-gray-400 font-extrabold block mt-1 text-2xl sm:text-3xl">
-                <BlurTextAnimation text="Articles, dev trends & student project showcases." />
-              </span>
-            </h2>
-          </div>
-          <Link
-            to="/news"
-            className="text-xs sm:text-sm font-extrabold text-gray-900 dark:text-white flex items-center gap-2 shrink-0 hover:underline font-tagline bg-gray-100 dark:bg-gray-900 px-5 py-2.5 rounded-full border border-gray-200 dark:border-gray-800 transition-all hover:border-gray-400 dark:hover:border-gray-600 shadow-xs"
-          >
-            <span>View All Articles</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-3 gap-8"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.13 } } }}
-        >
-          {newsItems.map((item, idx) => (
-            <motion.div
-              key={idx}
-              variants={{
-                hidden: { opacity: 0, y: 36, scale: 0.97 },
-                visible: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 115, damping: 17 } }
-              }}
-              whileHover={{ y: -8, boxShadow: '0 20px 60px rgba(0,0,0,0.12)' }}
-              transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-              className="group rounded-3xl bg-black text-white dark:bg-black dark:text-white border border-gray-800 dark:border-gray-800 p-6 flex flex-col justify-between shadow-xs transition-colors duration-300 overflow-hidden"
-            >
-              <div>
-                {/* Image Banner */}
-                <div className="h-48 rounded-2xl overflow-hidden mb-5 bg-neutral-900 relative">
-                  <img
-                    src={item.img}
-                    alt={item.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-90 group-hover:opacity-100"
-                  />
-                  <div className="absolute top-3 left-3 bg-black/90 backdrop-blur-md border border-white/20 text-white text-[10px] font-mono font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-xs">
-                    {item.tags[0]}
-                  </div>
-                </div>
-
-                {/* Date & Read Time */}
-                <div className="flex items-center gap-2 text-xs text-gray-400 mb-3 font-mono font-semibold">
-                  <span>{item.date}</span>
-                  <span>•</span>
-                  <span>{item.readTime}</span>
-                </div>
-
-                {/* Article Title */}
-                <h3 className="font-tagline font-extrabold text-lg sm:text-xl text-white leading-snug mb-3 group-hover:text-gray-300 transition-colors">
-                  {item.title}
-                </h3>
-              </div>
-
-              {/* Read Article Button Link */}
-              <div className="pt-4 border-t border-gray-800 flex items-center justify-between mt-4">
-                <Link
-                  to="/news"
-                  className="text-xs font-bold text-white flex items-center gap-1.5 hover:underline font-mono"
-                >
-                  <span>Read Article</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
       </section>
 
       {/* ─────────────────────────────────────────────
