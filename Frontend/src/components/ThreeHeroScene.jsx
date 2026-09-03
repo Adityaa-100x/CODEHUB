@@ -83,10 +83,10 @@ const ThreeHeroScene = () => {
         <ambientLight intensity={0.7} />
         <directionalLight position={[10, 10, 5]} intensity={1.5} color="#6366f1" />
         <pointLight position={[-10, -10, -5]} intensity={1} color="#ec4899" />
-        
+
         <CentralCore />
         <OrbitingRing />
-        
+
         <FloatingTechCube position={[-2.5, 1.8, 0]} color="#3b82f6" />
         <FloatingTechCube position={[2.8, -1.5, 0.5]} color="#ec4899" />
         <FloatingTechCube position={[-2.2, -1.8, -1]} color="#10b981" />

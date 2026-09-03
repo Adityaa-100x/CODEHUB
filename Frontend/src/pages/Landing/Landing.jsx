@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'motion/react';
 import {
   Users,
   Zap,
@@ -29,7 +29,7 @@ import { useAppStore } from '../../store/useAppStore';
    TEXT ANIMATION EFFECTS (SPRING & BLUR REVEALS)
 ───────────────────────────────────────────── */
 
-// Premium word-by-word staggered spring + blur pop-in text effect (guarantees text is immediately visible on visit)
+// Premium word-by-word staggered spring + blur pop-in text effect
 const HeroTextAnimation = ({ text, delayOffset = 0 }) => {
   if (!text) return null;
   const words = text.split(' ');
@@ -37,22 +37,22 @@ const HeroTextAnimation = ({ text, delayOffset = 0 }) => {
     hidden: { opacity: 1 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.08, delayChildren: delayOffset },
+      transition: { staggerChildren: 0.09, delayChildren: delayOffset },
     },
   };
   const child = {
+    hidden: {
+      opacity: 0,
+      y: 28,
+      filter: 'blur(10px)',
+      scale: 0.88,
+    },
     visible: {
       opacity: 1,
       y: 0,
       filter: 'blur(0px)',
       scale: 1,
-      transition: { type: 'spring', damping: 14, stiffness: 120 },
-    },
-    hidden: {
-      opacity: 1,
-      y: 0,
-      filter: 'blur(0px)',
-      scale: 1,
+      transition: { type: 'spring', damping: 16, stiffness: 130 },
     },
   };
 
@@ -60,15 +60,15 @@ const HeroTextAnimation = ({ text, delayOffset = 0 }) => {
     <motion.span
       className="inline-flex flex-wrap justify-center gap-x-3 sm:gap-x-4 gap-y-1"
       variants={container}
-      initial="visible"
+      initial="hidden"
       animate="visible"
     >
       {words.map((word, index) => (
         <motion.span
           variants={child}
-          whileHover={{ scale: 1.03, y: -2 }}
+          whileHover={{ scale: 1.05, y: -3 }}
           key={index}
-          className="inline-block whitespace-nowrap transition-all duration-200 cursor-default"
+          className="inline-block whitespace-nowrap cursor-default"
         >
           {word}
         </motion.span>
@@ -282,8 +282,20 @@ const Landing = () => {
          HERO SECTION (EXPANDED SCREEN FILLING LAYOUT, CONSTANT MODAL HEIGHT, BACKGROUND PATTERN)
       ───────────────────────────────────────────── */}
       <section className="relative pt-20 pb-16 px-4 sm:px-6 max-w-6xl lg:max-w-7xl mx-auto text-center" id="heroSection">
-        {/* Subtle Background Grid Dots to Eliminate Empty Void Backdrops */}
+        {/* Subtle Background Grid Dots */}
         <div className="absolute inset-0 -z-10 pointer-events-none opacity-40 dark:opacity-25 bg-[radial-gradient(#d1d5db_1px,transparent_1px)] dark:bg-[radial-gradient(#374151_1px,transparent_1px)] [background-size:24px_24px]" />
+
+        {/* Floating ambient orbs */}
+        <motion.div
+          className="absolute -z-10 top-10 left-1/4 w-72 h-72 rounded-full bg-gradient-to-br from-gray-200/60 to-transparent dark:from-gray-700/30 blur-3xl pointer-events-none"
+          animate={{ scale: [1, 1.18, 1], opacity: [0.4, 0.7, 0.4], x: [0, 20, 0] }}
+          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        <motion.div
+          className="absolute -z-10 top-24 right-1/4 w-56 h-56 rounded-full bg-gradient-to-bl from-gray-300/50 to-transparent dark:from-gray-600/20 blur-3xl pointer-events-none"
+          animate={{ scale: [1, 1.25, 1], opacity: [0.3, 0.55, 0.3], x: [0, -15, 0] }}
+          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
+        />
 
         {/* 1. Main Headline */}
         <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-[1.1] max-w-5xl mx-auto pb-2">
@@ -336,32 +348,48 @@ const Landing = () => {
 
         {/* 3. Action Buttons */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
+          transition={{ duration: 0.6, delay: 0.45, type: 'spring', stiffness: 120, damping: 18 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-6"
         >
-          <a
+          <motion.a
             href="/signup"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto bg-black text-white dark:bg-white dark:text-black px-8 py-3.5 rounded-full font-bold text-sm md:text-base hover:opacity-90 active:scale-95 transition-all shadow-md text-center flex items-center justify-center gap-2"
+            className="w-full sm:w-auto bg-black text-white dark:bg-white dark:text-black px-8 py-3.5 rounded-full font-bold text-sm md:text-base shadow-md text-center flex items-center justify-center gap-2 cursor-pointer"
+            whileHover={{ scale: 1.05, boxShadow: '0 8px 30px rgba(0,0,0,0.18)' }}
+            whileTap={{ scale: 0.97 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 20 }}
           >
             <span>Create Free Profile</span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
+            <motion.span
+              animate={{ x: [0, 4, 0] }}
+              transition={{ repeat: Infinity, duration: 1.4, ease: 'easeInOut' }}
+            >
+              <ArrowRight className="w-4 h-4" />
+            </motion.span>
+          </motion.a>
 
-          <button
+          <motion.button
             onClick={() => setDemoOpen(true)}
             className="w-full sm:w-auto border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 px-8 py-3.5 rounded-full font-bold text-sm md:text-base hover:bg-gray-100 dark:hover:bg-gray-800 transition cursor-pointer text-center"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.97 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 20 }}
           >
             Watch Demo
-          </button>
+          </motion.button>
         </motion.div>
 
-        <p className="mt-4 text-xs text-gray-500 dark:text-gray-500 font-medium">
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.7, duration: 0.5 }}
+          className="mt-4 text-xs text-gray-500 dark:text-gray-500 font-medium"
+        >
           100% Free Forever • No Credit Card • Takes 2 Minutes
-        </p>
+        </motion.p>
 
         {/* 4. Scroll Down Inducement Indicator */}
         <motion.div
@@ -424,11 +452,10 @@ const Landing = () => {
               <div className="flex bg-gray-100 dark:bg-gray-800/90 p-1.5 rounded-2xl text-xs font-bold gap-1 border border-gray-200 dark:border-gray-700">
                 <button
                   onClick={() => setSandboxTab('matchmaker')}
-                  className={`px-3.5 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2 ${
-                    sandboxTab === 'matchmaker'
-                      ? 'bg-black text-white dark:bg-white dark:text-black shadow-md'
-                      : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
-                  }`}
+                  className={`px-3.5 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2 ${sandboxTab === 'matchmaker'
+                    ? 'bg-black text-white dark:bg-white dark:text-black shadow-md'
+                    : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                    }`}
                 >
                   <Users className="w-4 h-4" />
                   <span>Teammate Matchmaker</span>
@@ -436,11 +463,10 @@ const Landing = () => {
 
                 <button
                   onClick={() => setSandboxTab('workspace')}
-                  className={`px-3.5 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2 ${
-                    sandboxTab === 'workspace'
-                      ? 'bg-black text-white dark:bg-white dark:text-black shadow-md'
-                      : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
-                  }`}
+                  className={`px-3.5 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2 ${sandboxTab === 'workspace'
+                    ? 'bg-black text-white dark:bg-white dark:text-black shadow-md'
+                    : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                    }`}
                 >
                   <Zap className="w-4 h-4" />
                   <span>Live Workspaces</span>
@@ -448,11 +474,10 @@ const Landing = () => {
 
                 <button
                   onClick={() => setSandboxTab('kanban')}
-                  className={`px-3.5 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2 ${
-                    sandboxTab === 'kanban'
-                      ? 'bg-black text-white dark:bg-white dark:text-black shadow-md'
-                      : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
-                  }`}
+                  className={`px-3.5 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2 ${sandboxTab === 'kanban'
+                    ? 'bg-black text-white dark:bg-white dark:text-black shadow-md'
+                    : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                    }`}
                 >
                   <Kanban className="w-4 h-4" />
                   <span>Sprint Kanban</span>
@@ -460,11 +485,10 @@ const Landing = () => {
 
                 <button
                   onClick={() => setSandboxTab('qa')}
-                  className={`px-3.5 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2 ${
-                    sandboxTab === 'qa'
-                      ? 'bg-black text-white dark:bg-white dark:text-black shadow-md'
-                      : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
-                  }`}
+                  className={`px-3.5 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-2 ${sandboxTab === 'qa'
+                    ? 'bg-black text-white dark:bg-white dark:text-black shadow-md'
+                    : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                    }`}
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>Dev Q&A</span>
@@ -499,11 +523,10 @@ const Landing = () => {
                       <div className="flex bg-gray-100 dark:bg-gray-900 p-1 rounded-xl text-xs font-bold gap-1 border border-gray-200 dark:border-gray-800">
                         <button
                           onClick={() => setMatchRole('Frontend')}
-                          className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
-                            matchRole === 'Frontend'
-                              ? 'bg-black text-white dark:bg-white dark:text-black shadow-xs'
-                              : 'text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white'
-                          }`}
+                          className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${matchRole === 'Frontend'
+                            ? 'bg-black text-white dark:bg-white dark:text-black shadow-xs'
+                            : 'text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                            }`}
                         >
                           <Code className="w-3.5 h-3.5" />
                           <span>Frontend</span>
@@ -511,11 +534,10 @@ const Landing = () => {
 
                         <button
                           onClick={() => setMatchRole('Backend')}
-                          className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
-                            matchRole === 'Backend'
-                              ? 'bg-black text-white dark:bg-white dark:text-black shadow-xs'
-                              : 'text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white'
-                          }`}
+                          className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${matchRole === 'Backend'
+                            ? 'bg-black text-white dark:bg-white dark:text-black shadow-xs'
+                            : 'text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                            }`}
                         >
                           <Terminal className="w-3.5 h-3.5" />
                           <span>Backend</span>
@@ -523,11 +545,10 @@ const Landing = () => {
 
                         <button
                           onClick={() => setMatchRole('AI')}
-                          className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
-                            matchRole === 'AI'
-                              ? 'bg-black text-white dark:bg-white dark:text-black shadow-xs'
-                              : 'text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white'
-                          }`}
+                          className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${matchRole === 'AI'
+                            ? 'bg-black text-white dark:bg-white dark:text-black shadow-xs'
+                            : 'text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                            }`}
                         >
                           <Zap className="w-3.5 h-3.5" />
                           <span>AI</span>
@@ -966,11 +987,10 @@ const Landing = () => {
                 <button
                   key={filter}
                   onClick={() => setSelectedDomainFilter(filter)}
-                  className={`px-4 py-2 rounded-full transition-all cursor-pointer whitespace-nowrap shadow-xs border ${
-                    selectedDomainFilter === filter
-                      ? 'bg-black text-white dark:bg-white dark:text-black border-black dark:border-white shadow-md font-extrabold'
-                      : 'bg-gray-50 dark:bg-gray-900 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-800 hover:border-gray-400 dark:hover:border-gray-600'
-                  }`}
+                  className={`px-4 py-2 rounded-full transition-all cursor-pointer whitespace-nowrap shadow-xs border ${selectedDomainFilter === filter
+                    ? 'bg-black text-white dark:bg-white dark:text-black border-black dark:border-white shadow-md font-extrabold'
+                    : 'bg-gray-50 dark:bg-gray-900 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-800 hover:border-gray-400 dark:hover:border-gray-600'
+                    }`}
                 >
                   {filter}
                 </button>
@@ -978,16 +998,23 @@ const Landing = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <motion.div
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.1 } } }}
+          >
             {filteredTracks.map((track, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 1, y: 0 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
-                whileHover={{ y: -6 }}
-                className="group relative rounded-3xl bg-white dark:bg-gray-900/90 border border-gray-200 dark:border-gray-800 p-6 shadow-sm hover:shadow-xl hover:border-gray-400 dark:hover:border-gray-700 transition-all duration-300 overflow-hidden flex flex-col justify-between"
+                variants={{
+                  hidden: { opacity: 0, y: 32, scale: 0.96 },
+                  visible: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 120, damping: 18 } }
+                }}
+                whileHover={{ y: -8, boxShadow: '0 20px 60px rgba(0,0,0,0.12)' }}
+                transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+                className="group relative rounded-3xl bg-white dark:bg-gray-900/90 border border-gray-200 dark:border-gray-800 p-6 shadow-sm hover:border-gray-400 dark:hover:border-gray-700 transition-colors duration-300 overflow-hidden flex flex-col justify-between"
               >
                 <div>
                   {/* Image Thumbnail with Overlay Badges */}
@@ -998,7 +1025,7 @@ const Landing = () => {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                    
+
                     {/* Badge Pill on Thumbnail Top-Left */}
                     <div className="absolute top-3 left-3 bg-black/80 backdrop-blur-md border border-white/20 text-white text-[10px] font-mono font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-xs">
                       {track.badge}
@@ -1047,7 +1074,7 @@ const Landing = () => {
                 </div>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -1065,7 +1092,13 @@ const Landing = () => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-3 gap-8"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.15 } } }}
+        >
           {[
             {
               step: '1',
@@ -1085,12 +1118,13 @@ const Landing = () => {
           ].map((item, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 1, y: 0 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.1 }}
-              whileHover={{ y: -6 }}
-              className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-8 rounded-3xl pointer-events-none select-none cursor-default shadow-xs hover:shadow-md transition-all"
+              variants={{
+                hidden: { opacity: 0, y: 40, scale: 0.94 },
+                visible: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 110, damping: 16 } }
+              }}
+              whileHover={{ y: -8, scale: 1.02 }}
+              transition={{ type: 'spring', stiffness: 250, damping: 20 }}
+              className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-8 rounded-3xl pointer-events-none select-none cursor-default shadow-xs hover:shadow-md transition-colors"
             >
               <div className="w-11 h-11 rounded-2xl bg-black text-white dark:bg-white dark:text-black flex items-center justify-center font-extrabold text-base mb-6 font-mono shadow-xs">
                 {item.step}
@@ -1101,7 +1135,7 @@ const Landing = () => {
               </p>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </section>
 
       {/* ─────────────────────────────────────────────
@@ -1117,13 +1151,27 @@ const Landing = () => {
             </span>
           </h2>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
+          <motion.div
+            className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.07 } } }}
+          >
             {['GitHub', 'VS Code', 'Slack', 'Discord', 'Docker', 'Supabase', 'Vercel', 'Firebase'].map((tool, idx) => (
-              <div key={idx} className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-3.5 rounded-2xl font-bold text-xs text-gray-800 dark:text-gray-200 shadow-sm pointer-events-none select-none cursor-default">
+              <motion.div
+                key={idx}
+                variants={{
+                  hidden: { opacity: 0, scale: 0.75, y: 16 },
+                  visible: { opacity: 1, scale: 1, y: 0, transition: { type: 'spring', stiffness: 200, damping: 18 } }
+                }}
+                whileHover={{ scale: 1.1, y: -4, boxShadow: '0 8px 24px rgba(0,0,0,0.12)' }}
+                className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-3.5 rounded-2xl font-bold text-xs text-gray-800 dark:text-gray-200 shadow-sm pointer-events-none select-none cursor-default"
+              >
                 {tool}
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -1150,16 +1198,23 @@ const Landing = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-3 gap-8"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.13 } } }}
+        >
           {newsItems.map((item, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 1, y: 0 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.1 }}
-              whileHover={{ y: -6 }}
-              className="group rounded-3xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-6 flex flex-col justify-between shadow-xs hover:shadow-xl transition-all duration-300 overflow-hidden"
+              variants={{
+                hidden: { opacity: 0, y: 36, scale: 0.97 },
+                visible: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 115, damping: 17 } }
+              }}
+              whileHover={{ y: -8, boxShadow: '0 20px 60px rgba(0,0,0,0.12)' }}
+              transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+              className="group rounded-3xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-6 flex flex-col justify-between shadow-xs transition-colors duration-300 overflow-hidden"
             >
               <div>
                 {/* Image Banner */}
@@ -1199,7 +1254,7 @@ const Landing = () => {
               </div>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </section>
 
       {/* ─────────────────────────────────────────────
@@ -1254,9 +1309,10 @@ const Landing = () => {
 
         {/* Full-Width Grand Joining Platform Banner */}
         <motion.div
-          initial={{ opacity: 1, y: 0 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          initial={{ opacity: 0, y: 48, scale: 0.97 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ type: 'spring', stiffness: 100, damping: 18, delay: 0.1 }}
           className="relative mt-20 rounded-3xl border border-gray-200 dark:border-gray-800 p-8 sm:p-14 text-center bg-gray-50 dark:bg-gray-900/90 shadow-2xl overflow-hidden"
         >
           <h3 className="text-3xl sm:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight tracking-tight max-w-3xl mx-auto">
@@ -1270,21 +1326,42 @@ const Landing = () => {
             Connect with complementary coders, organize project sprints, and launch real-world applications with your squad. 100% free forever for students.
           </p>
 
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              to="/signup"
-              className="w-full sm:w-auto bg-black text-white dark:bg-white dark:text-black px-9 py-4 rounded-full font-bold text-sm text-center hover:opacity-90 transition shadow-xl flex items-center justify-center gap-2 cursor-pointer"
+          <motion.div
+            className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } } }}
+          >
+            <motion.div
+              variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 200, damping: 18 } } }}
+              className="w-full sm:w-auto"
             >
-              <span>Spin Up Workspace</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              to="/tasks"
-              className="w-full sm:w-auto border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 px-9 py-4 rounded-full font-bold text-sm text-center hover:bg-white dark:hover:bg-gray-800 transition cursor-pointer"
+              <Link
+                to="/signup"
+                className="w-full sm:w-auto bg-black text-white dark:bg-white dark:text-black px-9 py-4 rounded-full font-bold text-sm text-center shadow-xl flex items-center justify-center gap-2 cursor-pointer hover:opacity-90 transition"
+              >
+                <span>Spin Up Workspace</span>
+                <motion.span
+                  animate={{ x: [0, 4, 0] }}
+                  transition={{ repeat: Infinity, duration: 1.4, ease: 'easeInOut' }}
+                >
+                  <ArrowRight className="w-4 h-4" />
+                </motion.span>
+              </Link>
+            </motion.div>
+            <motion.div
+              variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 200, damping: 18 } } }}
+              className="w-full sm:w-auto"
             >
-              Browse Public Projects
-            </Link>
-          </div>
+              <Link
+                to="/tasks"
+                className="w-full sm:w-auto border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 px-9 py-4 rounded-full font-bold text-sm text-center hover:bg-white dark:hover:bg-gray-800 transition cursor-pointer block"
+              >
+                Browse Public Projects
+              </Link>
+            </motion.div>
+          </motion.div>
         </motion.div>
       </section>
     </div>

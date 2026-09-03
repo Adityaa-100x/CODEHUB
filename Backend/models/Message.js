@@ -14,8 +14,16 @@ const messageSchema = new mongoose.Schema(
     },
     text: {
       type: String,
-      required: true,
+      default: '',
       trim: true,
+    },
+    attachmentUrl: {
+      type: String,
+      default: '',
+    },
+    attachmentName: {
+      type: String,
+      default: '',
     },
   },
   {

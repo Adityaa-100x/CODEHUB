@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
+import { ArrowLeft } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAppStore } from '../../store/useAppStore';
 import { signInWithGoogleFirebase, signInWithGitHubFirebase } from '../../lib/firebase';
@@ -109,7 +110,29 @@ const SignIn = () => {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center px-6 py-12 bg-white dark:bg-black transition-colors duration-300">
+    <div className="relative min-h-[80vh] flex items-center justify-center px-6 py-12 bg-white dark:bg-black transition-colors duration-300">
+
+      {/* Back to Home — top-left */}
+      <motion.div
+        initial={{ opacity: 0, x: -16 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.4, ease: 'easeOut' }}
+        className="absolute top-6 left-6"
+      >
+        <Link
+          to="/"
+          className="flex items-center gap-2 text-xs font-bold text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 px-4 py-2 rounded-full shadow-sm hover:shadow-md transition-all group"
+        >
+          <motion.span
+            className="inline-block"
+            animate={{ x: [0, -3, 0] }}
+            transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+          </motion.span>
+          Back to Home
+        </Link>
+      </motion.div>
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}

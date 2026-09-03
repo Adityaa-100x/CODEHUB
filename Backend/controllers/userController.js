@@ -496,10 +496,10 @@ const sendMessage = async (req, res) => {
   try {
     const currentUserId = req.user._id;
     const { targetUserId } = req.params;
-    const { text } = req.body;
+    const { text, attachmentUrl, attachmentName } = req.body;
 
-    if (!text || !text.trim()) {
-      return res.status(400).json({ message: 'Message text cannot be empty' });
+    if ((!text || !text.trim()) && !attachmentUrl) {
+      return res.status(400).json({ message: 'Message text or attachment cannot be empty' });
     }
 
     let message = null;
@@ -507,7 +507,9 @@ const sendMessage = async (req, res) => {
       message = await Message.create({
         sender: currentUserId,
         recipient: targetUserId,
-        text: text.trim(),
+        text: (text || '').trim(),
+        attachmentUrl: attachmentUrl || '',
+        attachmentName: attachmentName || '',
       });
     } catch (dbErr) {
       console.warn('⚠️ DB fallback for sendMessage:', dbErr.message);
@@ -515,7 +517,9 @@ const sendMessage = async (req, res) => {
         _id: 'msg_' + Date.now(),
         sender: currentUserId,
         recipient: targetUserId,
-        text: text.trim(),
+        text: (text || '').trim(),
+        attachmentUrl: attachmentUrl || '',
+        attachmentName: attachmentName || '',
         createdAt: new Date(),
       };
       memoryMessages.push(message);
