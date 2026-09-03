@@ -1,27 +1,20 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
   Users,
   Zap,
   Kanban,
   MessageSquare,
-  Check,
   CheckCircle2,
-  Code,
-  Terminal,
   ArrowRight,
   GraduationCap,
   Lock,
-  Search,
-  ChevronRight,
-  Flame,
-  Globe,
-  Layers,
-  BookOpen,
   ChevronDown,
   Sparkles,
   ShieldCheck,
+  UserPlus,
+  Rocket,
 } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 
@@ -149,7 +142,7 @@ const Landing = () => {
       title: 'Web Development',
       category: 'Web Dev',
       desc: 'React 19, Next.js 15, Node.js, TypeScript & full-stack web applications.',
-      tags: ['React 19', 'Next.js', 'Node.js', 'Tailwind CSS'],
+      tags: ['React 19', 'Next.js', 'Node.js', 'TypeScript', 'Tailwind CSS'],
       img: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop',
       activeSquads: '142 Active Squads',
       badge: 'POPULAR TRACK',
@@ -157,46 +150,82 @@ const Landing = () => {
     {
       title: 'AI & Machine Learning',
       category: 'AI & ML',
-      desc: 'GenAI SaaS MVPs, LLM RAG pipelines, PyTorch & Python backends.',
-      tags: ['PyTorch', 'Python', 'OpenAI', 'FastAPI'],
+      desc: 'GenAI SaaS MVPs, LLM RAG pipelines, PyTorch, LangChain & Python backends.',
+      tags: ['PyTorch', 'Python', 'LangChain', 'OpenAI', 'FastAPI'],
       img: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=800&auto=format&fit=crop',
-      activeSquads: '98 Active Squads',
+      activeSquads: '118 Active Squads',
       badge: 'TRENDING',
     },
     {
       title: 'Mobile App Development',
       category: 'Mobile',
-      desc: 'Flutter 3, React Native, Swift & cross-platform iOS/Android apps.',
-      tags: ['Flutter', 'React Native', 'Firebase', 'Swift'],
+      desc: 'Flutter 3, React Native, Kotlin & cross-platform iOS/Android production apps.',
+      tags: ['Flutter 3', 'React Native', 'Kotlin', 'Swift', 'Firebase'],
       img: 'https://images.unsplash.com/photo-1526498460520-4c246339dccb?q=80&w=800&auto=format&fit=crop',
-      activeSquads: '76 Active Squads',
+      activeSquads: '86 Active Squads',
       badge: 'HIGH DEMAND',
+    },
+    {
+      title: 'Cloud, DevOps & SRE',
+      category: 'Cloud & DevOps',
+      desc: 'Container orchestration, Terraform IaC, AWS cloud infrastructure & CI/CD pipelines.',
+      tags: ['Kubernetes', 'Docker', 'AWS', 'Terraform', 'CI/CD'],
+      img: 'https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?q=80&w=800&auto=format&fit=crop',
+      activeSquads: '72 Active Squads',
+      badge: 'CLOUD NATIVE',
+    },
+    {
+      title: 'Systems & Low-Level Dev',
+      category: 'Systems & Low-Level',
+      desc: 'High-performance computing, memory safety, compilers & WebAssembly with Rust and Go.',
+      tags: ['Rust', 'Go', 'C++', 'WebAssembly', 'gRPC'],
+      img: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=800&auto=format&fit=crop',
+      activeSquads: '64 Active Squads',
+      badge: 'PERFORMANCE',
     },
     {
       title: 'Cybersecurity & CTF',
       category: 'Cybersecurity',
-      desc: 'Ethical hacking, CTF challenges, bounty hunting & security tools.',
-      tags: ['Linux', 'Python', 'CTF', 'Wireshark'],
+      desc: 'Ethical hacking, binary exploitation, network defense & bounty hunting squads.',
+      tags: ['Linux', 'Python', 'Wireshark', 'Metasploit', 'CTF'],
       img: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=800&auto=format&fit=crop',
-      activeSquads: '54 Active Squads',
-      badge: 'ACTIVE COMMUNITY',
+      activeSquads: '58 Active Squads',
+      badge: 'ACTIVE GUILD',
     },
     {
-      title: 'Open Source Squads',
+      title: 'Data Engineering & Big Data',
+      category: 'Data Eng',
+      desc: 'Scalable data lakes, stream processing, Apache Spark, Snowflake & modern analytics.',
+      tags: ['Apache Spark', 'Kafka', 'PostgreSQL', 'dbt', 'SQL'],
+      img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop',
+      activeSquads: '49 Active Squads',
+      badge: 'ENTERPRISE',
+    },
+    {
+      title: 'Game Development & 3D Web',
+      category: 'Game Dev',
+      desc: 'Real-time 3D environments, physics engines, shaders & browser games with Three.js.',
+      tags: ['Three.js', 'Unity', 'Unreal Engine 5', 'C#', 'WebGPU'],
+      img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800&auto=format&fit=crop',
+      activeSquads: '45 Active Squads',
+      badge: 'CREATIVE TECH',
+    },
+    {
+      title: 'Open Source Tooling',
       category: 'Open Source',
-      desc: 'First pull requests, public repo contributions & open dev tooling.',
-      tags: ['Git', 'GitHub', 'Documentation', 'PRs'],
+      desc: 'Public repo contributions, developer tools, CLI utilities & global open ecosystems.',
+      tags: ['Git', 'GitHub Actions', 'Rust', 'Documentation', 'CLI'],
       img: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop',
-      activeSquads: '110 Active Squads',
-      badge: 'BEGINNER FRIENDLY',
+      activeSquads: '124 Active Squads',
+      badge: 'COMMUNITY CORE',
     },
     {
       title: 'IoT & Hardware Systems',
       category: 'Hardware',
-      desc: 'Arduino, ESP32, microcontrollers, robotics & embedded C++.',
-      tags: ['C++', 'Arduino', 'ESP32', 'Raspberry Pi'],
+      desc: 'Arduino, ESP32, microcontrollers, embedded C++, sensors & robotics projects.',
+      tags: ['C++', 'Arduino', 'ESP32', 'Raspberry Pi', 'ROS 2'],
       img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop',
-      activeSquads: '38 Active Squads',
+      activeSquads: '41 Active Squads',
       badge: 'HARDWARE LAB',
     },
   ];
@@ -205,19 +234,31 @@ const Landing = () => {
     ? tracks
     : tracks.filter(t => t.category === selectedDomainFilter);
 
-  // Rich Fake Candidate Demo Profiles defined strictly per role
+  // Rich Candidate Demo Profiles across 6 popular student roles
   const candidateProfiles = {
     Frontend: [
-      { name: 'Asha K.', initials: 'AK', college: 'IIT Bombay', matchRate: '98%', stack: ['React 19', 'Next.js', 'Tailwind'], bio: 'Building responsive UI component libraries & design systems. Looking for a backend teammate to integrate REST APIs!' },
-      { name: 'Rahul S.', initials: 'RS', college: 'UCLA', matchRate: '96%', stack: ['Vue.js', 'Figma', 'TypeScript'], bio: 'Crafting pixel-perfect web interfaces & micro-interactions for an upcoming college AI hackathon MVP.' },
+      { name: 'Asha K.', initials: 'AK', college: 'IIT Bombay', matchRate: '98%', stack: ['React 19', 'Next.js', 'Tailwind CSS', 'TypeScript'], bio: 'Building responsive UI component libraries & design systems. Looking for a backend teammate to integrate REST APIs!' },
+      { name: 'Rahul S.', initials: 'RS', college: 'UCLA', matchRate: '96%', stack: ['Vue 3', 'Figma', 'TypeScript', 'CSS Modules'], bio: 'Crafting pixel-perfect web interfaces & micro-interactions for an upcoming college AI hackathon MVP.' },
     ],
     Backend: [
-      { name: 'Marcus M.', initials: 'MM', college: 'MIT', matchRate: '99%', stack: ['Node.js', 'PostgreSQL', 'Docker'], bio: 'Architecting high-performance backend microservices, SQL databases & JWT auth middleware. Ready to pair up!' },
-      { name: 'Sneha P.', initials: 'SP', college: 'Stanford', matchRate: '95%', stack: ['Python', 'FastAPI', 'Redis'], bio: 'Deploying high-throughput Redis caching, database workers & asynchronous API endpoints for squad projects.' },
+      { name: 'Marcus M.', initials: 'MM', college: 'MIT', matchRate: '99%', stack: ['Node.js', 'Go', 'PostgreSQL', 'Docker'], bio: 'Architecting high-performance backend microservices, SQL databases & JWT auth middleware. Ready to pair up!' },
+      { name: 'Sneha P.', initials: 'SP', college: 'Stanford', matchRate: '95%', stack: ['Python', 'FastAPI', 'Redis', 'Celery'], bio: 'Deploying high-throughput Redis caching, database workers & asynchronous API endpoints for squad projects.' },
+    ],
+    Fullstack: [
+      { name: 'Liam C.', initials: 'LC', college: 'Waterloo', matchRate: '97%', stack: ['Next.js 15', 'TypeScript', 'Supabase', 'Prisma'], bio: 'Full-stack builder shipping SaaS MVPs from database schema to responsive frontends. Ready for sprints!' },
+      { name: 'Zoya N.', initials: 'ZN', college: 'IIT Delhi', matchRate: '96%', stack: ['React', 'Node.js', 'MongoDB', 'GraphQL'], bio: 'Passionate about clean architecture, end-to-end type safety and collaborative sprint planning.' },
     ],
     AI: [
-      { name: 'David L.', initials: 'DL', college: 'UC Berkeley', matchRate: '97%', stack: ['PyTorch', 'LangChain', 'OpenAI'], bio: 'Building RAG vector search pipelines & LLM fine-tuning scripts. Looking for fullstack teammates to ship!' },
-      { name: 'Ananya R.', initials: 'AR', college: 'BITS Pilani', matchRate: '94%', stack: ['TensorFlow', 'OpenCV', 'FastAPI'], bio: 'Training real-time computer vision models & deploying low-latency inference APIs for capstone project.' },
+      { name: 'David L.', initials: 'DL', college: 'UC Berkeley', matchRate: '97%', stack: ['PyTorch', 'LangChain', 'OpenAI', 'HuggingFace'], bio: 'Building RAG vector search pipelines & LLM fine-tuning scripts. Looking for fullstack teammates to ship!' },
+      { name: 'Ananya R.', initials: 'AR', college: 'BITS Pilani', matchRate: '94%', stack: ['TensorFlow', 'OpenCV', 'FastAPI', 'PyTorch'], bio: 'Training real-time computer vision models & deploying low-latency inference APIs for capstone project.' },
+    ],
+    Mobile: [
+      { name: 'Kavya M.', initials: 'KM', college: 'NUS Singapore', matchRate: '96%', stack: ['Flutter 3', 'Dart', 'Firebase', 'Riverpod'], bio: 'Creating silky smooth cross-platform iOS/Android mobile apps with offline persistence.' },
+      { name: 'Ethan W.', initials: 'EW', college: 'Georgia Tech', matchRate: '95%', stack: ['React Native', 'Expo', 'TypeScript', 'Tailwind'], bio: 'Specialized in mobile animations, push notification pipelines & seamless mobile UX.' },
+    ],
+    DevOps: [
+      { name: 'Rohan T.', initials: 'RT', college: 'Carnegie Mellon', matchRate: '98%', stack: ['Kubernetes', 'Docker', 'Terraform', 'AWS'], bio: 'Automating multi-stage CI/CD pipelines, container monitoring & cloud security configurations.' },
+      { name: 'Elena V.', initials: 'EV', college: 'ETH Zurich', matchRate: '95%', stack: ['Linux', 'Bash', 'GitHub Actions', 'Prometheus'], bio: 'Focusing on reliable microservice infrastructure, automated testing and zero-downtime deploys.' },
     ],
   };
 
@@ -276,7 +317,7 @@ const Landing = () => {
   ];
 
   return (
-    <div className="bg-white dark:bg-black text-gray-900 dark:text-gray-100 font-sans transition-colors duration-300 overflow-x-hidden">
+    <div className="bg-transparent text-gray-900 dark:text-gray-100 font-sans transition-colors duration-300 overflow-x-hidden relative">
 
       {/* ─────────────────────────────────────────────
          HERO SECTION (EXPANDED SCREEN FILLING LAYOUT, CONSTANT MODAL HEIGHT, BACKGROUND PATTERN)
@@ -519,40 +560,20 @@ const Landing = () => {
                         </p>
                       </div>
 
-                      {/* Interactive Role Filter Buttons (Frontend / Backend / AI) */}
-                      <div className="flex bg-gray-100 dark:bg-gray-900 p-1 rounded-xl text-xs font-bold gap-1 border border-gray-200 dark:border-gray-800">
-                        <button
-                          onClick={() => setMatchRole('Frontend')}
-                          className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${matchRole === 'Frontend'
-                            ? 'bg-black text-white dark:bg-white dark:text-black shadow-xs'
-                            : 'text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white'
-                            }`}
-                        >
-                          <Code className="w-3.5 h-3.5" />
-                          <span>Frontend</span>
-                        </button>
-
-                        <button
-                          onClick={() => setMatchRole('Backend')}
-                          className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${matchRole === 'Backend'
-                            ? 'bg-black text-white dark:bg-white dark:text-black shadow-xs'
-                            : 'text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white'
-                            }`}
-                        >
-                          <Terminal className="w-3.5 h-3.5" />
-                          <span>Backend</span>
-                        </button>
-
-                        <button
-                          onClick={() => setMatchRole('AI')}
-                          className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${matchRole === 'AI'
-                            ? 'bg-black text-white dark:bg-white dark:text-black shadow-xs'
-                            : 'text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white'
-                            }`}
-                        >
-                          <Zap className="w-3.5 h-3.5" />
-                          <span>AI</span>
-                        </button>
+                      {/* Interactive Role Filter Buttons (Frontend / Backend / Fullstack / AI / Mobile / DevOps) */}
+                      <div className="flex flex-wrap bg-gray-100 dark:bg-gray-900 p-1 rounded-xl text-xs font-bold gap-1 border border-gray-200 dark:border-gray-800">
+                        {['Frontend', 'Backend', 'Fullstack', 'AI', 'Mobile', 'DevOps'].map((role) => (
+                          <button
+                            key={role}
+                            onClick={() => setMatchRole(role)}
+                            className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${matchRole === role
+                              ? 'bg-black text-white dark:bg-white dark:text-black shadow-xs'
+                              : 'text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                              }`}
+                          >
+                            <span>{role}</span>
+                          </button>
+                        ))}
                       </div>
                     </div>
 
@@ -561,33 +582,33 @@ const Landing = () => {
                       {candidateProfiles[matchRole].map((dev, idx) => (
                         <div
                           key={idx}
-                          className="bg-gray-50 dark:bg-gray-900/90 border border-gray-200 dark:border-gray-800 p-4 rounded-2xl shadow-xs flex flex-col justify-between"
+                          className="bg-black text-white dark:bg-black dark:text-white border border-gray-800 dark:border-gray-800 p-4 rounded-2xl shadow-xs flex flex-col justify-between"
                         >
                           <div>
                             <div className="flex items-center justify-between mb-2">
                               <div className="flex items-center gap-3">
-                                <div className="w-9 h-9 rounded-full bg-white dark:bg-black border border-gray-200 dark:border-gray-700 flex items-center justify-center font-bold text-xs text-gray-900 dark:text-white">
+                                <div className="w-9 h-9 rounded-full bg-neutral-900 border border-gray-700 flex items-center justify-center font-bold text-xs text-white">
                                   {dev.initials}
                                 </div>
                                 <div>
-                                  <h5 className="font-bold text-sm text-gray-900 dark:text-white">{dev.name}</h5>
-                                  <span className="text-[11px] text-gray-500 dark:text-gray-400 font-semibold">{dev.matchRate} Stack Match</span>
+                                  <h5 className="font-bold text-sm text-white">{dev.name}</h5>
+                                  <span className="text-[11px] text-gray-400 font-semibold">{dev.matchRate} Stack Match</span>
                                 </div>
                               </div>
 
-                              <span className="flex items-center gap-1 text-[11px] bg-white dark:bg-black text-gray-800 dark:text-gray-200 px-2.5 py-1 rounded-full font-semibold border border-gray-200 dark:border-gray-800">
+                              <span className="flex items-center gap-1 text-[11px] bg-neutral-900 text-gray-200 px-2.5 py-1 rounded-full font-semibold border border-gray-800">
                                 <GraduationCap className="w-3.5 h-3.5 text-gray-400" />
                                 <span>{dev.college}</span>
                               </span>
                             </div>
 
-                            <p className="text-xs text-gray-600 dark:text-gray-400 mb-3 leading-relaxed italic">
+                            <p className="text-xs text-gray-400 mb-3 leading-relaxed italic">
                               "{dev.bio}"
                             </p>
 
                             <div className="flex flex-wrap gap-1.5 mb-3">
                               {dev.stack.map((s, sIdx) => (
-                                <span key={sIdx} className="text-[10px] bg-white dark:bg-black text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-800 px-2 py-0.5 rounded-md font-mono font-semibold">
+                                <span key={sIdx} className="text-[10px] bg-neutral-900 text-gray-200 border border-gray-800 px-2 py-0.5 rounded-md font-mono font-semibold">
                                   {s}
                                 </span>
                               ))}
@@ -595,7 +616,7 @@ const Landing = () => {
                           </div>
 
                           {/* Unclickable Visual Badge Button */}
-                          <div className="w-full bg-black text-white dark:bg-white dark:text-black font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 opacity-90 cursor-default">
+                          <div className="w-full bg-white text-black font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 opacity-95 cursor-default">
                             <span>Send Match Request</span>
                             <ArrowRight className="w-3.5 h-3.5" />
                           </div>
@@ -636,7 +657,7 @@ const Landing = () => {
                       <p><span className="text-purple-400">import</span> &#123; createRoom, syncState &#125; <span className="text-purple-400">from</span> <span className="text-gray-300">'@codehub/realtime'</span>;</p>
                       <p><span className="text-purple-400">import</span> &#123; aiCodeReview &#125; <span className="text-purple-400">from</span> <span className="text-gray-300">'@codehub/ai'</span>;</p>
                       <br />
-                      <p><span className="text-blue-400 font-bold">export default function</span> <span className="text-yellow-300">SquadSession</span>() &#123;</p>
+                      <p><span className="text-emerald-400 dark:text-emerald-300 font-bold">export default function</span> <span className="text-yellow-300">SquadSession</span>() &#123;</p>
                       <p className="pl-4"><span className="text-purple-400">const</span> [squad] = useState([<span className="text-gray-300">'Asha'</span>, <span className="text-gray-300">'Marcus'</span>, <span className="text-gray-300">'You'</span>]);</p>
                       <p className="pl-4 flex items-center gap-2">
                         <span className="text-purple-400">const</span> state = syncState(<span className="text-gray-300">'LIVE_SYNC'</span>);
@@ -965,7 +986,7 @@ const Landing = () => {
       {/* ─────────────────────────────────────────────
          DISCOVER TRACKS & DOMAINS
       ───────────────────────────────────────────── */}
-      <section className="py-20 px-6 bg-white dark:bg-black border-y border-gray-200/60 dark:border-gray-900" id="projects">
+      <section className="py-20 px-6 bg-transparent" id="projects">
         <div className="max-w-6xl mx-auto">
           {/* Heading on top, pills beneath heading, tiles below pills */}
           <div className="flex flex-col gap-6 mb-12">
@@ -983,7 +1004,7 @@ const Landing = () => {
 
             {/* Styled Filter Pills placed directly beneath heading */}
             <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs font-bold font-tagline">
-              {['All', 'Web Dev', 'AI & ML', 'Mobile', 'Cybersecurity', 'Open Source', 'Hardware'].map((filter) => (
+              {['All', 'Web Dev', 'AI & ML', 'Mobile', 'Cloud & DevOps', 'Systems & Low-Level', 'Cybersecurity', 'Data Eng', 'Game Dev', 'Open Source', 'Hardware'].map((filter) => (
                 <button
                   key={filter}
                   onClick={() => setSelectedDomainFilter(filter)}
@@ -1012,50 +1033,52 @@ const Landing = () => {
                   hidden: { opacity: 0, y: 32, scale: 0.96 },
                   visible: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 120, damping: 18 } }
                 }}
-                whileHover={{ y: -8, boxShadow: '0 20px 60px rgba(0,0,0,0.12)' }}
+                whileHover={{ y: -8, boxShadow: '0 20px 60px rgba(0,0,0,0.5)' }}
                 transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-                className="group relative rounded-3xl bg-white dark:bg-gray-900/90 border border-gray-200 dark:border-gray-800 p-6 shadow-sm hover:border-gray-400 dark:hover:border-gray-700 transition-colors duration-300 overflow-hidden flex flex-col justify-between"
+                className="group relative rounded-3xl bg-black text-white dark:bg-black dark:text-white border border-gray-800 dark:border-gray-800 p-6 shadow-sm hover:border-gray-600 dark:hover:border-gray-700 transition-colors duration-300 overflow-hidden flex flex-col justify-between"
               >
                 <div>
                   {/* Image Thumbnail with Overlay Badges */}
-                  <div className="relative h-48 rounded-2xl overflow-hidden mb-5 bg-gray-100 dark:bg-gray-800">
+                  <div className="relative h-48 rounded-2xl overflow-hidden mb-5 bg-neutral-900">
                     <img
                       src={track.img}
                       alt={track.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-90 group-hover:opacity-100"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
 
-                    {/* Badge Pill on Thumbnail Top-Left */}
-                    <div className="absolute top-3 left-3 bg-black/80 backdrop-blur-md border border-white/20 text-white text-[10px] font-mono font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-xs">
+                    {/* Gradient overlay for contrast */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
+
+                    {/* Badge on Top-Right */}
+                    <div className="absolute top-3 right-3 bg-black/90 backdrop-blur-md border border-white/20 text-white text-[10px] font-mono font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-xs">
                       {track.badge}
                     </div>
 
                     {/* Active Squads Counter Pill on Bottom-Left */}
-                    <div className="absolute bottom-3 left-3 flex items-center gap-2 bg-black/80 backdrop-blur-md border border-white/20 text-white text-xs font-mono font-bold px-3 py-1 rounded-full">
+                    <div className="absolute bottom-3 left-3 flex items-center gap-2 bg-black/90 backdrop-blur-md border border-white/20 text-white text-xs font-mono font-bold px-3 py-1 rounded-full">
                       <span>{track.activeSquads}</span>
                     </div>
                   </div>
 
                   {/* Title & Category Description */}
                   <div className="mb-2">
-                    <h3 className="font-tagline font-extrabold text-xl text-gray-900 dark:text-white leading-snug">
+                    <h3 className="font-tagline font-extrabold text-xl text-white leading-snug">
                       {track.title}
                     </h3>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 mb-5 line-clamp-2 leading-relaxed font-sans">
+                  <p className="text-xs sm:text-sm text-gray-400 mb-5 line-clamp-2 leading-relaxed font-sans">
                     {track.desc}
                   </p>
                 </div>
 
                 <div>
                   {/* Tech Stack Tags */}
-                  <div className="pt-4 border-t border-gray-100 dark:border-gray-800/80 flex flex-wrap gap-1.5 mb-5">
+                  <div className="pt-4 border-t border-gray-800 flex flex-wrap gap-1.5 mb-5">
                     {track.tags.map((tag, tIdx) => (
                       <span
                         key={tIdx}
-                        className="text-[11px] bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-700 px-2.5 py-1 rounded-lg font-mono font-semibold"
+                        className="text-[11px] bg-neutral-900 text-gray-300 border border-gray-800 px-2.5 py-1 rounded-lg font-mono font-semibold"
                       >
                         {tag}
                       </span>
@@ -1103,70 +1126,99 @@ const Landing = () => {
             {
               step: '1',
               title: 'Create Your Profile',
-              desc: 'List your tech stack (React, Python, Flutter), your college chapter, and what you want to build next.'
+              desc: 'List your tech stack (React, Python, Flutter), your college chapter, and what you want to build next.',
+              icon: UserPlus,
             },
             {
               step: '2',
               title: 'Match or Join a Squad',
-              desc: 'Find developers with complementary skills or start your own public project space to recruit teammates.'
+              desc: 'Find developers with complementary skills or start your own public project space to recruit teammates.',
+              icon: Users,
             },
             {
               step: '3',
               title: 'Build, Ship & Flex',
-              desc: 'Code live in real-time workspaces, complete Kanban sprints, collect Aura Points, and publish your live app.'
+              desc: 'Code live in real-time workspaces, complete Kanban sprints, collect Aura Points, and publish your live app.',
+              icon: Rocket,
             }
-          ].map((item, idx) => (
-            <motion.div
-              key={idx}
-              variants={{
-                hidden: { opacity: 0, y: 40, scale: 0.94 },
-                visible: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 110, damping: 16 } }
-              }}
-              whileHover={{ y: -8, scale: 1.02 }}
-              transition={{ type: 'spring', stiffness: 250, damping: 20 }}
-              className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-8 rounded-3xl pointer-events-none select-none cursor-default shadow-xs hover:shadow-md transition-colors"
-            >
-              <div className="w-11 h-11 rounded-2xl bg-black text-white dark:bg-white dark:text-black flex items-center justify-center font-extrabold text-base mb-6 font-mono shadow-xs">
-                {item.step}
-              </div>
-              <h3 className="font-tagline font-extrabold text-xl text-gray-900 dark:text-white mb-2">{item.title}</h3>
-              <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed font-sans">
-                {item.desc}
-              </p>
-            </motion.div>
-          ))}
+          ].map((item, idx) => {
+            const StepIcon = item.icon;
+            return (
+              <motion.div
+                key={idx}
+                variants={{
+                  hidden: { opacity: 0, y: 40, scale: 0.94 },
+                  visible: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 110, damping: 16 } }
+                }}
+                whileHover={{ y: -8, scale: 1.02 }}
+                transition={{ type: 'spring', stiffness: 250, damping: 20 }}
+                className="bg-black text-white dark:bg-black dark:text-white border border-gray-800 dark:border-gray-800 p-8 rounded-3xl pointer-events-none select-none cursor-default shadow-xs hover:border-gray-700 transition-colors"
+              >
+                <div className="flex items-center justify-between mb-6">
+                  <div className="w-12 h-12 rounded-2xl bg-neutral-900 border border-neutral-800 flex items-center justify-center shadow-xs">
+                    <StepIcon className="w-6 h-6 text-white" />
+                  </div>
+                  <span className="text-xs font-mono font-bold text-gray-400 bg-neutral-900/90 px-3 py-1 rounded-full border border-neutral-800">
+                    STEP 0{item.step}
+                  </span>
+                </div>
+
+                <h3 className="font-tagline font-extrabold text-xl text-white mb-2">{item.title}</h3>
+                <p className="text-xs sm:text-sm text-gray-400 leading-relaxed font-sans">
+                  {item.desc}
+                </p>
+              </motion.div>
+            );
+          })}
         </motion.div>
       </section>
 
       {/* ─────────────────────────────────────────────
          INTEGRATIONS & DEV TOOLS
       ───────────────────────────────────────────── */}
-      <section className="py-16 px-6 bg-gray-50 dark:bg-gray-950 border-y border-gray-200 dark:border-gray-800">
+      <section className="py-20 px-6 bg-transparent">
         <div className="max-w-6xl mx-auto text-center">
           <p className="font-tagline text-sm sm:text-base font-extrabold uppercase text-gray-400 dark:text-gray-400 mb-3">DEV ECOSYSTEM</p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-[1.15] mb-8">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-[1.15] mb-8">
             <BlurTextAnimation text="Natively integrated with your dev stack." />
-            <span className="text-gray-500 dark:text-gray-400 font-extrabold block mt-2 text-xl sm:text-2xl">
+            <span className="text-gray-400 font-extrabold block mt-2 text-xl sm:text-2xl">
               <BlurTextAnimation text="Connect GitHub, VS Code, Slack & cloud platforms in seconds." />
             </span>
           </h2>
 
           <motion.div
-            className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4"
+            className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}
-            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.07 } } }}
+            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.04 } } }}
           >
-            {['GitHub', 'VS Code', 'Slack', 'Discord', 'Docker', 'Supabase', 'Vercel', 'Firebase'].map((tool, idx) => (
+            {[
+              'GitHub',
+              'VS Code',
+              'Docker',
+              'Kubernetes',
+              'PostgreSQL',
+              'Redis',
+              'Next.js',
+              'Supabase',
+              'Vercel',
+              'AWS',
+              'FastAPI',
+              'Tailwind',
+              'TypeScript',
+              'Rust',
+              'Slack',
+              'Discord',
+            ].map((tool, idx) => (
               <motion.div
                 key={idx}
                 variants={{
-                  hidden: { opacity: 0, scale: 0.75, y: 16 },
+                  hidden: { opacity: 0, scale: 0.8, y: 14 },
                   visible: { opacity: 1, scale: 1, y: 0, transition: { type: 'spring', stiffness: 200, damping: 18 } }
                 }}
-                whileHover={{ scale: 1.1, y: -4, boxShadow: '0 8px 24px rgba(0,0,0,0.12)' }}
-                className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-3.5 rounded-2xl font-bold text-xs text-gray-800 dark:text-gray-200 shadow-sm pointer-events-none select-none cursor-default"
+                whileHover={{ scale: 1.08, y: -2 }}
+                className="px-4 py-2.5 rounded-full font-tagline font-bold text-xs bg-neutral-900 text-gray-300 border border-gray-800 hover:border-gray-600 hover:text-white transition-all shadow-xs pointer-events-none select-none cursor-default flex items-center justify-center whitespace-nowrap"
               >
                 {tool}
               </motion.div>
@@ -1214,39 +1266,39 @@ const Landing = () => {
               }}
               whileHover={{ y: -8, boxShadow: '0 20px 60px rgba(0,0,0,0.12)' }}
               transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-              className="group rounded-3xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-6 flex flex-col justify-between shadow-xs transition-colors duration-300 overflow-hidden"
+              className="group rounded-3xl bg-black text-white dark:bg-black dark:text-white border border-gray-800 dark:border-gray-800 p-6 flex flex-col justify-between shadow-xs transition-colors duration-300 overflow-hidden"
             >
               <div>
                 {/* Image Banner */}
-                <div className="h-48 rounded-2xl overflow-hidden mb-5 bg-gray-100 dark:bg-gray-800 relative">
+                <div className="h-48 rounded-2xl overflow-hidden mb-5 bg-neutral-900 relative">
                   <img
                     src={item.img}
                     alt={item.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-90 group-hover:opacity-100"
                   />
-                  <div className="absolute top-3 left-3 bg-black/80 backdrop-blur-md border border-white/20 text-white text-[10px] font-mono font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-xs">
+                  <div className="absolute top-3 left-3 bg-black/90 backdrop-blur-md border border-white/20 text-white text-[10px] font-mono font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-xs">
                     {item.tags[0]}
                   </div>
                 </div>
 
                 {/* Date & Read Time */}
-                <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-3 font-mono font-semibold">
+                <div className="flex items-center gap-2 text-xs text-gray-400 mb-3 font-mono font-semibold">
                   <span>{item.date}</span>
                   <span>•</span>
                   <span>{item.readTime}</span>
                 </div>
 
                 {/* Article Title */}
-                <h3 className="font-tagline font-extrabold text-lg sm:text-xl text-gray-900 dark:text-white leading-snug mb-3 group-hover:text-emerald-500 transition-colors">
+                <h3 className="font-tagline font-extrabold text-lg sm:text-xl text-white leading-snug mb-3 group-hover:text-gray-300 transition-colors">
                   {item.title}
                 </h3>
               </div>
 
               {/* Read Article Button Link */}
-              <div className="pt-4 border-t border-gray-100 dark:border-gray-800/80 flex items-center justify-between mt-4">
+              <div className="pt-4 border-t border-gray-800 flex items-center justify-between mt-4">
                 <Link
                   to="/news"
-                  className="text-xs font-bold text-gray-900 dark:text-white flex items-center gap-1.5 hover:underline font-mono"
+                  className="text-xs font-bold text-white flex items-center gap-1.5 hover:underline font-mono"
                 >
                   <span>Read Article</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />

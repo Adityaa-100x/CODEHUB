@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Moon, Sun, Menu, X, LogOut, User as UserIcon, Bell, Code2 } from 'lucide-react';
+import { Moon, Sun, Menu, X, LogOut } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useAppStore } from '../store/useAppStore';
+import CodeHubLogo from './ui/CodeHubLogo';
 
 const Navbar = () => {
   const location = useLocation();
@@ -26,11 +27,9 @@ const Navbar = () => {
 
   // Fetch pending incoming friend requests for notification badge
   useEffect(() => {
-    if (!user || !token) {
-      setPendingRequestsCount(0);
-      return;
-    }
+    if (!user || !token) return;
 
+    let isMounted = true;
     const fetchPendingCount = async () => {
       try {
         const res = await fetch('http://localhost:5000/api/users', {
@@ -38,7 +37,7 @@ const Navbar = () => {
             Authorization: `Bearer ${token}`,
           },
         });
-        if (res.ok) {
+        if (res.ok && isMounted) {
           const usersData = await res.json();
           const incoming = usersData.filter((u) => u.relationship === 'pending_received');
           setPendingRequestsCount(incoming.length);
@@ -50,7 +49,10 @@ const Navbar = () => {
 
     fetchPendingCount();
     const interval = setInterval(fetchPendingCount, 15000); // refresh every 15s
-    return () => clearInterval(interval);
+    return () => {
+      isMounted = false;
+      clearInterval(interval);
+    };
   }, [user, token, location.pathname]);
 
   const handleLogout = () => {
@@ -76,14 +78,9 @@ const Navbar = () => {
       <Link 
         to="/" 
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} 
-        className="flex items-center gap-2 cursor-pointer"
+        className="cursor-pointer"
       >
-        <span className="w-8 h-8 rounded-lg bg-black text-white dark:bg-neutral-900 dark:text-white flex items-center justify-center shadow-xs">
-          <Code2 className="w-4 h-4 text-white" />
-        </span>
-        <span className="text-xl md:text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-          CodeHub®
-        </span>
+        <CodeHubLogo />
       </Link>
 
       {/* Desktop Navigation - Moves directly to respective pages */}

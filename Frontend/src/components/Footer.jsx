@@ -1,6 +1,5 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-import { Code2 } from 'lucide-react';
+import CodeHubLogo from './ui/CodeHubLogo';
 import { 
   FaGithub, 
   FaLinkedin, 
@@ -53,12 +52,9 @@ const Footer = () => {
             <Link 
               to="/" 
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} 
-              className="inline-flex items-center gap-2.5 text-2xl font-extrabold text-gray-900 dark:text-white font-tagline tracking-tight cursor-pointer"
+              className="inline-block cursor-pointer"
             >
-              <span className="w-9 h-9 rounded-xl bg-black text-white dark:bg-neutral-900 dark:text-white flex items-center justify-center shadow-md">
-                <Code2 className="w-5 h-5 text-white" />
-              </span>
-              <span>CodeHub®</span>
+              <CodeHubLogo textSize="text-2xl" />
             </Link>
 
             <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed max-w-sm font-sans">
