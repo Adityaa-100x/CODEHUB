@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Kanban,
   Plus,
@@ -11,8 +12,7 @@ import {
   List,
   Grid,
   FolderGit2,
-  UserPlus,
-  Briefcase,
+  Users,
   Layers,
   ChevronDown,
   Award,
@@ -147,11 +147,12 @@ const defaultProjects = [
     desc: 'Cross-platform student communication app with offline database sync and campus event notices.',
     techStack: ['Flutter', 'Dart', 'Supabase', 'Hive'],
     isOwner: false,
-    isJoined: false,
+    isJoined: true,
     ownerName: 'Mateo_App',
     squad: [
       { name: 'Mateo_App', role: 'Mobile Lead', avatar: 'MA', isLead: true },
       { name: 'Aisha_IoT', role: 'API Architect', avatar: 'AI' },
+      { name: 'You', role: 'Collaborator', avatar: 'ME' },
     ],
     openRoles: ['Flutter UI Developer', 'Supabase Realtime Eng', 'QA Tester'],
     tasks: [
@@ -184,10 +185,11 @@ const defaultProjects = [
     desc: 'Decentralized sensor network streaming environmental telemetry over MQTT with automated fault alerts.',
     techStack: ['C++', 'FreeRTOS', 'MQTT', 'Node.js'],
     isOwner: false,
-    isJoined: false,
+    isJoined: true,
     ownerName: 'Aisha_IoT',
     squad: [
       { name: 'Aisha_IoT', role: 'Hardware Lead', avatar: 'AI', isLead: true },
+      { name: 'You', role: 'Collaborator', avatar: 'ME' },
     ],
     openRoles: ['Embedded C++ Dev', 'MQTT Backend Engineer'],
     tasks: [
@@ -210,11 +212,12 @@ const defaultProjects = [
     desc: 'Decentralized authorization layer preventing cloud storage credential leaks with automated cryptographic proofs.',
     techStack: ['Rust', 'WebAssembly', 'Docker', 'PostgreSQL'],
     isOwner: false,
-    isJoined: false,
+    isJoined: true,
     ownerName: 'Marcus_Sec',
     squad: [
       { name: 'Marcus_Sec', role: 'Security Architect', avatar: 'MS', isLead: true },
       { name: 'David_Z', role: 'Cryptographer', avatar: 'DZ' },
+      { name: 'You', role: 'Collaborator', avatar: 'ME' },
     ],
     openRoles: ['Rust Backend Engineer', 'DevSecOps Specialist'],
     tasks: [
@@ -249,11 +252,10 @@ const Tasks = () => {
     return joined ? joined.id : defaultProjects[0].id;
   });
 
-  // Workspace View Mode: 'kanban' | 'findmate' | 'my_projects'
+  // Workspace View Mode: 'kanban' | 'my_projects'
   const [activeTab, setActiveTab] = useState('kanban');
 
   // Filters & Search
-  const [selectedDomain, setSelectedDomain] = useState('All Domains');
   const [selectedPriority, setSelectedPriority] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState('board'); // 'board' | 'list'
@@ -297,21 +299,6 @@ const Tasks = () => {
 
   // User's Joined or Owned Projects
   const myProjects = projects.filter((p) => p.isJoined || p.isOwner);
-
-  // Projects listed in FINDMATE
-  const findmateProjects = projects.filter((p) => {
-    const matchesDomain =
-      selectedDomain === 'All Domains' || p.domain === selectedDomain;
-
-    const matchesSearch =
-      !searchQuery ||
-      p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.desc.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.techStack.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase())) ||
-      p.openRoles.some((r) => r.toLowerCase().includes(searchQuery.toLowerCase()));
-
-    return matchesDomain && matchesSearch;
-  });
 
   // Filter Tasks for Active Project
   const projectTasks = currentProject?.tasks || [];
@@ -404,30 +391,6 @@ const Tasks = () => {
       tag: 'Feature',
     });
     toast.success(`Task added to ${currentProject.title}!`);
-  };
-
-  // Join Squad in FINDMATE
-  const handleJoinSquad = (projectId) => {
-    setProjects((prev) =>
-      prev.map((proj) => {
-        if (proj.id === projectId) {
-          const alreadyInSquad = proj.squad.some((s) => s.name === 'You');
-          const updatedSquad = alreadyInSquad
-            ? proj.squad
-            : [...proj.squad, { name: 'You', role: 'Collaborator', avatar: 'ME' }];
-
-          return {
-            ...proj,
-            isJoined: true,
-            squad: updatedSquad,
-          };
-        }
-        return proj;
-      })
-    );
-
-    const target = projects.find((p) => p.id === projectId);
-    toast.success(`Joined ${target?.title || 'Project'}! Kanban workspace unlocked.`);
   };
 
   // Create New Project
@@ -593,21 +556,6 @@ const Tasks = () => {
           </button>
 
           <button
-            onClick={() => setActiveTab('findmate')}
-            className={`px-4 py-2 rounded-xl transition cursor-pointer flex items-center gap-2 shrink-0 ${
-              activeTab === 'findmate'
-                ? 'bg-white dark:bg-black text-black dark:text-white shadow-xs'
-                : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
-            }`}
-          >
-            <UserPlus className="w-4 h-4" />
-            <span>FINDMATE Hub</span>
-            <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold">
-              Recruiting
-            </span>
-          </button>
-
-          <button
             onClick={() => setActiveTab('my_projects')}
             className={`px-4 py-2 rounded-xl transition cursor-pointer flex items-center gap-2 shrink-0 ${
               activeTab === 'my_projects'
@@ -690,12 +638,13 @@ const Tasks = () => {
               <div>
                 <div className="flex items-center justify-between text-[11px] font-mono font-bold text-gray-500 mb-2">
                   <span>SQUAD ({currentProject?.squad?.length || 0})</span>
-                  <button
-                    onClick={() => setActiveTab('findmate')}
-                    className="text-emerald-500 hover:underline flex items-center gap-0.5 text-[10px]"
+                  <Link
+                    to="/community"
+                    className="text-gray-500 hover:text-black dark:hover:text-white flex items-center gap-1 text-[10px] font-mono transition"
+                    title="Find squadmates in Community"
                   >
-                    <UserPlus className="w-3 h-3" /> Findmate
-                  </button>
+                    <Users className="w-3 h-3" /> Find Teammates
+                  </Link>
                 </div>
 
                 <div className="flex items-center gap-1.5 flex-wrap">
@@ -1001,198 +950,7 @@ const Tasks = () => {
       )}
 
       {/* ─────────────────────────────────────────────
-         3. TAB 2: FINDMATE HUB (Squad Discovery)
-      ───────────────────────────────────────────── */}
-      {activeTab === 'findmate' && (
-        <div className="space-y-6">
-          {/* Hero Bar */}
-          <div className="bg-gray-50 dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 uppercase">
-                  FINDMATE SQUAD ENGINE
-                </span>
-                <span className="text-xs text-gray-400 font-mono">
-                  {findmateProjects.length} Projects Recruiting
-                </span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-black font-tagline text-gray-900 dark:text-white">
-                Find Squadmates & Join Active Projects
-              </h2>
-              <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 max-w-2xl font-medium">
-                Browse student projects looking for developers, join open roles with one click, and collaborate on shared sprint Kanban boards.
-              </p>
-            </div>
-
-            <button
-              onClick={() => setShowCreateProjectModal(true)}
-              className="bg-black text-white dark:bg-white dark:text-black font-extrabold text-xs px-5 py-3 rounded-2xl shadow-sm flex items-center justify-center gap-2 hover:opacity-90 transition cursor-pointer shrink-0"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Post Your Project</span>
-            </button>
-          </div>
-
-          {/* Domain Filter Pills & Search */}
-          <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
-            <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-1 no-scrollbar">
-              {domains.map((dom) => (
-                <button
-                  key={dom}
-                  onClick={() => setSelectedDomain(dom)}
-                  className={`px-4 py-2 rounded-full text-xs font-tagline font-bold transition cursor-pointer shrink-0 border ${
-                    selectedDomain === dom
-                      ? 'bg-black text-white dark:bg-white dark:text-black border-black dark:border-white shadow-xs'
-                      : 'bg-white dark:bg-neutral-900 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-neutral-800 hover:border-gray-400'
-                  }`}
-                >
-                  {dom}
-                </button>
-              ))}
-            </div>
-
-            <div className="relative w-full md:w-72">
-              <Search className="w-3.5 h-3.5 text-gray-400 absolute left-3.5 top-3" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search tech stack or roles..."
-                className="w-full bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-full pl-9 pr-4 py-2 text-xs text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white transition"
-              />
-            </div>
-          </div>
-
-          {/* Projects Discovery Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {findmateProjects.map((proj) => {
-              const isInSquad = proj.isJoined || proj.isOwner;
-              const isCurrent = activeProjectId === proj.id;
-
-              return (
-                <motion.div
-                  layout
-                  key={proj.id}
-                  whileHover={{ y: -4 }}
-                  className="bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-3xl p-6 shadow-sm hover:border-gray-400 dark:hover:border-neutral-700 transition flex flex-col justify-between space-y-5"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono font-extrabold px-2.5 py-1 rounded-full bg-gray-100 dark:bg-neutral-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-neutral-700">
-                        {proj.domain}
-                      </span>
-
-                      {isInSquad ? (
-                        <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/30 flex items-center gap-1">
-                          <Check className="w-3 h-3" /> Squad Member
-                        </span>
-                      ) : (
-                        <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/30">
-                          Recruiting ({proj.openRoles.length} Roles)
-                        </span>
-                      )}
-                    </div>
-
-                    <h3 className="text-lg font-extrabold font-tagline text-gray-900 dark:text-white leading-snug">
-                      {proj.title}
-                    </h3>
-
-                    <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed font-sans line-clamp-3">
-                      {proj.desc}
-                    </p>
-
-                    {/* Tech Stack Chips */}
-                    <div className="flex items-center gap-1.5 flex-wrap pt-1">
-                      {proj.techStack.map((tech, idx) => (
-                        <span
-                          key={idx}
-                          className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-neutral-800 text-gray-600 dark:text-gray-300"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Open Roles Required */}
-                    <div className="pt-3 border-t border-gray-100 dark:border-neutral-800">
-                      <span className="text-[10px] font-mono font-bold text-gray-400 block mb-2">
-                        OPEN ROLES:
-                      </span>
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        {proj.openRoles.map((role, rIdx) => (
-                          <span
-                            key={rIdx}
-                            className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-gray-50 dark:bg-neutral-800/80 border border-gray-200 dark:border-neutral-700 text-gray-800 dark:text-gray-200 flex items-center gap-1"
-                          >
-                            <Briefcase className="w-3 h-3 text-gray-400" />
-                            {role}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Squad Members */}
-                    <div className="pt-2">
-                      <span className="text-[10px] font-mono font-bold text-gray-400 block mb-1.5">
-                        SQUAD ROSTER ({proj.squad.length}):
-                      </span>
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        {proj.squad.map((member, mIdx) => (
-                          <span
-                            key={mIdx}
-                            className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-gray-100 dark:bg-neutral-800 text-gray-700 dark:text-gray-300 flex items-center gap-1"
-                          >
-                            <span className="w-3.5 h-3.5 rounded-full bg-black text-white dark:bg-white dark:text-black text-[8px] flex items-center justify-center font-bold">
-                              {member.avatar}
-                            </span>
-                            <span>{member.name}</span>
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Action Button */}
-                  <div className="pt-4 border-t border-gray-100 dark:border-neutral-800 flex items-center justify-between">
-                    <span className="text-xs font-mono text-gray-500">
-                      {proj.tasks?.length || 0} tasks
-                    </span>
-
-                    {isInSquad ? (
-                      <button
-                        onClick={() => {
-                          setActiveProjectId(proj.id);
-                          setActiveTab('kanban');
-                          toast.info(`Switched to ${proj.title} Kanban board`);
-                        }}
-                        className={`px-4 py-2 rounded-2xl text-xs font-bold font-tagline transition cursor-pointer flex items-center gap-1.5 ${
-                          isCurrent
-                            ? 'bg-black text-white dark:bg-white dark:text-black'
-                            : 'bg-gray-100 dark:bg-neutral-800 text-gray-700 dark:text-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black'
-                        }`}
-                      >
-                        <span>Open Kanban</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
-                    ) : (
-                      <button
-                        onClick={() => handleJoinSquad(proj.id)}
-                        className="px-5 py-2.5 rounded-2xl bg-black text-white dark:bg-white dark:text-black font-extrabold text-xs hover:opacity-90 transition cursor-pointer flex items-center gap-1.5 shadow-sm"
-                      >
-                        <UserPlus className="w-3.5 h-3.5" />
-                        <span>Join Squad</span>
-                      </button>
-                    )}
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* ─────────────────────────────────────────────
-         4. TAB 3: ALL MY PROJECTS
+         2. TAB 2: ALL PROJECTS OVERVIEW
       ───────────────────────────────────────────── */}
       {activeTab === 'my_projects' && (
         <div className="space-y-6">
@@ -1534,7 +1292,7 @@ const Tasks = () => {
 
                 <div>
                   <label className="block font-bold text-gray-900 dark:text-white mb-1.5 font-tagline">
-                    Open Roles for FINDMATE (comma separated)
+                    Open Roles / Team Needs (comma separated)
                   </label>
                   <input
                     type="text"

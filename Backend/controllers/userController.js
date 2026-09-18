@@ -239,6 +239,16 @@ const sendFriendRequest = async (req, res) => {
 
     try {
       const currentUser = await User.findById(currentUserId);
+
+      // When matching with sample peers during development, auto-connect immediately
+      if (currentUser && targetUserId.startsWith('sample_peer_')) {
+        if (!currentUser.friends.some((id) => idsEqual(id, targetUserId))) {
+          currentUser.friends.push(targetUserId);
+          await currentUser.save();
+        }
+        return res.json({ message: 'Teammate matched successfully! Direct messaging unlocked.', status: 'friends' });
+      }
+
       const targetUser = await User.findById(targetUserId);
 
       if (currentUser && targetUser) {
@@ -500,6 +510,25 @@ const sendMessage = async (req, res) => {
 
     if ((!text || !text.trim()) && !attachmentUrl) {
       return res.status(400).json({ message: 'Message text or attachment cannot be empty' });
+    }
+
+    // Direct messaging is allowed ONLY for matched teammates
+    let isMatched = false;
+    try {
+      if (mongoose.connection.readyState === 1 && String(currentUserId).length === 24) {
+        const currentUser = await User.findById(currentUserId).lean();
+        isMatched = (currentUser?.friends || []).some((id) => idsEqual(id, targetUserId));
+      }
+    } catch {
+      // fallback
+    }
+
+    if (!isMatched && targetUserId.startsWith('sample_peer_')) {
+      isMatched = true; // allow sample peers in dev mode
+    }
+
+    if (!isMatched && mongoose.connection.readyState === 1 && String(targetUserId).length === 24) {
+      return res.status(403).json({ message: 'Direct messaging is allowed only for matched teammates.' });
     }
 
     let message = null;
