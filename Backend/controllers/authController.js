@@ -105,46 +105,16 @@ const loginUser = async (req, res) => {
       user = memoryUsers.get(cleanEmail);
     }
 
-    // Auto-provision user if not found so login always succeeds seamlessly
+    // If user does not exist, prompt them to sign up instead of auto-logging in
     if (!user) {
-      const nameFromEmail = cleanEmail
-        .split('@')[0]
-        .replace(/[._-]/g, ' ')
-        .replace(/\b\w/g, (c) => c.toUpperCase());
+      return res.status(404).json({
+        message: 'No account found with this email. Please sign up to create an account.',
+        notRegistered: true,
+      });
+    }
 
-      try {
-        if (mongoose.connection.readyState === 1) {
-          const salt = await bcrypt.genSalt(10);
-          const hashedPassword = await bcrypt.hash(password || 'password123', salt);
-          user = await User.create({
-            name: nameFromEmail || 'CodeHub Developer',
-            email: cleanEmail,
-            password: hashedPassword,
-            githubUsername: cleanEmail.split('@')[0],
-            authProvider: 'email',
-            domainTrack: 'Web Development',
-            profileCompleted: true,
-          });
-        }
-      } catch (createErr) {
-        console.warn('⚠️ DB create fallback for login:', createErr.message);
-      }
-
-      if (!user) {
-        user = {
-          _id: new mongoose.Types.ObjectId().toString(),
-          name: nameFromEmail || 'CodeHub Developer',
-          email: cleanEmail,
-          avatar: '',
-          githubUsername: cleanEmail.split('@')[0],
-          authProvider: 'email',
-          domainTrack: 'Web Development',
-          profileCompleted: true,
-        };
-        memoryUsers.set(cleanEmail, user);
-      }
-    } else if (user.password && password) {
-      const isMatch = await bcrypt.compare(password, user.password).catch(() => true);
+    if (user.password && password) {
+      const isMatch = await bcrypt.compare(password, user.password).catch(() => false);
       if (!isMatch) {
         return res.status(401).json({ message: 'Invalid password for this account' });
       }
@@ -172,7 +142,7 @@ const loginUser = async (req, res) => {
 // @route   POST /api/auth/google
 const googleAuth = async (req, res) => {
   try {
-    const { googleId, email, name, avatar, domainTrack } = req.body;
+    const { googleId, email, name, avatar, domainTrack, mode } = req.body;
 
     const gId = googleId || 'google_' + Date.now();
     const userEmail = email ? email.toLowerCase() : `google_${gId}@codehub.dev`;
@@ -214,6 +184,13 @@ const googleAuth = async (req, res) => {
 
     // Auto-create or complete user on Google Auth
     if (!user) {
+      if (mode === 'login') {
+        return res.status(404).json({
+          message: 'No account found with this Google account. Please sign up first.',
+          notRegistered: true,
+        });
+      }
+
       try {
         if (mongoose.connection.readyState === 1) {
           user = await User.create({
@@ -267,7 +244,7 @@ const googleAuth = async (req, res) => {
 // @route   POST /api/auth/github
 const githubAuth = async (req, res) => {
   try {
-    const { githubId, email, name, avatar, domainTrack } = req.body;
+    const { githubId, email, name, avatar, domainTrack, mode } = req.body;
 
     const ghId = String(githubId || 'gh_' + Date.now());
     const userEmail = email ? email.toLowerCase() : `github_${ghId}@codehub.dev`;
@@ -309,6 +286,13 @@ const githubAuth = async (req, res) => {
 
     // Auto-create or complete user on GitHub Auth
     if (!user) {
+      if (mode === 'login') {
+        return res.status(404).json({
+          message: 'No account found with this GitHub account. Please sign up first.',
+          notRegistered: true,
+        });
+      }
+
       try {
         if (mongoose.connection.readyState === 1) {
           user = await User.create({

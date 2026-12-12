@@ -12,6 +12,7 @@ const SignIn = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [notRegisteredUser, setNotRegisteredUser] = useState(false);
 
   const API_BASE = 'http://localhost:5000/api/auth';
 
@@ -24,6 +25,7 @@ const SignIn = () => {
     }
 
     setLoading(true);
+    setNotRegisteredUser(false);
     try {
       const res = await fetch(`${API_BASE}/login`, {
         method: 'POST',
@@ -32,14 +34,27 @@ const SignIn = () => {
       });
 
       const data = await res.json();
-      if (!res.ok) throw new Error(data.message || 'Account not found. Please click Sign Up to register.');
+      if (!res.ok) {
+        if (res.status === 404 || data.notRegistered) {
+          setNotRegisteredUser(true);
+          toast.error(data.message || 'No account found with this email. Please sign up first.', {
+            action: {
+              label: 'Sign Up',
+              onClick: () => navigate('/signup'),
+            },
+            duration: 6000,
+          });
+          return;
+        }
+        throw new Error(data.message || 'Failed to sign in.');
+      }
 
       setAuth(data, data.token);
       toast.success(`Welcome back, ${data.name}!`);
       navigate('/profile');
     } catch (err) {
       console.error('Sign In Error:', err);
-      toast.error(err.message || 'Failed to sign in. Please register an account first.');
+      toast.error(err.message || 'Failed to sign in.');
     } finally {
       setLoading(false);
     }
@@ -48,6 +63,7 @@ const SignIn = () => {
   // Handle Enterprise Google OAuth Sign In (Mode = 'login')
   const handleGoogleSignIn = async () => {
     setLoading(true);
+    setNotRegisteredUser(false);
     try {
       const firebaseUser = await signInWithGoogleFirebase();
 
@@ -59,7 +75,18 @@ const SignIn = () => {
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.message || 'No account found. Please click Sign Up to create an account.');
+        if (res.status === 404 || data.notRegistered) {
+          setNotRegisteredUser(true);
+          toast.error(data.message || 'No account found for this Google email. Please sign up first.', {
+            action: {
+              label: 'Sign Up',
+              onClick: () => navigate('/signup'),
+            },
+            duration: 6000,
+          });
+          return;
+        }
+        throw new Error(data.message || 'Google sign in failed.');
       }
 
       setAuth(data, data.token);
@@ -70,7 +97,7 @@ const SignIn = () => {
       if (err.code === 'auth/popup-closed-by-user') {
         toast.info('Google Sign-in popup was closed.');
       } else {
-        toast.error(err.message || 'No CodeHub account found for this Google email. Please Sign Up first.');
+        toast.error(err.message || 'Failed to sign in with Google.');
       }
     } finally {
       setLoading(false);
@@ -80,6 +107,7 @@ const SignIn = () => {
   // Handle Enterprise GitHub OAuth Sign In (Mode = 'login')
   const handleGitHubSignIn = async () => {
     setLoading(true);
+    setNotRegisteredUser(false);
     try {
       const firebaseUser = await signInWithGitHubFirebase();
 
@@ -91,7 +119,18 @@ const SignIn = () => {
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.message || 'No account found. Please click Sign Up to create an account.');
+        if (res.status === 404 || data.notRegistered) {
+          setNotRegisteredUser(true);
+          toast.error(data.message || 'No account found for this GitHub account. Please sign up first.', {
+            action: {
+              label: 'Sign Up',
+              onClick: () => navigate('/signup'),
+            },
+            duration: 6000,
+          });
+          return;
+        }
+        throw new Error(data.message || 'GitHub sign in failed.');
       }
 
       setAuth(data, data.token);
@@ -102,7 +141,7 @@ const SignIn = () => {
       if (err.code === 'auth/popup-closed-by-user') {
         toast.info('GitHub Sign-in popup was closed.');
       } else {
-        toast.error(err.message || 'No CodeHub account found for this GitHub account. Please Sign Up first.');
+        toast.error(err.message || 'Failed to sign in with GitHub.');
       }
     } finally {
       setLoading(false);
@@ -143,6 +182,22 @@ const SignIn = () => {
           <h1 className="text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">Welcome back</h1>
           <p className="text-gray-500 dark:text-gray-400 text-sm">Sign in to access your CodeHub workspace</p>
         </div>
+
+        {notRegisteredUser && (
+          <motion.div
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="p-3.5 bg-amber-500/10 border border-amber-500/30 rounded-2xl text-xs text-amber-700 dark:text-amber-300 flex items-center justify-between gap-3 shadow-sm"
+          >
+            <span>You don't have an account yet. Please sign up to get started.</span>
+            <Link
+              to="/signup"
+              className="font-bold underline shrink-0 hover:text-black dark:hover:text-white transition"
+            >
+              Sign Up &rarr;
+            </Link>
+          </motion.div>
+        )}
 
         {/* OAuth Social Buttons */}
         <div className="space-y-3">
@@ -205,7 +260,10 @@ const SignIn = () => {
             <input
               type="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (notRegisteredUser) setNotRegisteredUser(false);
+              }}
               placeholder="you@domain.com"
               required
               className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black dark:focus:border-white transition"
@@ -220,7 +278,10 @@ const SignIn = () => {
             <input
               type="password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                if (notRegisteredUser) setNotRegisteredUser(false);
+              }}
               placeholder="••••••••"
               required
               className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black dark:focus:border-white transition"

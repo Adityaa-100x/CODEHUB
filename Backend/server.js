@@ -66,11 +66,13 @@ const testRoutes = require("./routes/testRoutes");
 const githubRoutes = require("./routes/githubRoutes");
 const userRoutes = require("./routes/userRoutes");
 const postRoutes = require("./routes/postRoutes");
+const blogRoutes = require("./routes/blogRoutes");
 
 app.use("/api/auth", authRoutes);
 app.use("/api/github", githubRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/posts", postRoutes);
+app.use("/api/blogs", blogRoutes);
 app.use("/api", testRoutes);
 
 connectDB();

@@ -64,6 +64,7 @@ const Navbar = () => {
     { label: 'Community', path: '/community', badge: pendingRequestsCount },
     { label: 'Projects', path: '/tasks' },
     { label: 'Questions', path: '/qa' },
+    { label: 'Blogs', path: '/blogs' },
   ];
 
   return (
