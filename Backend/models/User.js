@@ -57,6 +57,11 @@ const userSchema = new mongoose.Schema(
       default: '',
       trim: true,
     },
+    codeforcesUsername: {
+      type: String,
+      default: '',
+      trim: true,
+    },
     xUsername: {
       type: String,
       default: '',

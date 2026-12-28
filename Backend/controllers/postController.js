@@ -1,35 +1,8 @@
 const mongoose = require('mongoose');
 const Post = require('../models/Post');
 
-// Memory fallback store for community posts
-const memoryPosts = [
-  {
-    _id: 'post_sample_1',
-    authorName: 'Asha Kapoor',
-    authorRole: 'Fullstack Architect',
-    college: 'IIT Bombay',
-    category: 'Hackathon Squad',
-    title: 'Architecting Smart Disaster Response System — Need 1 Backend Engineer',
-    content: 'Building a disaster response platform using Node.js, Express microservices, and Redis. Looking for a backend developer experienced with WebSocket streaming.',
-    tags: ['Node.js', 'Express', 'Redis', 'WebSockets', 'GenAI'],
-    likes: [],
-    comments: [{ authorName: 'Marcus Miller', text: 'I manage Redis cluster queues! Happy to join the squad.', createdAt: new Date() }],
-    createdAt: new Date(Date.now() - 7200000),
-  },
-  {
-    _id: 'post_sample_2',
-    authorName: 'Rahul Verma',
-    authorRole: 'AI / ML Engineer',
-    college: 'BITS Pilani',
-    category: 'Project Idea',
-    title: 'Automated GitHub PR Security & Static Code Review Bot',
-    content: 'Developing an automated CI bot that analyzes pull requests for memory leaks, hydration bugs, and security vulnerabilities using Gemini 1.5 Flash API.',
-    tags: ['React 19', 'Gemini AI', 'GitHub Actions', 'Python'],
-    likes: [],
-    comments: [{ authorName: 'Siddharth Sharma', text: 'Clean architecture. Starred the repo on GitHub!', createdAt: new Date() }],
-    createdAt: new Date(Date.now() - 14400000),
-  },
-];
+// Memory fallback store for community posts (when MongoDB is unavailable)
+const memoryPosts = [];
 
 // @desc    Get all community posts
 // @route   GET /api/posts

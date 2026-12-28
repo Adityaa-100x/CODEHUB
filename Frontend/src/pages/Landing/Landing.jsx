@@ -144,7 +144,6 @@ const Landing = () => {
       desc: 'React 19, Next.js 15, Node.js, TypeScript & full-stack web applications.',
       tags: ['React 19', 'Next.js', 'Node.js', 'TypeScript', 'Tailwind CSS'],
       img: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop',
-      activeSquads: '142 Active Squads',
       badge: 'POPULAR TRACK',
     },
     {
@@ -153,7 +152,6 @@ const Landing = () => {
       desc: 'GenAI SaaS MVPs, LLM RAG pipelines, PyTorch, LangChain & Python backends.',
       tags: ['PyTorch', 'Python', 'LangChain', 'OpenAI', 'FastAPI'],
       img: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=800&auto=format&fit=crop',
-      activeSquads: '118 Active Squads',
       badge: 'TRENDING',
     },
     {
@@ -162,7 +160,6 @@ const Landing = () => {
       desc: 'Flutter 3, React Native, Kotlin & cross-platform iOS/Android production apps.',
       tags: ['Flutter 3', 'React Native', 'Kotlin', 'Swift', 'Firebase'],
       img: 'https://images.unsplash.com/photo-1526498460520-4c246339dccb?q=80&w=800&auto=format&fit=crop',
-      activeSquads: '86 Active Squads',
       badge: 'HIGH DEMAND',
     },
     {
@@ -171,7 +168,6 @@ const Landing = () => {
       desc: 'Container orchestration, Terraform IaC, AWS cloud infrastructure & CI/CD pipelines.',
       tags: ['Kubernetes', 'Docker', 'AWS', 'Terraform', 'CI/CD'],
       img: 'https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?q=80&w=800&auto=format&fit=crop',
-      activeSquads: '72 Active Squads',
       badge: 'CLOUD NATIVE',
     },
     {
@@ -180,7 +176,6 @@ const Landing = () => {
       desc: 'High-performance computing, memory safety, compilers & WebAssembly with Rust and Go.',
       tags: ['Rust', 'Go', 'C++', 'WebAssembly', 'gRPC'],
       img: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=800&auto=format&fit=crop',
-      activeSquads: '64 Active Squads',
       badge: 'PERFORMANCE',
     },
     {
@@ -189,7 +184,6 @@ const Landing = () => {
       desc: 'Ethical hacking, binary exploitation, network defense & bounty hunting squads.',
       tags: ['Linux', 'Python', 'Wireshark', 'Metasploit', 'CTF'],
       img: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=800&auto=format&fit=crop',
-      activeSquads: '58 Active Squads',
       badge: 'ACTIVE GUILD',
     },
     {
@@ -198,7 +192,6 @@ const Landing = () => {
       desc: 'Scalable data lakes, stream processing, Apache Spark, Snowflake & modern analytics.',
       tags: ['Apache Spark', 'Kafka', 'PostgreSQL', 'dbt', 'SQL'],
       img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop',
-      activeSquads: '49 Active Squads',
       badge: 'ENTERPRISE',
     },
     {
@@ -207,7 +200,6 @@ const Landing = () => {
       desc: 'Real-time 3D environments, physics engines, shaders & browser games with Three.js.',
       tags: ['Three.js', 'Unity', 'Unreal Engine 5', 'C#', 'WebGPU'],
       img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800&auto=format&fit=crop',
-      activeSquads: '45 Active Squads',
       badge: 'CREATIVE TECH',
     },
     {
@@ -216,7 +208,6 @@ const Landing = () => {
       desc: 'Public repo contributions, developer tools, CLI utilities & global open ecosystems.',
       tags: ['Git', 'GitHub Actions', 'Rust', 'Documentation', 'CLI'],
       img: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop',
-      activeSquads: '124 Active Squads',
       badge: 'COMMUNITY CORE',
     },
     {
@@ -225,7 +216,6 @@ const Landing = () => {
       desc: 'Arduino, ESP32, microcontrollers, embedded C++, sensors & robotics projects.',
       tags: ['C++', 'Arduino', 'ESP32', 'Raspberry Pi', 'ROS 2'],
       img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop',
-      activeSquads: '41 Active Squads',
       badge: 'HARDWARE LAB',
     },
   ];
@@ -1025,11 +1015,6 @@ const Landing = () => {
                     {/* Badge on Top-Right */}
                     <div className="absolute top-3 right-3 bg-black/90 backdrop-blur-md border border-white/20 text-white text-[10px] font-mono font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-xs">
                       {track.badge}
-                    </div>
-
-                    {/* Active Squads Counter Pill on Bottom-Left */}
-                    <div className="absolute bottom-3 left-3 flex items-center gap-2 bg-black/90 backdrop-blur-md border border-white/20 text-white text-xs font-mono font-bold px-3 py-1 rounded-full">
-                      <span>{track.activeSquads}</span>
                     </div>
                   </div>
 

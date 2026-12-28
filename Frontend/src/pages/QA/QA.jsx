@@ -30,75 +30,7 @@ const domains = [
   'Open Source',
 ];
 
-const initialQuestions = [
-  {
-    id: 1,
-    title: 'How to optimize Three.js particle buffer memory leaks in React fiber?',
-    author: 'Alex_dev',
-    avatar: 'AD',
-    domain: 'Web Development',
-    votes: 42,
-    answers: 7,
-    solved: true,
-    time: '2 hours ago',
-    content: 'I am rendering points in a Three.js Canvas using @react-three/fiber. When component unmounts, GPU RAM is not reclaimed immediately. How do I dispose geometry and materials cleanly in the cleanup return?',
-    replies: [
-      { author: 'Sophia_AI', text: 'Call geometry.dispose() and material.dispose() in useEffect return function!', time: '1 hour ago' },
-    ],
-  },
-  {
-    id: 2,
-    title: 'Best practice for fine-tuning Llama-3 with PyTorch and LangChain RAG?',
-    author: 'Sophia_AI',
-    avatar: 'SA',
-    domain: 'AI & ML',
-    votes: 35,
-    answers: 5,
-    solved: true,
-    time: '4 hours ago',
-    content: 'What chunk size and embedding vector parameters work best for indexing technical codebase markdown files when querying local LLMs via Ollama?',
-    replies: [],
-  },
-  {
-    id: 3,
-    title: 'Flutter real-time Supabase websocket connection drops on iOS background mode',
-    author: 'Mateo_App',
-    avatar: 'MA',
-    domain: 'App Dev',
-    votes: 21,
-    answers: 3,
-    solved: false,
-    time: '6 hours ago',
-    content: 'When the iOS app goes into background, Supabase realtime channels disconnect. How do I handle auto-reconnect gracefully in Flutter without spamming reconnect requests?',
-    replies: [],
-  },
-  {
-    id: 4,
-    title: 'How to parse binary MQTT payload from ESP32 sensor mesh in Node.js backend?',
-    author: 'Aisha_IoT',
-    avatar: 'AI',
-    domain: 'IoT & Hardware',
-    votes: 18,
-    answers: 2,
-    solved: true,
-    time: '1 day ago',
-    content: 'I am receiving packed C struct bytes over MQTT broker. How do I unpack Floats and Uint16 arrays safely using JavaScript DataView or Buffer module?',
-    replies: [],
-  },
-  {
-    id: 5,
-    title: 'Detecting slopsquatting supply chain attacks in npm packages with GitHub Actions',
-    author: 'Marcus_Sec',
-    avatar: 'MS',
-    domain: 'Cybersecurity',
-    votes: 29,
-    answers: 4,
-    solved: false,
-    time: '1 day ago',
-    content: 'Is there an open-source scanner rule to verify dependency package names against AI hallucinated package lists during CI/CD builds?',
-    replies: [],
-  },
-];
+const initialQuestions = [];
 
 const QA = () => {
   const [questions, setQuestions] = useState(initialQuestions);
@@ -558,12 +490,16 @@ const QA = () => {
       ───────────────────────────────────────────── */}
       <AnimatePresence>
         {showAskModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+          <div
+            onClick={() => setShowAskModal(false)}
+            className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 bg-black/60 backdrop-blur-sm overflow-y-auto"
+          >
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              className="bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl space-y-6"
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl space-y-6 my-auto max-h-[90vh] overflow-y-auto"
             >
               <div className="flex items-center justify-between pb-4 border-b border-gray-100 dark:border-neutral-800">
                 <div className="flex items-center gap-2">

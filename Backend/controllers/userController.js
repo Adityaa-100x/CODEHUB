@@ -20,6 +20,9 @@ const sanitizeSocialHandle = (input, platform) => {
   } else if (platform === 'leetcode') {
     str = str.replace(/^https?:\/\/(www\.)?leetcode\.com\/u\//i, '');
     str = str.replace(/^https?:\/\/(www\.)?leetcode\.com\//i, '');
+  } else if (platform === 'codeforces') {
+    str = str.replace(/^https?:\/\/(www\.)?codeforces\.com\/profile\//i, '');
+    str = str.replace(/^https?:\/\/(www\.)?codeforces\.com\//i, '');
   } else if (platform === 'x') {
     str = str.replace(/^https?:\/\/(www\.)?x\.com\//i, '');
     str = str.replace(/^https?:\/\/(www\.)?twitter\.com\//i, '');
@@ -32,100 +35,6 @@ const sanitizeSocialHandle = (input, platform) => {
 
 // Memory fallback store for messaging if MongoDB Atlas is disconnected during dev
 const memoryMessages = [];
-
-// Seed sample community profiles if DB has few users so community page feels vibrant
-const sampleCommunityPeers = [
-  {
-    _id: 'sample_peer_1',
-    name: 'Liam Vance',
-    email: 'liam.vance@codehub.dev',
-    role: '3D & WebGL Architect',
-    domainTrack: 'Web Development',
-    location: 'Berlin, Germany',
-    skills: ['Three.js', 'React.js', 'ShaderGL', 'TypeScript'],
-    reputation: 490,
-    githubUsername: 'liamvance3d',
-    instagramUsername: 'liamvance_3d',
-    linkedinUsername: 'liam-vance-webgl',
-    bio: 'Building immersive 3D web applications, shaders, and interactive design systems.',
-    isSample: true,
-  },
-  {
-    _id: 'sample_peer_2',
-    name: 'Sophia Chen',
-    email: 'sophia.chen@codehub.dev',
-    role: 'GenAI & LLM Infrastructure',
-    domainTrack: 'AI & ML',
-    location: 'Seattle, WA',
-    skills: ['PyTorch', 'Python', 'LangChain', 'FastAPI'],
-    reputation: 500,
-    githubUsername: 'sophiachen-ai',
-    instagramUsername: 'sophia.chen.ai',
-    linkedinUsername: 'sophiachen-llm',
-    bio: 'Developing fine-tuned open-source LLMs, RAG pipelines, and real-time agentic workflows.',
-    isSample: true,
-  },
-  {
-    _id: 'sample_peer_3',
-    name: 'Mateo Rossi',
-    email: 'mateo.rossi@codehub.dev',
-    role: 'Cross-Platform Mobile Engineer',
-    domainTrack: 'App Dev',
-    location: 'Milan, Italy',
-    skills: ['Flutter', 'React Native', 'Swift', 'Firebase'],
-    reputation: 480,
-    githubUsername: 'mateorossi-dev',
-    instagramUsername: 'mateorossi_mobile',
-    linkedinUsername: 'mateorossi-flutter',
-    bio: 'Crafting slick 60fps mobile interfaces with native offline caching and seamless animations.',
-    isSample: true,
-  },
-  {
-    _id: 'sample_peer_4',
-    name: 'Aisha Patel',
-    email: 'aisha.patel@codehub.dev',
-    role: 'Embedded IoT & Hardware Dev',
-    domainTrack: 'IoT & Hardware',
-    location: 'Toronto, Canada',
-    skills: ['Arduino', 'ESP32', 'Embedded C', 'MQTT'],
-    reputation: 495,
-    githubUsername: 'aishapatel-iot',
-    instagramUsername: 'aisha_patel_hardware',
-    linkedinUsername: 'aishapatel-iot',
-    bio: 'Designing smart home micro-controller boards, telemetry dashboards, and sensor mesh networks.',
-    isSample: true,
-  },
-  {
-    _id: 'sample_peer_5',
-    name: 'Marcus Vance',
-    email: 'marcus.vance@codehub.dev',
-    role: 'Cybersecurity Analyst',
-    domainTrack: 'Cybersecurity',
-    location: 'London, UK',
-    skills: ['CTF', 'Rust', 'Penetration Testing', 'Cryptography'],
-    reputation: 490,
-    githubUsername: 'marcusvance-sec',
-    instagramUsername: 'marcusvance_cyber',
-    linkedinUsername: 'marcus-vance-security',
-    bio: 'Bounty hunter and security tools creator specializing in zero-day exploit prevention.',
-    isSample: true,
-  },
-  {
-    _id: 'sample_peer_6',
-    name: 'Elena Rostova',
-    email: 'elena.rostova@codehub.dev',
-    role: 'Open Source Maintainer',
-    domainTrack: 'Open Source',
-    location: 'Stockholm, Sweden',
-    skills: ['Go', 'Linux', 'Docker', 'Kubernetes'],
-    reputation: 500,
-    githubUsername: 'elenarostova-oss',
-    instagramUsername: 'elena.rostova.code',
-    linkedinUsername: 'elena-rostova-oss',
-    bio: 'Maintainer of popular cloud-native devtools. Passionate about community documentation.',
-    isSample: true,
-  },
-];
 
 // @desc    Get all community users with relationship status & mutual friends count
 // @route   GET /api/users
@@ -171,13 +80,7 @@ const getAllUsers = async (req, res) => {
       }
     }
 
-    // Only if zero actual registered users exist in DB/memory, use sample peers as fallback
-    let combinedList = dbUsers;
-    if (combinedList.length === 0) {
-      combinedList = sampleCommunityPeers;
-    }
-
-    const formattedUsers = combinedList.map((u) => {
+    const formattedUsers = dbUsers.map((u) => {
       const uIdStr = String(u._id);
       let relationship = 'none';
 
@@ -209,6 +112,7 @@ const getAllUsers = async (req, res) => {
         instagramUsername: sanitizeSocialHandle(u.instagramUsername, 'instagram'),
         linkedinUsername: sanitizeSocialHandle(u.linkedinUsername, 'linkedin'),
         leetcodeUsername: sanitizeSocialHandle(u.leetcodeUsername, 'leetcode'),
+        codeforcesUsername: sanitizeSocialHandle(u.codeforcesUsername, 'codeforces'),
         xUsername: sanitizeSocialHandle(u.xUsername, 'x'),
         location: u.location || 'Global Community',
         relationship,
@@ -239,16 +143,6 @@ const sendFriendRequest = async (req, res) => {
 
     try {
       const currentUser = await User.findById(currentUserId);
-
-      // When matching with sample peers during development, auto-connect immediately
-      if (currentUser && targetUserId.startsWith('sample_peer_')) {
-        if (!currentUser.friends.some((id) => idsEqual(id, targetUserId))) {
-          currentUser.friends.push(targetUserId);
-          await currentUser.save();
-        }
-        return res.json({ message: 'Teammate matched successfully! Direct messaging unlocked.', status: 'friends' });
-      }
-
       const targetUser = await User.findById(targetUserId);
 
       if (currentUser && targetUser) {
@@ -433,13 +327,16 @@ const updateSocials = async (req, res) => {
       instagramUsername,
       linkedinUsername,
       leetcodeUsername,
+      codeforcesUsername,
       xUsername,
+      skills,
     } = req.body;
 
     const cleanGh = sanitizeSocialHandle(githubUsername, 'github');
     const cleanInsta = sanitizeSocialHandle(instagramUsername, 'instagram');
     const cleanLi = sanitizeSocialHandle(linkedinUsername, 'linkedin');
     const cleanLeetcode = sanitizeSocialHandle(leetcodeUsername, 'leetcode');
+    const cleanCodeforces = sanitizeSocialHandle(codeforcesUsername, 'codeforces');
     const cleanX = sanitizeSocialHandle(xUsername, 'x');
 
     let updatedUser = null;
@@ -450,10 +347,12 @@ const updateSocials = async (req, res) => {
         if (domainTrack) updatedUser.domainTrack = domainTrack;
         if (bio !== undefined) updatedUser.bio = bio;
         if (avatar !== undefined) updatedUser.avatar = avatar;
+        if (Array.isArray(skills)) updatedUser.skills = skills;
         if (githubUsername !== undefined) updatedUser.githubUsername = cleanGh;
         if (instagramUsername !== undefined) updatedUser.instagramUsername = cleanInsta;
         if (linkedinUsername !== undefined) updatedUser.linkedinUsername = cleanLi;
         if (leetcodeUsername !== undefined) updatedUser.leetcodeUsername = cleanLeetcode;
+        if (codeforcesUsername !== undefined) updatedUser.codeforcesUsername = cleanCodeforces;
         if (xUsername !== undefined) updatedUser.xUsername = cleanX;
 
         await updatedUser.save();
@@ -469,10 +368,12 @@ const updateSocials = async (req, res) => {
         domainTrack: domainTrack || req.user.domainTrack,
         bio: bio !== undefined ? bio : req.user.bio,
         avatar: avatar !== undefined ? avatar : req.user.avatar,
+        skills: Array.isArray(skills) ? skills : req.user.skills,
         githubUsername: githubUsername !== undefined ? cleanGh : req.user.githubUsername,
         instagramUsername: instagramUsername !== undefined ? cleanInsta : req.user.instagramUsername,
         linkedinUsername: linkedinUsername !== undefined ? cleanLi : req.user.linkedinUsername,
         leetcodeUsername: leetcodeUsername !== undefined ? cleanLeetcode : req.user.leetcodeUsername,
+        codeforcesUsername: codeforcesUsername !== undefined ? cleanCodeforces : req.user.codeforcesUsername,
         xUsername: xUsername !== undefined ? cleanX : req.user.xUsername,
       };
     }
@@ -484,10 +385,12 @@ const updateSocials = async (req, res) => {
       avatar: updatedUser.avatar || '',
       domainTrack: updatedUser.domainTrack,
       bio: updatedUser.bio,
+      skills: updatedUser.skills || [],
       githubUsername: updatedUser.githubUsername || '',
       instagramUsername: updatedUser.instagramUsername || '',
       linkedinUsername: updatedUser.linkedinUsername || '',
       leetcodeUsername: updatedUser.leetcodeUsername || '',
+      codeforcesUsername: updatedUser.codeforcesUsername || '',
       xUsername: updatedUser.xUsername || '',
       friends: updatedUser.friends || [],
       friendRequestsSent: updatedUser.friendRequestsSent || [],
@@ -521,10 +424,6 @@ const sendMessage = async (req, res) => {
       }
     } catch {
       // fallback
-    }
-
-    if (!isMatched && targetUserId.startsWith('sample_peer_')) {
-      isMatched = true; // allow sample peers in dev mode
     }
 
     if (!isMatched && mongoose.connection.readyState === 1 && String(targetUserId).length === 24) {

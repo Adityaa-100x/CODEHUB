@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import {
   Edit,
@@ -17,11 +17,14 @@ import {
   AlertTriangle,
   Users,
   UserCheck,
-  UserX,
   Clock,
   Save,
   Share2,
   MessageSquare,
+  Camera,
+  Upload,
+  Eye,
+  Code2,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { toast } from 'sonner';
@@ -58,6 +61,14 @@ const XIcon = ({ className = 'w-4 h-4' }) => (
   </svg>
 );
 
+const CodeforcesIcon = ({ className = 'w-4 h-4' }) => (
+  <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+    <rect x="2" y="10" width="4.5" height="11" rx="1.2" />
+    <rect x="9.75" y="4" width="4.5" height="17" rx="1.2" />
+    <rect x="17.5" y="7.5" width="4.5" height="13.5" rx="1.2" />
+  </svg>
+);
+
 // Kinetic Animated Title Component
 const AnimatedTitle = ({ text }) => {
   const words = text ? text.split(' ') : ['Developer'];
@@ -91,11 +102,13 @@ const Profile = () => {
   const [instagramHandle, setInstagramHandle] = useState(user?.instagramUsername || '');
   const [linkedinHandle, setLinkedinHandle] = useState(user?.linkedinUsername || '');
   const [leetcodeHandle, setLeetcodeHandle] = useState(user?.leetcodeUsername || '');
+  const [codeforcesHandle, setCodeforcesHandle] = useState(user?.codeforcesUsername || '');
   const [xHandle, setXHandle] = useState(user?.xUsername || '');
   const [savingSocials, setSavingSocials] = useState(false);
 
-  // Edit Profile Modal state
+  // Edit Profile Modal & Avatar Viewer state
   const [isEditing, setIsEditing] = useState(false);
+  const [isViewingAvatar, setIsViewingAvatar] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [editName, setEditName] = useState(user?.name || '');
   const [editBio, setEditBio] = useState(user?.bio || 'Developer on CodeHub building web and AI projects.');
@@ -111,6 +124,11 @@ const Profile = () => {
   // Friends & Community Users state
   const [communityUsers, setCommunityUsers] = useState([]);
   const [loadingCommunity, setLoadingCommunity] = useState(false);
+
+  const [skills, setSkills] = useState(
+    Array.isArray(user?.skills) ? user.skills : []
+  );
+  const [newSkill, setNewSkill] = useState('');
 
   const domains = [
     'Web Development',
@@ -128,7 +146,11 @@ const Profile = () => {
       setInstagramHandle(user.instagramUsername || '');
       setLinkedinHandle(user.linkedinUsername || '');
       setLeetcodeHandle(user.leetcodeUsername || '');
+      setCodeforcesHandle(user.codeforcesUsername || '');
       setXHandle(user.xUsername || '');
+      if (Array.isArray(user.skills) && user.skills.length > 0) {
+        setSkills(user.skills);
+      }
     }
   }, [user]);
 
@@ -143,10 +165,15 @@ const Profile = () => {
     : 'CU';
 
   const userHandle = user?.email ? `@${user.email.split('@')[0]}` : '@developer';
-  const targetGithubUser = user?.githubUsername || user?.email?.split('@')[0] || 'octocat';
+  const targetGithubUser = user?.githubUsername || user?.email?.split('@')[0] || '';
 
   // Fetch real GitHub repositories for the authenticated user
   useEffect(() => {
+    if (!targetGithubUser) {
+      setRepos([]);
+      setLoadingRepos(false);
+      return;
+    }
     const fetchGitHubRepos = async () => {
       setLoadingRepos(true);
       try {
@@ -166,7 +193,7 @@ const Profile = () => {
   }, [targetGithubUser, user]);
 
   // Fetch Community Friends & Requests
-  const fetchCommunityFriends = async () => {
+  const fetchCommunityFriends = useCallback(async () => {
     setLoadingCommunity(true);
     try {
       const res = await fetch('http://localhost:5000/api/users', {
@@ -183,24 +210,83 @@ const Profile = () => {
     } finally {
       setLoadingCommunity(false);
     }
-  };
+  }, [token]);
 
   useEffect(() => {
     if (activeTab === 'friends') {
       fetchCommunityFriends();
     }
-  }, [activeTab, token]);
+  }, [activeTab, fetchCommunityFriends]);
 
-  const [skills] = useState([
-    'React.js',
-    'TypeScript',
-    'Node.js',
-    'TailwindCSS',
-    'Express',
-    'MongoDB',
-    'Git',
-    'REST APIs',
-  ]);
+  const persistSkills = async (nextSkills) => {
+    setSkills(nextSkills);
+    try {
+      const res = await fetch('http://localhost:5000/api/users/socials', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ skills: nextSkills }),
+      });
+      if (res.ok) {
+        const updatedData = await res.json();
+        setAuth({ ...user, ...updatedData, skills: nextSkills }, token);
+        return;
+      }
+    } catch {
+      // fallback to local store update
+    }
+    setAuth({ ...user, skills: nextSkills }, token);
+  };
+
+  const handleAddSkill = async (e) => {
+    e.preventDefault();
+    const trimmed = newSkill.trim();
+    if (!trimmed) return;
+    if (skills.some((s) => s.toLowerCase() === trimmed.toLowerCase())) {
+      toast.info('Skill already added');
+      return;
+    }
+    const nextSkills = [...skills, trimmed];
+    setNewSkill('');
+    await persistSkills(nextSkills);
+    toast.success(`Added "${trimmed}" to skills`);
+  };
+
+  const handleRemoveSkill = async (skillToRemove) => {
+    const nextSkills = skills.filter((s) => s !== skillToRemove);
+    await persistSkills(nextSkills);
+    toast.info(`Removed "${skillToRemove}"`);
+  };
+
+  // Compress uploaded profile picture into a lightweight data URL
+  const handleAvatarFileChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      toast.error('Please select a valid image file.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 320;
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+        setEditAvatar(dataUrl);
+        toast.success('Photo loaded! Click Save Changes to apply.');
+      };
+      img.src = event.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
 
   // Handle Saving Dedicated Social Media Profiles Section
   const handleSaveSocialProfiles = async (e) => {
@@ -218,6 +304,7 @@ const Profile = () => {
           instagramUsername: instagramHandle,
           linkedinUsername: linkedinHandle,
           leetcodeUsername: leetcodeHandle,
+          codeforcesUsername: codeforcesHandle,
           xUsername: xHandle,
         }),
       });
@@ -237,6 +324,7 @@ const Profile = () => {
         instagramUsername: instagramHandle.replace('@', '').trim(),
         linkedinUsername: linkedinHandle.replace('@', '').trim(),
         leetcodeUsername: leetcodeHandle.replace('@', '').trim(),
+        codeforcesUsername: codeforcesHandle.replace('@', '').trim(),
         xUsername: xHandle.replace('@', '').trim(),
       };
       setAuth(updatedUser, token);
@@ -311,7 +399,7 @@ const Profile = () => {
         toast.success(action === 'accept' ? 'Friend request accepted!' : 'Request declined.');
         fetchCommunityFriends();
       }
-    } catch (err) {
+    } catch {
       toast.info('Status updated');
       fetchCommunityFriends();
     }
@@ -355,27 +443,35 @@ const Profile = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className="py-12 px-6 md:px-20 max-w-7xl mx-auto space-y-10 text-gray-900 dark:text-gray-100 font-sans bg-white dark:bg-black transition-colors duration-300"
+      className="py-6 sm:py-10 px-4 sm:px-8 lg:px-14 max-w-7xl mx-auto space-y-6 sm:space-y-8 text-gray-900 dark:text-gray-100 font-sans bg-white dark:bg-black transition-colors duration-300"
     >
       {/* Profile Header Banner Card */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="bg-white dark:bg-gray-900 p-8 rounded-3xl border border-gray-200 dark:border-gray-800 space-y-6 shadow-sm"
+        className="bg-white dark:bg-gray-900 p-5 sm:p-8 rounded-3xl border border-gray-200 dark:border-gray-800 space-y-6 shadow-sm"
       >
         <div className="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
-            <motion.div
-              whileHover={{ scale: 1.05, rotate: 2 }}
-              className="w-20 h-20 rounded-2xl bg-black text-white dark:bg-white dark:text-black flex items-center justify-center text-2xl font-extrabold shadow-sm cursor-pointer overflow-hidden shrink-0"
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={() => setIsViewingAvatar(true)}
+              title="Click to view profile picture"
+              className="relative w-24 h-24 rounded-2xl bg-black text-white dark:bg-white dark:text-black flex items-center justify-center text-2xl font-extrabold shadow-md cursor-pointer overflow-hidden shrink-0 group border-2 border-gray-200 dark:border-gray-700"
             >
               {user?.avatar ? (
                 <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
               ) : (
                 <span>{initials}</span>
               )}
-            </motion.div>
+              <div className="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-[10px] font-bold gap-1">
+                <Eye className="w-4 h-4" />
+                <span>View</span>
+              </div>
+            </motion.button>
 
             <div className="space-y-1">
               <div className="flex items-center gap-3 flex-wrap">
@@ -394,7 +490,7 @@ const Profile = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -488,6 +584,19 @@ const Profile = () => {
               </a>
             )}
 
+            {/* Codeforces */}
+            {user?.codeforcesUsername && (
+              <a
+                href={`https://codeforces.com/profile/${user.codeforcesUsername}`}
+                target="_blank"
+                rel="noreferrer"
+                className="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 font-semibold text-xs flex items-center gap-1.5 border border-sky-200 dark:border-sky-900 hover:bg-sky-600 hover:text-white transition"
+              >
+                <CodeforcesIcon className="w-3.5 h-3.5 text-sky-500" />
+                <span>cf/{user.codeforcesUsername}</span>
+              </a>
+            )}
+
             {/* X (Twitter) */}
             {user?.xUsername && (
               <a
@@ -544,14 +653,14 @@ const Profile = () => {
             <label className="block font-bold text-gray-700 dark:text-gray-300 flex items-center gap-1.5">
               <GithubIcon className="w-4 h-4" /> GitHub Handle
             </label>
-            <div className="relative">
-              <span className="absolute left-3.5 top-2.5 text-gray-400 font-bold text-xs">github.com/</span>
+            <div className="flex items-center bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden focus-within:border-black dark:focus-within:border-white transition">
+              <span className="pl-3.5 pr-1 text-gray-400 font-bold text-xs shrink-0 select-none">github.com/</span>
               <input
                 type="text"
                 value={githubHandle}
                 onChange={(e) => setGithubHandle(e.target.value)}
-                placeholder="octocat"
-                className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl pl-24 pr-4 py-2.5 focus:outline-none focus:border-black dark:focus:border-white font-mono text-xs"
+                placeholder="username"
+                className="flex-1 min-w-0 bg-transparent pr-3 py-2.5 focus:outline-none font-mono text-xs"
               />
             </div>
           </div>
@@ -561,14 +670,14 @@ const Profile = () => {
             <label className="block font-bold text-pink-600 dark:text-pink-400 flex items-center gap-1.5">
               <InstagramIcon className="w-4 h-4" /> Instagram Handle
             </label>
-            <div className="relative">
-              <span className="absolute left-3.5 top-2.5 text-gray-400 font-bold text-xs">instagram.com/</span>
+            <div className="flex items-center bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden focus-within:border-pink-500 transition">
+              <span className="pl-3.5 pr-1 text-gray-400 font-bold text-xs shrink-0 select-none">instagram.com/</span>
               <input
                 type="text"
                 value={instagramHandle}
                 onChange={(e) => setInstagramHandle(e.target.value)}
                 placeholder="your_handle"
-                className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl pl-28 pr-4 py-2.5 focus:outline-none focus:border-pink-500 font-mono text-xs"
+                className="flex-1 min-w-0 bg-transparent pr-3 py-2.5 focus:outline-none font-mono text-xs"
               />
             </div>
           </div>
@@ -578,14 +687,14 @@ const Profile = () => {
             <label className="block font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1.5">
               <LinkedinIcon className="w-4 h-4" /> LinkedIn Profile
             </label>
-            <div className="relative">
-              <span className="absolute left-3.5 top-2.5 text-gray-400 font-bold text-xs">linkedin.com/in/</span>
+            <div className="flex items-center bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden focus-within:border-blue-500 transition">
+              <span className="pl-3.5 pr-1 text-gray-400 font-bold text-xs shrink-0 select-none">linkedin.com/in/</span>
               <input
                 type="text"
                 value={linkedinHandle}
                 onChange={(e) => setLinkedinHandle(e.target.value)}
                 placeholder="john-doe"
-                className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl pl-28 pr-4 py-2.5 focus:outline-none focus:border-blue-500 font-mono text-xs"
+                className="flex-1 min-w-0 bg-transparent pr-3 py-2.5 focus:outline-none font-mono text-xs"
               />
             </div>
           </div>
@@ -595,14 +704,31 @@ const Profile = () => {
             <label className="block font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
               <LeetcodeIcon className="w-4 h-4 text-amber-500" /> LeetCode Profile
             </label>
-            <div className="relative">
-              <span className="absolute left-3.5 top-2.5 text-gray-400 font-bold text-xs">leetcode.com/u/</span>
+            <div className="flex items-center bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden focus-within:border-amber-500 transition">
+              <span className="pl-3.5 pr-1 text-gray-400 font-bold text-xs shrink-0 select-none">leetcode.com/u/</span>
               <input
                 type="text"
                 value={leetcodeHandle}
                 onChange={(e) => setLeetcodeHandle(e.target.value)}
                 placeholder="coder123"
-                className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl pl-28 pr-4 py-2.5 focus:outline-none focus:border-amber-500 font-mono text-xs"
+                className="flex-1 min-w-0 bg-transparent pr-3 py-2.5 focus:outline-none font-mono text-xs"
+              />
+            </div>
+          </div>
+
+          {/* Codeforces Input */}
+          <div className="space-y-1.5">
+            <label className="block font-bold text-sky-600 dark:text-sky-400 flex items-center gap-1.5">
+              <CodeforcesIcon className="w-4 h-4 text-sky-500" /> Codeforces Handle
+            </label>
+            <div className="flex items-center bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden focus-within:border-sky-500 transition">
+              <span className="pl-3.5 pr-1 text-gray-400 font-bold text-xs shrink-0 select-none">codeforces.com/profile/</span>
+              <input
+                type="text"
+                value={codeforcesHandle}
+                onChange={(e) => setCodeforcesHandle(e.target.value)}
+                placeholder="handle"
+                className="flex-1 min-w-0 bg-transparent pr-3 py-2.5 focus:outline-none font-mono text-xs"
               />
             </div>
           </div>
@@ -612,14 +738,14 @@ const Profile = () => {
             <label className="block font-bold text-gray-900 dark:text-white flex items-center gap-1.5">
               <XIcon className="w-4 h-4" /> X (Twitter) Handle
             </label>
-            <div className="relative">
-              <span className="absolute left-3.5 top-2.5 text-gray-400 font-bold text-xs">x.com/</span>
+            <div className="flex items-center bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden focus-within:border-black dark:focus-within:border-white transition">
+              <span className="pl-3.5 pr-1 text-gray-400 font-bold text-xs shrink-0 select-none">x.com/</span>
               <input
                 type="text"
                 value={xHandle}
                 onChange={(e) => setXHandle(e.target.value)}
                 placeholder="developer_x"
-                className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl pl-16 pr-4 py-2.5 focus:outline-none focus:border-black dark:focus:border-white font-mono text-xs"
+                className="flex-1 min-w-0 bg-transparent pr-3 py-2.5 focus:outline-none font-mono text-xs"
               />
             </div>
           </div>
@@ -642,8 +768,18 @@ const Profile = () => {
           <div className="text-sm font-bold text-gray-900 dark:text-white truncate mt-1">{user?.domainTrack || 'Web Development'}</div>
         </motion.div>
         <motion.div whileHover={{ y: -4 }} className="bg-gray-50 dark:bg-gray-900 p-6 rounded-3xl border border-gray-200 dark:border-gray-800 space-y-1">
-          <div className="text-xs text-gray-500 font-medium">Auth Provider</div>
-          <div className="text-sm font-bold text-gray-900 dark:text-white capitalize mt-1">{user?.authProvider || 'email'}</div>
+          <div className="text-xs text-gray-500 font-medium">Connected Profiles</div>
+          <div className="text-3xl font-extrabold text-gray-900 dark:text-white">
+            {[
+              user?.githubUsername,
+              user?.instagramUsername,
+              user?.linkedinUsername,
+              user?.leetcodeUsername,
+              user?.codeforcesUsername,
+              user?.xUsername,
+            ].filter(Boolean).length}
+            <span className="text-sm font-semibold text-gray-400"> / 6</span>
+          </div>
         </motion.div>
         <motion.div whileHover={{ y: -4 }} className="bg-gray-50 dark:bg-gray-900 p-6 rounded-3xl border border-gray-200 dark:border-gray-800 space-y-1">
           <div className="text-xs text-gray-500 font-medium">GitHub Repositories</div>
@@ -652,24 +788,24 @@ const Profile = () => {
       </motion.div>
 
       {/* Navigation Tabs */}
-      <div className="flex border-b border-gray-200 dark:border-gray-800 gap-8 text-sm font-semibold">
+      <div className="flex border-b border-gray-200 dark:border-gray-800 gap-6 sm:gap-8 text-xs sm:text-sm font-semibold overflow-x-auto whitespace-nowrap">
         <button
           onClick={() => setActiveTab('projects')}
-          className={`pb-3 border-b-2 transition cursor-pointer flex items-center gap-2 ${activeTab === 'projects' ? 'border-black dark:border-white text-gray-900 dark:text-white' : 'border-transparent text-gray-500 hover:text-black dark:hover:text-white'}`}
+          className={`pb-3 border-b-2 transition cursor-pointer flex items-center gap-2 shrink-0 ${activeTab === 'projects' ? 'border-black dark:border-white text-gray-900 dark:text-white' : 'border-transparent text-gray-500 hover:text-black dark:hover:text-white'}`}
         >
           <GithubIcon className="w-4 h-4" />
           <span>GitHub Repositories ({repos.length})</span>
         </button>
         <button
           onClick={() => setActiveTab('friends')}
-          className={`pb-3 border-b-2 transition cursor-pointer flex items-center gap-2 ${activeTab === 'friends' ? 'border-black dark:border-white text-gray-900 dark:text-white' : 'border-transparent text-gray-500 hover:text-black dark:hover:text-white'}`}
+          className={`pb-3 border-b-2 transition cursor-pointer flex items-center gap-2 shrink-0 ${activeTab === 'friends' ? 'border-black dark:border-white text-gray-900 dark:text-white' : 'border-transparent text-gray-500 hover:text-black dark:hover:text-white'}`}
         >
           <Users className="w-4 h-4" />
           <span>Friends & Connections</span>
         </button>
         <button
           onClick={() => setActiveTab('skills')}
-          className={`pb-3 border-b-2 transition cursor-pointer ${activeTab === 'skills' ? 'border-black dark:border-white text-gray-900 dark:text-white' : 'border-transparent text-gray-500 hover:text-black dark:hover:text-white'}`}
+          className={`pb-3 border-b-2 transition cursor-pointer shrink-0 ${activeTab === 'skills' ? 'border-black dark:border-white text-gray-900 dark:text-white' : 'border-transparent text-gray-500 hover:text-black dark:hover:text-white'}`}
         >
           Skills & Tech Stack
         </button>
@@ -792,7 +928,7 @@ const Profile = () => {
                       key={reqUser._id}
                       className="bg-white dark:bg-gray-900 p-4 rounded-2xl border border-gray-200 dark:border-gray-800 flex items-center justify-between gap-3"
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
                         <div className="w-10 h-10 rounded-xl bg-black text-white dark:bg-white dark:text-black flex items-center justify-center font-bold">
                           {reqUser.name ? reqUser.name[0] : 'U'}
                         </div>
@@ -901,6 +1037,11 @@ const Profile = () => {
                               <LeetcodeIcon className="w-3.5 h-3.5" /> LeetCode
                             </a>
                           )}
+                          {friend.codeforcesUsername && (
+                            <a href={`https://codeforces.com/profile/${friend.codeforcesUsername}`} target="_blank" rel="noreferrer" className="text-sky-600 hover:underline flex items-center gap-1 font-semibold">
+                              <CodeforcesIcon className="w-3.5 h-3.5" /> Codeforces
+                            </a>
+                          )}
                           {friend.xUsername && (
                             <a href={`https://x.com/${friend.xUsername}`} target="_blank" rel="noreferrer" className="text-gray-900 dark:text-white hover:underline flex items-center gap-1 font-semibold">
                               <XIcon className="w-3.5 h-3.5" /> X
@@ -929,17 +1070,51 @@ const Profile = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
             transition={{ duration: 0.3 }}
-            className="bg-white dark:bg-gray-900 p-8 rounded-3xl border border-gray-200 dark:border-gray-800 space-y-4"
+            className="bg-white dark:bg-gray-900 p-8 rounded-3xl border border-gray-200 dark:border-gray-800 space-y-6"
           >
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white">Verified Technical Skills</h3>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 className="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                  <Code2 className="w-5 h-5" />
+                  <span>Verified Technical Skills</span>
+                </h3>
+                <p className="text-xs text-gray-500 mt-0.5">
+                  Add or remove technologies in your stack so teammates can discover your strengths.
+                </p>
+              </div>
+              <form onSubmit={handleAddSkill} className="flex items-center gap-2">
+                <input
+                  type="text"
+                  value={newSkill}
+                  onChange={(e) => setNewSkill(e.target.value)}
+                  placeholder="Add skill (e.g. Docker)"
+                  className="bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-black dark:focus:border-white"
+                />
+                <button
+                  type="submit"
+                  className="px-4 py-2 rounded-xl bg-black text-white dark:bg-white dark:text-black text-xs font-bold hover:opacity-90 transition cursor-pointer flex items-center gap-1"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  Add
+                </button>
+              </form>
+            </div>
             <div className="flex flex-wrap gap-2.5">
               {skills.map((skill, idx) => (
                 <motion.span
                   key={idx}
-                  whileHover={{ scale: 1.08 }}
-                  className="px-4 py-2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 text-xs font-semibold cursor-pointer"
+                  whileHover={{ scale: 1.05 }}
+                  className="px-4 py-2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 text-xs font-semibold flex items-center gap-2"
                 >
-                  {skill}
+                  <span>{skill}</span>
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveSkill(skill)}
+                    title={`Remove ${skill}`}
+                    className="text-gray-400 hover:text-rose-500 transition cursor-pointer"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
                 </motion.span>
               ))}
             </div>
@@ -950,72 +1125,127 @@ const Profile = () => {
       {/* Edit Profile Modal */}
       <AnimatePresence>
         {isEditing && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md overflow-y-auto">
+          <div
+            onClick={() => setIsEditing(false)}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md"
+          >
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-3xl p-6 md:p-8 max-w-lg w-full shadow-2xl space-y-6 text-gray-900 dark:text-gray-100 my-8 max-h-[90vh] overflow-y-auto"
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-3xl max-w-lg w-full shadow-2xl text-gray-900 dark:text-gray-100 max-h-[calc(100vh-2rem)] flex flex-col overflow-hidden"
             >
-              <div className="flex items-center justify-between pb-4 border-b border-gray-100 dark:border-gray-800">
-                <h2 className="text-xl font-extrabold tracking-tight">Edit Profile Details</h2>
+              <div className="flex items-center justify-between px-6 py-4 sm:px-8 sm:py-5 border-b border-gray-100 dark:border-gray-800 shrink-0">
+                <h2 className="text-lg sm:text-xl font-extrabold tracking-tight">Edit Profile Details</h2>
                 <button
+                  type="button"
                   onClick={() => setIsEditing(false)}
-                  className="p-1 rounded-full text-gray-400 hover:text-gray-600 dark:hover:text-white cursor-pointer"
+                  className="p-1.5 rounded-full text-gray-400 hover:text-gray-600 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 transition cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <form onSubmit={handleSaveProfile} className="space-y-4 text-xs md:text-sm">
-                <div>
-                  <label className="block font-semibold mb-1">Full Name</label>
-                  <input
-                    type="text"
-                    value={editName}
-                    onChange={(e) => setEditName(e.target.value)}
-                    required
-                    className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-2.5 focus:outline-none focus:border-black dark:focus:border-white"
-                  />
+              <form onSubmit={handleSaveProfile} className="flex flex-col flex-1 min-h-0">
+                <div className="p-6 sm:px-8 space-y-4 text-xs md:text-sm overflow-y-auto flex-1">
+                  {/* Profile Picture Live Preview & Upload */}
+                  <div className="flex items-center gap-4 p-4 rounded-2xl bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-black text-white dark:bg-white dark:text-black flex items-center justify-center text-xl font-extrabold overflow-hidden shrink-0 border border-gray-200 dark:border-gray-700">
+                      {editAvatar ? (
+                        <img src={editAvatar} alt="Avatar preview" className="w-full h-full object-cover" />
+                      ) : (
+                        <span>{initials}</span>
+                      )}
+                    </div>
+                    <div className="space-y-2 flex-1 min-w-0">
+                      <div className="text-xs font-bold text-gray-900 dark:text-white flex items-center gap-1.5 flex-wrap">
+                        <Camera className="w-3.5 h-3.5" />
+                        <span>Profile Picture</span>
+                        {editAvatar.startsWith('data:') && (
+                          <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 text-[10px] font-bold">
+                            Uploaded
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <label className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black text-white dark:bg-white dark:text-black text-xs font-semibold cursor-pointer hover:opacity-90 transition">
+                          <Upload className="w-3.5 h-3.5" />
+                          <span>Upload Photo</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={handleAvatarFileChange}
+                            className="hidden"
+                          />
+                        </label>
+                        {editAvatar && (
+                          <button
+                            type="button"
+                            onClick={() => setEditAvatar('')}
+                            className="px-3 py-1.5 rounded-full border border-rose-200 dark:border-rose-900 text-rose-600 dark:text-rose-400 text-xs font-semibold hover:bg-rose-500/10 transition cursor-pointer"
+                          >
+                            Remove
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block font-semibold mb-1">Full Name</label>
+                    <input
+                      type="text"
+                      value={editName}
+                      onChange={(e) => setEditName(e.target.value)}
+                      required
+                      className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-2.5 focus:outline-none focus:border-black dark:focus:border-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-semibold mb-1">Primary Domain Track</label>
+                    <select
+                      value={editDomain}
+                      onChange={(e) => setEditDomain(e.target.value)}
+                      className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl px-3 py-2.5 focus:outline-none"
+                    >
+                      {domains.map((d) => (
+                        <option key={d} value={d}>
+                          {d}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block font-semibold mb-1">Or Paste Avatar Image URL</label>
+                    <input
+                      type="url"
+                      value={editAvatar.startsWith('data:') ? '' : editAvatar}
+                      onChange={(e) => setEditAvatar(e.target.value)}
+                      placeholder={
+                        editAvatar.startsWith('data:')
+                          ? 'Using uploaded photo (paste URL here to replace)'
+                          : 'https://images.unsplash.com/...'
+                      }
+                      className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-2.5 focus:outline-none focus:border-black dark:focus:border-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-semibold mb-1">Short Bio</label>
+                    <textarea
+                      value={editBio}
+                      onChange={(e) => setEditBio(e.target.value)}
+                      rows={3}
+                      placeholder="Tell the community what you're building..."
+                      className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-2.5 focus:outline-none focus:border-black dark:focus:border-white resize-none"
+                    />
+                  </div>
                 </div>
 
-                <div>
-                  <label className="block font-semibold mb-1">Primary Domain Track</label>
-                  <select
-                    value={editDomain}
-                    onChange={(e) => setEditDomain(e.target.value)}
-                    className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl px-3 py-2.5 focus:outline-none"
-                  >
-                    {domains.map((d) => (
-                      <option key={d} value={d}>
-                        {d}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block font-semibold mb-1">Avatar Image URL</label>
-                  <input
-                    type="url"
-                    value={editAvatar}
-                    onChange={(e) => setEditAvatar(e.target.value)}
-                    placeholder="https://images.unsplash.com/..."
-                    className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-2.5 focus:outline-none focus:border-black dark:focus:border-white"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-semibold mb-1">Short Bio</label>
-                  <textarea
-                    value={editBio}
-                    onChange={(e) => setEditBio(e.target.value)}
-                    rows={3}
-                    className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-2.5 focus:outline-none focus:border-black dark:focus:border-white"
-                  />
-                </div>
-
-                <div className="pt-4 flex justify-end gap-3">
+                <div className="px-6 py-4 sm:px-8 border-t border-gray-100 dark:border-gray-800 flex justify-end gap-3 shrink-0 bg-white dark:bg-gray-900">
                   <button
                     type="button"
                     onClick={() => setIsEditing(false)}
@@ -1038,15 +1268,84 @@ const Profile = () => {
         )}
       </AnimatePresence>
 
+      {/* Full-Size Profile Picture Viewer Modal */}
+      <AnimatePresence>
+        {isViewingAvatar && (
+          <div
+            onClick={() => setIsViewingAvatar(false)}
+            className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.92 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-5 text-center my-auto max-h-[90vh] overflow-y-auto"
+            >
+              <div className="flex items-center justify-between">
+                <div className="text-left">
+                  <h3 className="text-base font-extrabold text-gray-900 dark:text-white">{user?.name || 'Developer'}</h3>
+                  <p className="text-xs text-gray-500">{userHandle}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsViewingAvatar(false)}
+                  className="p-1.5 rounded-full text-gray-400 hover:text-gray-700 dark:hover:text-white cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="w-64 h-64 mx-auto rounded-3xl bg-black text-white dark:bg-white dark:text-black flex items-center justify-center text-6xl font-extrabold overflow-hidden border border-gray-200 dark:border-gray-800 shadow-lg">
+                {user?.avatar ? (
+                  <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
+                ) : (
+                  <span>{initials}</span>
+                )}
+              </div>
+
+              <div className="flex justify-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsViewingAvatar(false);
+                    setEditName(user?.name || '');
+                    setEditBio(user?.bio || '');
+                    setEditDomain(user?.domainTrack || 'Web Development');
+                    setEditAvatar(user?.avatar || '');
+                    setIsEditing(true);
+                  }}
+                  className="px-5 py-2.5 rounded-full bg-black text-white dark:bg-white dark:text-black text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition cursor-pointer"
+                >
+                  <Camera className="w-3.5 h-3.5" />
+                  <span>Change Photo</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsViewingAvatar(false)}
+                  className="px-5 py-2.5 rounded-full border border-gray-300 dark:border-gray-700 text-xs font-semibold cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
       {/* Delete Profile Confirmation Modal */}
       <AnimatePresence>
         {isDeleting && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md">
+          <div
+            onClick={() => setIsDeleting(false)}
+            className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 bg-black/70 backdrop-blur-md overflow-y-auto"
+          >
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="bg-white dark:bg-gray-900 border border-rose-200 dark:border-rose-900 rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl space-y-6 text-gray-900 dark:text-gray-100"
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white dark:bg-gray-900 border border-rose-200 dark:border-rose-900 rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl space-y-6 text-gray-900 dark:text-gray-100 my-auto max-h-[90vh] overflow-y-auto"
             >
               <div className="flex items-center gap-3 pb-3 border-b border-gray-100 dark:border-gray-800">
                 <div className="w-10 h-10 rounded-2xl bg-rose-500/10 text-rose-600 flex items-center justify-center font-bold">

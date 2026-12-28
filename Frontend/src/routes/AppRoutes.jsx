@@ -70,7 +70,7 @@ const AppRoutes = () => {
         <OnboardingModal />
 
         {/* Dynamic Route Pages */}
-        <main className="flex-1 relative z-10">
+        <main className="flex-1 relative">
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/signin" element={<SignIn />} />

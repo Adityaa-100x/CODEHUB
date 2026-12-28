@@ -69,7 +69,7 @@ const Navbar = () => {
 
   return (
     <header
-      className={`flex items-center justify-between px-6 md:px-14 py-4 md:py-5 sticky top-0 z-40 bg-white/90 dark:bg-black/90 backdrop-blur-md border-b border-gray-100 dark:border-gray-800 transition-all duration-300 ${
+      className={`flex items-center justify-between px-4 sm:px-6 md:px-14 py-3.5 md:py-5 sticky top-0 z-40 bg-white/90 dark:bg-black/90 backdrop-blur-md border-b border-gray-100 dark:border-gray-800 transition-all duration-300 ${
         scrolled ? 'shadow-md shadow-black/5' : ''
       }`}
       id="mainNav"
@@ -114,11 +114,11 @@ const Navbar = () => {
       </nav>
 
       {/* Actions */}
-      <div className="flex items-center space-x-4">
+      <div className="flex items-center space-x-2 sm:space-x-4">
         {/* Dark Mode Toggle Button */}
         <button
           onClick={toggleTheme}
-          className="p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus:outline-none cursor-pointer"
+          className="p-2 sm:p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus:outline-none cursor-pointer"
           aria-label="Toggle Dark Mode"
         >
           {theme === 'dark' ? (
@@ -129,33 +129,33 @@ const Navbar = () => {
         </button>
 
         {user ? (
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <Link
               to="/profile"
-              className="flex items-center space-x-2 bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 px-3.5 py-1.5 rounded-full hover:opacity-90 transition"
+              className="flex items-center space-x-2 bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 px-2.5 sm:px-3.5 py-1.5 rounded-full hover:opacity-90 transition"
             >
               {user.avatar ? (
-                <img src={user.avatar} alt={user.name} className="w-6 h-6 rounded-full object-cover" />
+                <img src={user.avatar} alt={user.name} className="w-6 h-6 rounded-full object-cover shrink-0" />
               ) : (
-                <div className="w-6 h-6 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center text-xs font-bold">
+                <div className="w-6 h-6 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center text-xs font-bold shrink-0">
                   {user.name ? user.name[0].toUpperCase() : 'U'}
                 </div>
               )}
-              <span className="text-xs font-bold text-gray-900 dark:text-white max-w-[100px] truncate">
+              <span className="hidden sm:inline text-xs font-bold text-gray-900 dark:text-white max-w-[100px] truncate">
                 {user.name || 'Profile'}
               </span>
             </Link>
 
             <button
               onClick={handleLogout}
-              className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 hover:text-rose-600 dark:hover:text-rose-400 transition cursor-pointer"
+              className="hidden sm:inline-flex p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 hover:text-rose-600 dark:hover:text-rose-400 transition cursor-pointer"
               title="Sign Out"
             >
               <LogOut className="w-4 h-4" />
             </button>
           </div>
         ) : (
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <Link
               to="/signin"
               className="text-xs md:text-sm font-semibold text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition"
@@ -165,7 +165,7 @@ const Navbar = () => {
 
             <Link
               to="/signup"
-              className="bg-black text-white dark:bg-white dark:text-black px-5 py-2 rounded-full font-semibold text-xs md:text-sm hover:opacity-90 hover:scale-105 active:scale-95 transition-all shadow-sm"
+              className="bg-black text-white dark:bg-white dark:text-black px-3.5 sm:px-5 py-2 rounded-full font-semibold text-xs md:text-sm hover:opacity-90 hover:scale-105 active:scale-95 transition-all shadow-sm whitespace-nowrap"
             >
               Join Now
             </Link>

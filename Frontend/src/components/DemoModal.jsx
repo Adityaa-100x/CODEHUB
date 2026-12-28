@@ -1,6 +1,5 @@
-import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Play, Terminal, CheckCircle2, ShieldCheck, Zap } from 'lucide-react';
+import { X, Play, CheckCircle2, ShieldCheck, Zap } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
 
 const DemoModal = () => {
@@ -9,7 +8,7 @@ const DemoModal = () => {
   return (
     <AnimatePresence>
       {isDemoOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 sm:p-6 overflow-y-auto">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -25,7 +24,7 @@ const DemoModal = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="relative w-full max-w-4xl bg-white dark:bg-[#0c0e14] border border-gray-200 dark:border-gray-800 rounded-3xl shadow-2xl overflow-hidden z-10 p-6 md:p-8"
+            className="relative w-full max-w-4xl bg-white dark:bg-[#0c0e14] border border-gray-200 dark:border-gray-800 rounded-3xl shadow-2xl overflow-y-auto max-h-[90vh] z-10 p-6 md:p-8 my-auto"
           >
             {/* Header */}
             <div className="flex items-center justify-between pb-6 border-b border-gray-100 dark:border-gray-800">

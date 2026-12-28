@@ -6,51 +6,8 @@ const estimateReadTime = (text = '') => {
   return Math.max(1, Math.ceil(words / 200));
 };
 
-// Memory fallback store for developer blogs
-const memoryBlogs = [
-  {
-    _id: 'blog_sample_1',
-    authorName: 'Asha Kapoor',
-    authorRole: 'Fullstack Architect',
-    authorAvatar: '',
-    category: 'Architecture',
-    title: 'Designing Resilient WebSocket Gateways with Node.js and Redis Pub/Sub',
-    summary:
-      'How to scale real-time presence, room broadcasting, and graceful reconnection across multiple Node.js worker instances.',
-    content:
-      'Scaling real-time features past a single Node.js process requires decoupling socket state from local process memory.\n\nWhen we built the CodeHub collaboration engine, storing online user maps in memory worked for local development, but broke immediately behind a load balancer. By introducing a Redis Pub/Sub adapter, each Socket.IO instance subscribes to room channels and forwards events seamlessly.\n\nKey takeaways:\n1. Always emit heartbeats and handle disconnect cleanup defensively.\n2. Keep payloads compact and validate room membership before broadcasting.\n3. Fall back gracefully to REST polling if a client is behind a restrictive proxy.',
-    coverImage: '',
-    tags: ['Node.js', 'Socket.IO', 'Redis', 'Architecture'],
-    readTime: 3,
-    likes: [],
-    comments: [
-      {
-        authorName: 'Rahul Verma',
-        text: 'Great breakdown of Pub/Sub fan-out! We hit this exact bottleneck during our hackathon.',
-        createdAt: new Date(Date.now() - 3600000),
-      },
-    ],
-    createdAt: new Date(Date.now() - 86400000),
-  },
-  {
-    _id: 'blog_sample_2',
-    authorName: 'Marcus Miller',
-    authorRole: 'AI & Systems Engineer',
-    authorAvatar: '',
-    category: 'Tutorial',
-    title: 'Zero-Boilerplate State Management in React 19 with Zustand',
-    summary:
-      'A practical guide to keeping auth tokens, theme state, and async UI modals clean without Redux overhead.',
-    content:
-      'Modern React applications rarely need heavy global state ceremony. With Zustand, you can co-locate persistence logic and actions inside a single readable store.\n\nIn CodeHub, our app store manages theme synchronization, JWT persistence, and onboarding state in under 100 lines. Because selectors subscribe only to the slices a component reads, unnecessary re-renders stay minimal.\n\nPro tip: Keep derived UI state local inside components, and reserve your global store for cross-route session and socket state.',
-    coverImage: '',
-    tags: ['React 19', 'Zustand', 'Frontend', 'State'],
-    readTime: 2,
-    likes: [],
-    comments: [],
-    createdAt: new Date(Date.now() - 172800000),
-  },
-];
+// Memory fallback store for developer blogs (when MongoDB is unavailable)
+const memoryBlogs = [];
 
 // @desc    Get all blogs
 // @route   GET /api/blogs

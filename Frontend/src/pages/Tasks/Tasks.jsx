@@ -33,214 +33,19 @@ const domains = [
 const columns = ['To Do', 'In Progress', 'Review', 'Done'];
 
 // Initial Projects Dataset
-const defaultProjects = [
-  {
-    id: 'proj_1',
-    title: 'Three.js Spatial Graphics Canvas',
-    domain: 'Web Development',
-    desc: 'Refactoring high-performance 3D interactive particle background into modular React 19 Fiber components.',
-    techStack: ['React 19', 'Three.js', 'Vite', 'Tailwind'],
-    isOwner: true,
-    isJoined: true,
-    ownerName: 'You (Lead)',
-    squad: [
-      { name: 'You', role: 'Frontend Lead', avatar: 'ME', isLead: true },
-      { name: 'Alex_dev', role: '3D Graphics Eng', avatar: 'AD' },
-      { name: 'Elena_V', role: 'Shader Specialist', avatar: 'EV' },
-    ],
-    openRoles: ['WebGL Optimizer', 'Performance QA'],
-    tasks: [
-      {
-        id: 101,
-        title: 'Migrate particle canvas to React 19 Fiber',
-        desc: 'Refactor background particle mesh into modular R3F Canvas components.',
-        domain: 'Web Development',
-        status: 'In Progress',
-        priority: 'High',
-        assignee: 'Alex_dev',
-        tag: 'Graphics',
-      },
-      {
-        id: 102,
-        title: 'Implement GPU buffer memory leak cleanup',
-        desc: 'Dispose geometry and material buffers properly when canvas unmounts.',
-        domain: 'Web Development',
-        status: 'To Do',
-        priority: 'High',
-        assignee: 'Elena_V',
-        tag: 'Memory',
-      },
-      {
-        id: 103,
-        title: 'Optimize frame pacing on 120Hz mobile screens',
-        desc: 'Tune requestAnimationFrame throttling and camera delta lerp rates.',
-        domain: 'Web Development',
-        status: 'Review',
-        priority: 'Medium',
-        assignee: 'You',
-        tag: 'Optimization',
-      },
-      {
-        id: 104,
-        title: 'Document shader parameters in project Wiki',
-        desc: 'Add Markdown specification for uniforms and vertex attributes.',
-        domain: 'Web Development',
-        status: 'Done',
-        priority: 'Low',
-        assignee: 'Alex_dev',
-        tag: 'Docs',
-      },
-    ],
-  },
-  {
-    id: 'proj_2',
-    title: 'CodeHub AI Copilot & Local RAG',
-    domain: 'AI & ML',
-    desc: 'Local developer assistant with Ollama quantizations, vector embeddings, and repository code search.',
-    techStack: ['Python', 'PyTorch', 'Ollama', 'FastAPI'],
-    isOwner: false,
-    isJoined: true,
-    ownerName: 'Sophia_AI',
-    squad: [
-      { name: 'Sophia_AI', role: 'ML Lead', avatar: 'SA', isLead: true },
-      { name: 'You', role: 'Fullstack Eng', avatar: 'ME' },
-      { name: 'Marcus_Sec', role: 'Cloud Infrastructure', avatar: 'MS' },
-    ],
-    openRoles: ['Vector Search Specialist'],
-    tasks: [
-      {
-        id: 201,
-        title: 'Train RAG vector embeddings on repository files',
-        desc: 'Index markdown and documentation files using nomic-embed-text model.',
-        domain: 'AI & ML',
-        status: 'In Progress',
-        priority: 'High',
-        assignee: 'Sophia_AI',
-        tag: 'ML Model',
-      },
-      {
-        id: 202,
-        title: 'Build streaming response API in FastAPI',
-        desc: 'Implement server-sent events (SSE) for incremental token output.',
-        domain: 'AI & ML',
-        status: 'Done',
-        priority: 'High',
-        assignee: 'You',
-        tag: 'Backend',
-      },
-      {
-        id: 203,
-        title: 'Benchmark latency on Apple Silicon & CUDA',
-        desc: 'Compare token throughput between M3 Max and RTX 4080 systems.',
-        domain: 'AI & ML',
-        status: 'To Do',
-        priority: 'Medium',
-        assignee: 'Marcus_Sec',
-        tag: 'Benchmark',
-      },
-    ],
-  },
-  {
-    id: 'proj_3',
-    title: 'Campus Pulse Real-Time Mobile App',
-    domain: 'App Dev',
-    desc: 'Cross-platform student communication app with offline database sync and campus event notices.',
-    techStack: ['Flutter', 'Dart', 'Supabase', 'Hive'],
-    isOwner: false,
-    isJoined: true,
-    ownerName: 'Mateo_App',
-    squad: [
-      { name: 'Mateo_App', role: 'Mobile Lead', avatar: 'MA', isLead: true },
-      { name: 'Aisha_IoT', role: 'API Architect', avatar: 'AI' },
-      { name: 'You', role: 'Collaborator', avatar: 'ME' },
-    ],
-    openRoles: ['Flutter UI Developer', 'Supabase Realtime Eng', 'QA Tester'],
-    tasks: [
-      {
-        id: 301,
-        title: 'Implement Hive offline database sync',
-        desc: 'Store posts locally and replay mutations when connectivity is restored.',
-        domain: 'App Dev',
-        status: 'In Progress',
-        priority: 'High',
-        assignee: 'Mateo_App',
-        tag: 'Offline',
-      },
-      {
-        id: 302,
-        title: 'Design Dark Mode campus schedule widget',
-        desc: 'Support dynamic lock-screen notifications for upcoming sprint meetings.',
-        domain: 'App Dev',
-        status: 'To Do',
-        priority: 'Medium',
-        assignee: 'Mateo_App',
-        tag: 'UI Design',
-      },
-    ],
-  },
-  {
-    id: 'proj_4',
-    title: 'Autonomous ESP32 Telemetry Mesh',
-    domain: 'IoT & Hardware',
-    desc: 'Decentralized sensor network streaming environmental telemetry over MQTT with automated fault alerts.',
-    techStack: ['C++', 'FreeRTOS', 'MQTT', 'Node.js'],
-    isOwner: false,
-    isJoined: true,
-    ownerName: 'Aisha_IoT',
-    squad: [
-      { name: 'Aisha_IoT', role: 'Hardware Lead', avatar: 'AI', isLead: true },
-      { name: 'You', role: 'Collaborator', avatar: 'ME' },
-    ],
-    openRoles: ['Embedded C++ Dev', 'MQTT Backend Engineer'],
-    tasks: [
-      {
-        id: 401,
-        title: 'Flash Wi-Fi reconnect loop on ESP32 boards',
-        desc: 'Ensure automatic reconnection with exponential backoff on router drop.',
-        domain: 'IoT & Hardware',
-        status: 'To Do',
-        priority: 'High',
-        assignee: 'Aisha_IoT',
-        tag: 'Firmware',
-      },
-    ],
-  },
-  {
-    id: 'proj_5',
-    title: 'Zero-Knowledge Cloud Identity Vault',
-    domain: 'Cybersecurity',
-    desc: 'Decentralized authorization layer preventing cloud storage credential leaks with automated cryptographic proofs.',
-    techStack: ['Rust', 'WebAssembly', 'Docker', 'PostgreSQL'],
-    isOwner: false,
-    isJoined: true,
-    ownerName: 'Marcus_Sec',
-    squad: [
-      { name: 'Marcus_Sec', role: 'Security Architect', avatar: 'MS', isLead: true },
-      { name: 'David_Z', role: 'Cryptographer', avatar: 'DZ' },
-      { name: 'You', role: 'Collaborator', avatar: 'ME' },
-    ],
-    openRoles: ['Rust Backend Engineer', 'DevSecOps Specialist'],
-    tasks: [
-      {
-        id: 501,
-        title: 'Run automated SAIF policy audit on bucket ACLs',
-        desc: 'Check CORS headers and identity federation rules.',
-        domain: 'Cybersecurity',
-        status: 'In Progress',
-        priority: 'High',
-        assignee: 'Marcus_Sec',
-        tag: 'Audit',
-      },
-    ],
-  },
-];
+const defaultProjects = [];
+const LEGACY_SEEDED_PROJECT_IDS = new Set(['proj_1', 'proj_2', 'proj_3', 'proj_4', 'proj_5']);
 
 const Tasks = () => {
-  // Projects State persisted in LocalStorage
+  // Projects State persisted in LocalStorage (excluding any legacy seeded dummy projects)
   const [projects, setProjects] = useState(() => {
     try {
       const stored = localStorage.getItem('codehub_projects_data');
-      return stored ? JSON.parse(stored) : defaultProjects;
+      if (!stored) return defaultProjects;
+      const parsed = JSON.parse(stored);
+      return Array.isArray(parsed)
+        ? parsed.filter((p) => !LEGACY_SEEDED_PROJECT_IDS.has(p.id))
+        : defaultProjects;
     } catch {
       return defaultProjects;
     }
@@ -248,8 +53,8 @@ const Tasks = () => {
 
   // Current Active Project
   const [activeProjectId, setActiveProjectId] = useState(() => {
-    const joined = defaultProjects.find((p) => p.isJoined || p.isOwner);
-    return joined ? joined.id : defaultProjects[0].id;
+    const joined = projects.find((p) => p.isJoined || p.isOwner);
+    return joined ? joined.id : projects[0]?.id || null;
   });
 
   // Workspace View Mode: 'kanban' | 'my_projects'
@@ -353,6 +158,10 @@ const Tasks = () => {
   // Add Task to Active Project
   const handleAddTask = (e) => {
     e.preventDefault();
+    if (!currentProject) {
+      toast.error('Please create a project first.');
+      return;
+    }
     if (!newTask.title.trim()) {
       toast.error('Task title is required.');
       return;
@@ -581,7 +390,7 @@ const Tasks = () => {
             <span className="hidden sm:inline">New Project</span>
           </button>
 
-          {activeTab === 'kanban' && (
+          {activeTab === 'kanban' && currentProject && (
             <button
               onClick={() => setShowAddTaskModal(true)}
               className="px-5 py-2.5 rounded-2xl bg-black text-white dark:bg-white dark:text-black text-xs font-extrabold shadow-sm hover:opacity-90 transition cursor-pointer flex items-center gap-1.5"
@@ -596,7 +405,26 @@ const Tasks = () => {
       {/* ─────────────────────────────────────────────
          2. TAB 1: SPRINT KANBAN WORKSPACE (FULL WIDTH)
       ───────────────────────────────────────────── */}
-      {activeTab === 'kanban' && (
+      {activeTab === 'kanban' && !currentProject && (
+        <div className="bg-gray-50 dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-3xl p-12 text-center space-y-4">
+          <FolderGit2 className="w-10 h-10 mx-auto text-gray-400" />
+          <div className="space-y-1">
+            <h2 className="text-xl font-extrabold text-gray-900 dark:text-white">No Projects Yet</h2>
+            <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
+              Create your first sprint project to start organizing tasks on the Kanban board.
+            </p>
+          </div>
+          <button
+            onClick={() => setShowCreateProjectModal(true)}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-black text-white dark:bg-white dark:text-black text-xs font-extrabold hover:opacity-90 transition cursor-pointer"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Create Project</span>
+          </button>
+        </div>
+      )}
+
+      {activeTab === 'kanban' && currentProject && (
         <div className="space-y-6">
           {/* Project Details Banner */}
           <div className="bg-gray-50 dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-3xl p-6 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
@@ -1057,12 +885,16 @@ const Tasks = () => {
       ───────────────────────────────────────────── */}
       <AnimatePresence>
         {showAddTaskModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+          <div
+            onClick={() => setShowAddTaskModal(false)}
+            className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 bg-black/60 backdrop-blur-sm overflow-y-auto"
+          >
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              className="bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl space-y-6"
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl space-y-6 my-auto max-h-[90vh] overflow-y-auto"
             >
               <div className="flex items-center justify-between pb-4 border-b border-gray-100 dark:border-neutral-800">
                 <div className="space-y-0.5">
@@ -1206,12 +1038,16 @@ const Tasks = () => {
       ───────────────────────────────────────────── */}
       <AnimatePresence>
         {showCreateProjectModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+          <div
+            onClick={() => setShowCreateProjectModal(false)}
+            className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 bg-black/60 backdrop-blur-sm overflow-y-auto"
+          >
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              className="bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl space-y-6"
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl space-y-6 my-auto max-h-[90vh] overflow-y-auto"
             >
               <div className="flex items-center justify-between pb-4 border-b border-gray-100 dark:border-neutral-800">
                 <div className="space-y-0.5">

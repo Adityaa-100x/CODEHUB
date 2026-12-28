@@ -69,7 +69,6 @@ const Community = () => {
   const [chatText, setChatText] = useState('');
   const [chatAttachment, setChatAttachment] = useState(null);
   const [dmSearchQuery, setDmSearchQuery] = useState('');
-  const [isPeerTyping, setIsPeerTyping] = useState(false);
   const fileInputRef = useRef(null);
   const chatContainerRef = useRef(null);
 
@@ -462,30 +461,6 @@ const Community = () => {
       } catch {
         console.warn('Failed to persist DM message with attachment');
       }
-    }
-
-    // Interactive simulated peer reply for sample peers or offline testing
-    if (activeTeammateModal && (activeTeammateModal.isSample || !token || !activeTeammateModal.email)) {
-      setIsPeerTyping(true);
-      setTimeout(() => {
-        setIsPeerTyping(false);
-        const replies = [
-          `Hey! Thanks for connecting. Excited to collaborate on our squad sprint!`,
-          `Checked out what you sent. Looks solid—let me test this branch locally.`,
-          `Awesome ideas! Let's connect on GitHub and push the latest changes.`,
-          `Got your note. I'm actively working on our sprint backlog, will review soon!`,
-        ];
-        const randomReply = replies[Math.floor(Math.random() * replies.length)];
-        const replyObj = {
-          roomId,
-          senderId: activeTeammateModal._id,
-          text: randomReply,
-          attachmentUrl: '',
-          attachmentName: '',
-          timestamp: new Date().toISOString(),
-        };
-        setChatMessages((prev) => [...prev, replyObj]);
-      }, 1400);
     }
   };
 
@@ -1452,38 +1427,6 @@ const Community = () => {
                           </motion.div>
                         );
                       })}
-
-                      {/* Typing Indicator */}
-                      <AnimatePresence>
-                        {isPeerTyping && (
-                          <motion.div
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: 8 }}
-                            className="flex items-end gap-2"
-                          >
-                            <div className="w-7 h-7 rounded-xl bg-gray-200 dark:bg-neutral-700 font-bold text-[10px] flex items-center justify-center shrink-0">
-                              {activeTeammateModal.name?.slice(0, 2).toUpperCase()}
-                            </div>
-                            <div className="px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-gray-100 dark:bg-neutral-800 flex items-center gap-1.5">
-                              <span className="text-[10px] font-mono text-gray-400 mr-1">typing</span>
-                              {[0, 0.2, 0.4].map((delay, i) => (
-                                <motion.span
-                                  key={i}
-                                  className="w-1.5 h-1.5 rounded-full bg-gray-400"
-                                  animate={{ y: [0, -4, 0] }}
-                                  transition={{
-                                    repeat: Infinity,
-                                    duration: 0.8,
-                                    delay,
-                                    ease: 'easeInOut',
-                                  }}
-                                />
-                              ))}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
                     </div>
 
                     {/* Attachment preview banner */}

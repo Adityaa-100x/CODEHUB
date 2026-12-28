@@ -68,16 +68,6 @@ const ThreeBackground = () => {
           </filter>
         </defs>
 
-        {/* Outer Corner Frame Bracket */}
-        <path
-          d="M 16 110 L 16 16 L 110 16"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-        />
-        <circle cx="16" cy="16" r="3" fill="currentColor" />
-        <rect x="24" y="24" width="5" height="5" fill="currentColor" opacity="0.6" />
-
         {/* Primary Data Wire Trace (Corner to Center) */}
         <path
           d="M 16 70 L 70 70 L 140 140 L 260 140 L 320 200 L 390 200"
@@ -110,11 +100,6 @@ const ThreeBackground = () => {
         <circle cx="320" cy="200" r="3.5" fill="currentColor" />
         <circle cx="90" cy="160" r="2.5" fill="currentColor" opacity="0.6" />
         <circle cx="160" cy="230" r="3" fill="currentColor" />
-
-        {/* CodeHub Tech Tag */}
-        <text x="32" y="42" fill="currentColor" fontSize="8" fontFamily="monospace" opacity="0.55" letterSpacing="0.12em">
-          CODEHUB // BUS_01
-        </text>
       </svg>
 
       {/* ─────────────────────────────────────────────
@@ -133,16 +118,6 @@ const ThreeBackground = () => {
             <stop offset="1" stopColor="currentColor" stopOpacity="0.05" />
           </linearGradient>
         </defs>
-
-        {/* Outer Corner Frame Bracket */}
-        <path
-          d="M 384 110 L 384 16 L 290 16"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-        />
-        <circle cx="384" cy="16" r="3" fill="currentColor" />
-        <rect x="371" y="24" width="5" height="5" fill="currentColor" opacity="0.6" />
 
         {/* Primary Data Wire Trace */}
         <path
@@ -174,10 +149,6 @@ const ThreeBackground = () => {
         <circle cx="150" cy="130" r="3" fill="currentColor" opacity="0.75" />
         <circle cx="310" cy="160" r="3" fill="currentColor" opacity="0.6" />
         <circle cx="240" cy="230" r="3.5" fill="currentColor" />
-
-        <text x="290" y="42" fill="currentColor" fontSize="8" fontFamily="monospace" opacity="0.55" letterSpacing="0.12em">
-          SYS_CLK // 02
-        </text>
       </svg>
 
       {/* ─────────────────────────────────────────────
@@ -196,15 +167,6 @@ const ThreeBackground = () => {
             <stop offset="1" stopColor="currentColor" stopOpacity="0.05" />
           </linearGradient>
         </defs>
-
-        {/* Outer Bracket */}
-        <path
-          d="M 16 290 L 16 384 L 110 384"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-        />
-        <circle cx="16" cy="384" r="3" fill="currentColor" />
 
         {/* Circuit Bus Wire Upwards */}
         <path
@@ -225,10 +187,6 @@ const ThreeBackground = () => {
         {/* Circuit Nodes */}
         <circle cx="150" cy="260" r="3.5" fill="currentColor" />
         <circle cx="260" cy="260" r="3" fill="currentColor" className="animate-pulse" />
-
-        <text x="32" y="372" fill="currentColor" fontSize="8" fontFamily="monospace" opacity="0.55" letterSpacing="0.12em">
-          PWR_GND // TERM
-        </text>
       </svg>
 
       {/* ─────────────────────────────────────────────
@@ -247,15 +205,6 @@ const ThreeBackground = () => {
             <stop offset="1" stopColor="currentColor" stopOpacity="0.05" />
           </linearGradient>
         </defs>
-
-        {/* Outer Bracket */}
-        <path
-          d="M 384 290 L 384 384 L 290 384"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-        />
-        <circle cx="384" cy="384" r="3" fill="currentColor" />
 
         {/* Circuit Bus Wire Upwards */}
         <path
@@ -276,10 +225,6 @@ const ThreeBackground = () => {
         {/* Circuit Nodes */}
         <circle cx="240" cy="260" r="3.5" fill="currentColor" className="animate-pulse" />
         <circle cx="140" cy="260" r="3" fill="currentColor" opacity="0.6" />
-
-        <text x="290" y="372" fill="currentColor" fontSize="8" fontFamily="monospace" opacity="0.55" letterSpacing="0.12em">
-          IO_PORT // MAIN
-        </text>
       </svg>
 
       {/* ─────────────────────────────────────────────

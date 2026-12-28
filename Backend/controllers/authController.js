@@ -348,7 +348,19 @@ const githubAuth = async (req, res) => {
 // @route   POST /api/auth/complete-onboarding
 const completeOnboarding = async (req, res) => {
   try {
-    const { name, domainTrack, bio, skills, githubUsername, instagramUsername, linkedinUsername } = req.body;
+    const {
+      name,
+      domainTrack,
+      bio,
+      skills,
+      avatar,
+      githubUsername,
+      instagramUsername,
+      linkedinUsername,
+      leetcodeUsername,
+      codeforcesUsername,
+      xUsername,
+    } = req.body;
 
     let user = null;
     try {
@@ -356,11 +368,15 @@ const completeOnboarding = async (req, res) => {
       if (user) {
         if (name) user.name = name;
         if (domainTrack) user.domainTrack = domainTrack;
-        if (bio) user.bio = bio;
+        if (bio !== undefined) user.bio = bio;
         if (skills) user.skills = skills;
+        if (avatar !== undefined) user.avatar = avatar;
         if (githubUsername !== undefined) user.githubUsername = githubUsername.replace('@', '').trim();
         if (instagramUsername !== undefined) user.instagramUsername = instagramUsername.replace('@', '').trim();
         if (linkedinUsername !== undefined) user.linkedinUsername = linkedinUsername.trim();
+        if (leetcodeUsername !== undefined) user.leetcodeUsername = leetcodeUsername.replace('@', '').trim();
+        if (codeforcesUsername !== undefined) user.codeforcesUsername = codeforcesUsername.replace('@', '').trim();
+        if (xUsername !== undefined) user.xUsername = xUsername.replace('@', '').trim();
         user.profileCompleted = true;
         await user.save();
       }
@@ -373,14 +389,17 @@ const completeOnboarding = async (req, res) => {
         _id: req.user._id || 'temp_user_id',
         name: name || req.user.name || 'Developer',
         email: req.user.email || 'user@codehub.dev',
-        avatar: req.user.avatar || '',
-        githubUsername: githubUsername ? githubUsername.replace('@', '').trim() : req.user.email?.split('@')[0] || 'octocat',
-        instagramUsername: instagramUsername ? instagramUsername.replace('@', '').trim() : '',
-        linkedinUsername: linkedinUsername ? linkedinUsername.trim() : '',
+        avatar: avatar !== undefined ? avatar : req.user.avatar || '',
+        githubUsername: githubUsername !== undefined ? githubUsername.replace('@', '').trim() : req.user.githubUsername || req.user.email?.split('@')[0] || '',
+        instagramUsername: instagramUsername !== undefined ? instagramUsername.replace('@', '').trim() : req.user.instagramUsername || '',
+        linkedinUsername: linkedinUsername !== undefined ? linkedinUsername.trim() : req.user.linkedinUsername || '',
+        leetcodeUsername: leetcodeUsername !== undefined ? leetcodeUsername.replace('@', '').trim() : req.user.leetcodeUsername || '',
+        codeforcesUsername: codeforcesUsername !== undefined ? codeforcesUsername.replace('@', '').trim() : req.user.codeforcesUsername || '',
+        xUsername: xUsername !== undefined ? xUsername.replace('@', '').trim() : req.user.xUsername || '',
         authProvider: req.user.authProvider || 'google',
-        domainTrack: domainTrack || 'Web Development',
-        bio: bio || '',
-        skills: skills || [],
+        domainTrack: domainTrack || req.user.domainTrack || 'Web Development',
+        bio: bio !== undefined ? bio : req.user.bio || '',
+        skills: skills || req.user.skills || [],
         profileCompleted: true,
       };
       memoryUsers.set(user.email.toLowerCase(), user);
@@ -396,6 +415,9 @@ const completeOnboarding = async (req, res) => {
       githubUsername: user.githubUsername || '',
       instagramUsername: user.instagramUsername || '',
       linkedinUsername: user.linkedinUsername || '',
+      leetcodeUsername: user.leetcodeUsername || '',
+      codeforcesUsername: user.codeforcesUsername || '',
+      xUsername: user.xUsername || '',
       authProvider: user.authProvider,
       domainTrack: user.domainTrack,
       bio: user.bio,
