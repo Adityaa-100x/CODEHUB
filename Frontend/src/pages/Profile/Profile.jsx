@@ -30,6 +30,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { toast } from 'sonner';
 import { useAppStore } from '../../store/useAppStore';
 import { API_URL } from '../../lib/api';
+import UserProfileModal from '../../components/UserProfileModal';
 
 // Social Media Brand SVG Icons
 const InstagramIcon = ({ className = 'w-4 h-4' }) => (
@@ -125,6 +126,7 @@ const Profile = () => {
   // Friends & Community Users state
   const [communityUsers, setCommunityUsers] = useState([]);
   const [loadingCommunity, setLoadingCommunity] = useState(false);
+  const [viewingFriendProfile, setViewingFriendProfile] = useState(null);
 
   const [skills, setSkills] = useState(
     Array.isArray(user?.skills) ? user.skills : []
@@ -1051,13 +1053,23 @@ const Profile = () => {
                         </div>
                       </div>
 
-                      <Link
-                        to={`/community?tab=chat&peerId=${friend._id}`}
-                        className="w-full bg-black text-white dark:bg-white dark:text-black font-extrabold text-xs py-2.5 rounded-xl flex items-center justify-center gap-2 shadow-xs hover:opacity-90 transition cursor-pointer"
-                      >
-                        <MessageSquare className="w-3.5 h-3.5" />
-                        <span>Send Squad Message</span>
-                      </Link>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setViewingFriendProfile(friend)}
+                          className="px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-xs font-bold hover:bg-gray-100 dark:hover:bg-gray-800 transition flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>Profile</span>
+                        </button>
+                        <Link
+                          to={`/community?tab=chat&peerId=${friend._id}`}
+                          className="flex-1 bg-black text-white dark:bg-white dark:text-black font-extrabold text-xs py-2.5 rounded-xl flex items-center justify-center gap-2 shadow-xs hover:opacity-90 transition cursor-pointer"
+                        >
+                          <MessageSquare className="w-3.5 h-3.5" />
+                          <span>Message</span>
+                        </Link>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -1389,6 +1401,11 @@ const Profile = () => {
           </div>
         )}
       </AnimatePresence>
+      <UserProfileModal
+        peer={viewingFriendProfile}
+        onClose={() => setViewingFriendProfile(null)}
+        onChat={(peer) => navigate(`/community?tab=chat&peerId=${peer._id}`)}
+      />
     </motion.div>
   );
 };

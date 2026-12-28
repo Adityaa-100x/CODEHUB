@@ -69,18 +69,30 @@ const getAllUsers = async (req, res) => {
 
     const { memoryUsers } = require('./authController');
 
-    // Merge in-memory registered users if Atlas fallback was active
-    const existingEmails = new Set(dbUsers.map((u) => (u.email || '').toLowerCase()));
+    // Deduplicate by _id and merge in-memory registered users if Atlas fallback was active
+    const seenIds = new Set();
+    const dedupedUsers = [];
+    for (const u of dbUsers) {
+      const idStr = String(u._id);
+      if (!seenIds.has(idStr)) {
+        seenIds.add(idStr);
+        dedupedUsers.push(u);
+      }
+    }
+
+    const existingEmails = new Set(dedupedUsers.map((u) => (u.email || '').toLowerCase()));
     if (memoryUsers) {
       for (const mu of memoryUsers.values()) {
-        if (mu.email && !existingEmails.has(mu.email.toLowerCase())) {
-          dbUsers.push(mu);
+        const idStr = String(mu._id);
+        if (mu.email && !existingEmails.has(mu.email.toLowerCase()) && !seenIds.has(idStr)) {
+          dedupedUsers.push(mu);
           existingEmails.add(mu.email.toLowerCase());
+          seenIds.add(idStr);
         }
       }
     }
 
-    const formattedUsers = dbUsers.map((u) => {
+    const formattedUsers = dedupedUsers.map((u) => {
       const uIdStr = String(u._id);
       let relationship = 'none';
 
@@ -146,11 +158,11 @@ const sendFriendRequest = async (req, res) => {
       const targetUser = await User.findById(targetUserId);
 
       if (currentUser && targetUser) {
-        if (!currentUser.friendRequestsSent.includes(targetUserId)) {
+        if (!currentUser.friendRequestsSent.some((id) => idsEqual(id, targetUserId))) {
           currentUser.friendRequestsSent.push(targetUserId);
           await currentUser.save();
         }
-        if (!targetUser.friendRequestsReceived.includes(currentUserId)) {
+        if (!targetUser.friendRequestsReceived.some((id) => idsEqual(id, currentUserId))) {
           targetUser.friendRequestsReceived.push(currentUserId);
           await targetUser.save();
         }
@@ -218,7 +230,7 @@ const acceptFriendRequest = async (req, res) => {
         currentUser.friendRequestsReceived = currentUser.friendRequestsReceived.filter(
           (id) => !idsEqual(id, requesterId)
         );
-        if (!currentUser.friends.includes(requesterId)) {
+        if (!currentUser.friends.some((id) => idsEqual(id, requesterId))) {
           currentUser.friends.push(requesterId);
         }
         await currentUser.save();
@@ -228,7 +240,7 @@ const acceptFriendRequest = async (req, res) => {
         requesterUser.friendRequestsSent = requesterUser.friendRequestsSent.filter(
           (id) => !idsEqual(id, currentUserId)
         );
-        if (!requesterUser.friends.includes(currentUserId)) {
+        if (!requesterUser.friends.some((id) => idsEqual(id, currentUserId))) {
           requesterUser.friends.push(currentUserId);
         }
         await requesterUser.save();
