@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowLeft } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAppStore } from '../../store/useAppStore';
+import { API_URL } from '../../lib/api';
 import { signInWithGoogleFirebase, signInWithGitHubFirebase } from '../../lib/firebase';
 
 const SignIn = () => {
@@ -14,7 +15,7 @@ const SignIn = () => {
   const [loading, setLoading] = useState(false);
   const [notRegisteredUser, setNotRegisteredUser] = useState(false);
 
-  const API_BASE = 'http://localhost:5000/api/auth';
+  const API_BASE = `${API_URL}/api/auth`;
 
   // Handle Standard Email/Password Sign In
   const handleSubmit = async (e) => {

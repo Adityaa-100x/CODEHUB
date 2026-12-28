@@ -22,6 +22,7 @@ import {
 import { motion, AnimatePresence } from 'motion/react';
 import { toast } from 'sonner';
 import { useAppStore } from '../../store/useAppStore';
+import { API_URL } from '../../lib/api';
 
 const CATEGORIES = [
   'All Categories',
@@ -35,7 +36,7 @@ const CATEGORIES = [
 
 const WRITE_CATEGORIES = CATEGORIES.filter((c) => c !== 'All Categories');
 
-const API_BASE = 'http://localhost:5000/api/blogs';
+const API_BASE = `${API_URL}/api/blogs`;
 
 const Blogs = () => {
   const { user, token } = useAppStore();

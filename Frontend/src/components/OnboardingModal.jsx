@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { X, Sparkles, CheckCircle2, User } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAppStore } from '../store/useAppStore';
+import { API_URL } from '../lib/api';
 
 const GithubIcon = ({ className = "w-4 h-4" }) => (
   <svg className={className} fill="currentColor" viewBox="0 0 24 24">
@@ -61,7 +62,7 @@ const OnboardingModal = () => {
     const cleanGh = githubUsername.replace('@', '').trim();
 
     try {
-      const res = await fetch('http://localhost:5000/api/auth/complete-onboarding', {
+      const res = await fetch(`${API_URL}/api/auth/complete-onboarding`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

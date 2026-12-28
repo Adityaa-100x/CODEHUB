@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Moon, Sun, Menu, X, LogOut } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useAppStore } from '../store/useAppStore';
+import { API_URL } from '../lib/api';
 import CodeHubLogo from './ui/CodeHubLogo';
 
 const Navbar = () => {
@@ -32,7 +33,7 @@ const Navbar = () => {
     let isMounted = true;
     const fetchPendingCount = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/users', {
+        const res = await fetch(`${API_URL}/api/users`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },

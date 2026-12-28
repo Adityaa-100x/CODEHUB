@@ -29,6 +29,7 @@ import {
 import { motion, AnimatePresence } from 'motion/react';
 import { toast } from 'sonner';
 import { useAppStore } from '../../store/useAppStore';
+import { API_URL } from '../../lib/api';
 
 // Social Media Brand SVG Icons
 const InstagramIcon = ({ className = 'w-4 h-4' }) => (
@@ -177,7 +178,7 @@ const Profile = () => {
     const fetchGitHubRepos = async () => {
       setLoadingRepos(true);
       try {
-        const res = await fetch(`http://localhost:5000/api/github/repos/${targetGithubUser}`);
+        const res = await fetch(`${API_URL}/api/github/repos/${targetGithubUser}`);
         const data = await res.json();
         if (Array.isArray(data)) {
           setRepos(data);
@@ -196,7 +197,7 @@ const Profile = () => {
   const fetchCommunityFriends = useCallback(async () => {
     setLoadingCommunity(true);
     try {
-      const res = await fetch('http://localhost:5000/api/users', {
+      const res = await fetch(`${API_URL}/api/users`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -221,7 +222,7 @@ const Profile = () => {
   const persistSkills = async (nextSkills) => {
     setSkills(nextSkills);
     try {
-      const res = await fetch('http://localhost:5000/api/users/socials', {
+      const res = await fetch(`${API_URL}/api/users/socials`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -293,7 +294,7 @@ const Profile = () => {
     if (e) e.preventDefault();
     setSavingSocials(true);
     try {
-      const res = await fetch('http://localhost:5000/api/users/socials', {
+      const res = await fetch(`${API_URL}/api/users/socials`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -343,7 +344,7 @@ const Profile = () => {
 
     setSaving(true);
     try {
-      const res = await fetch('http://localhost:5000/api/auth/complete-onboarding', {
+      const res = await fetch(`${API_URL}/api/auth/complete-onboarding`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -385,8 +386,8 @@ const Profile = () => {
     try {
       const endpoint =
         action === 'accept'
-          ? `http://localhost:5000/api/users/accept-request/${requesterId}`
-          : `http://localhost:5000/api/users/decline-request/${requesterId}`;
+          ? `${API_URL}/api/users/accept-request/${requesterId}`
+          : `${API_URL}/api/users/decline-request/${requesterId}`;
 
       const res = await fetch(endpoint, {
         method: 'POST',
@@ -409,7 +410,7 @@ const Profile = () => {
   const handleDeleteProfile = async () => {
     setDeletingLoading(true);
     try {
-      const res = await fetch('http://localhost:5000/api/auth/delete-account', {
+      const res = await fetch(`${API_URL}/api/auth/delete-account`, {
         method: 'DELETE',
         headers: {
           Authorization: `Bearer ${token}`,

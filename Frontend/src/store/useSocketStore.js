@@ -1,7 +1,8 @@
 import { create } from 'zustand';
 import { io } from 'socket.io-client';
+import { API_URL } from '../lib/api';
 
-const SOCKET_URL = 'http://localhost:5000';
+const SOCKET_URL = API_URL;
 
 export const useSocketStore = create((set, get) => ({
   socket: null,

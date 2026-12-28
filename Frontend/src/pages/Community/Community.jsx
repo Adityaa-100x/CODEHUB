@@ -29,6 +29,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { toast } from 'sonner';
 import { useAppStore } from '../../store/useAppStore';
 import { useSocketStore } from '../../store/useSocketStore';
+import { API_URL } from '../../lib/api';
 
 const GithubIcon = ({ className = 'w-3.5 h-3.5' }) => (
   <svg className={className} fill="currentColor" viewBox="0 0 24 24">
@@ -140,7 +141,7 @@ const Community = () => {
   // Fetch Real Posts from MongoDB Backend
   const fetchPosts = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/posts');
+      const res = await fetch(`${API_URL}/api/posts`);
       if (res.ok) {
         const data = await res.json();
         const formatted = data.map((p) => {
@@ -181,7 +182,7 @@ const Community = () => {
       if (!token || !activeTeammateModal?._id) return;
       try {
         const res = await fetch(
-          `http://localhost:5000/api/users/messages/${activeTeammateModal._id}`,
+          `${API_URL}/api/users/messages/${activeTeammateModal._id}`,
           { headers: { Authorization: `Bearer ${token}` } }
         );
         if (res.ok) {
@@ -208,7 +209,7 @@ const Community = () => {
     try {
       const headers = {};
       if (token) headers['Authorization'] = `Bearer ${token}`;
-      const res = await fetch('http://localhost:5000/api/users', { headers });
+      const res = await fetch(`${API_URL}/api/users`, { headers });
       if (res.ok) {
         const data = await res.json();
         setTeammates(data);
@@ -241,7 +242,7 @@ const Community = () => {
 
     if (token) {
       try {
-        await fetch(`http://localhost:5000/api/posts/${postId}/like`, {
+        await fetch(`${API_URL}/api/posts/${postId}/like`, {
           method: 'PUT',
           headers: { Authorization: `Bearer ${token}` },
         });
@@ -268,7 +269,7 @@ const Community = () => {
       const headers = { 'Content-Type': 'application/json' };
       if (token) headers['Authorization'] = `Bearer ${token}`;
 
-      const res = await fetch('http://localhost:5000/api/posts', {
+      const res = await fetch(`${API_URL}/api/posts`, {
         method: 'POST',
         headers,
         body: JSON.stringify({
@@ -303,7 +304,7 @@ const Community = () => {
       return;
     }
     try {
-      const res = await fetch(`http://localhost:5000/api/users/request-connect/${targetUserId}`, {
+      const res = await fetch(`${API_URL}/api/users/request-connect/${targetUserId}`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -322,7 +323,7 @@ const Community = () => {
   const handleAcceptMatch = async (requesterId, requesterName) => {
     if (!token) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/users/accept-request/${requesterId}`, {
+      const res = await fetch(`${API_URL}/api/users/accept-request/${requesterId}`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -338,7 +339,7 @@ const Community = () => {
   const handleDeclineMatch = async (requesterId) => {
     if (!token) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/users/decline-request/${requesterId}`, {
+      const res = await fetch(`${API_URL}/api/users/decline-request/${requesterId}`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -376,7 +377,7 @@ const Community = () => {
 
     if (token) {
       try {
-        await fetch(`http://localhost:5000/api/posts/${postId}/comment`, {
+        await fetch(`${API_URL}/api/posts/${postId}/comment`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -446,7 +447,7 @@ const Community = () => {
 
     if (token && activeTeammateModal?._id) {
       try {
-        await fetch(`http://localhost:5000/api/users/messages/${activeTeammateModal._id}`, {
+        await fetch(`${API_URL}/api/users/messages/${activeTeammateModal._id}`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
