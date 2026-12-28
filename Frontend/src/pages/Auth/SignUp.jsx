@@ -5,13 +5,14 @@ import { ArrowLeft } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAppStore } from '../../store/useAppStore';
 import { API_URL } from '../../lib/api';
-import { signInWithGoogleFirebase, signInWithGitHubFirebase } from '../../lib/firebase';
+import { signInWithGoogleFirebase } from '../../lib/firebase';
 
 const SignUp = () => {
   const navigate = useNavigate();
   const { setAuth, setPendingOnboarding } = useAppStore();
 
   const [name, setName] = useState('');
+  const [githubUsername, setGithubUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [domainTrack, setDomainTrack] = useState('Web Development');
@@ -31,8 +32,15 @@ const SignUp = () => {
   // Handle Standard Registration with Email
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!name || !email || !password) {
-      toast.error('Please fill in all required fields.');
+    const cleanGithub = githubUsername
+      .trim()
+      .replace(/^https?:\/\/(www\.)?github\.com\//i, '')
+      .replace(/^@/, '')
+      .split('/')[0]
+      .trim();
+
+    if (!name || !cleanGithub || !email || !password) {
+      toast.error('Please fill in all required fields, including your GitHub username.');
       return;
     }
 
@@ -41,7 +49,7 @@ const SignUp = () => {
       const res = await fetch(`${API_BASE}/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, password, domainTrack }),
+        body: JSON.stringify({ name, githubUsername: cleanGithub, email, password, domainTrack }),
       });
 
       const data = await res.json();
@@ -83,37 +91,6 @@ const SignUp = () => {
         toast.info('Google Sign-up popup was closed.');
       } else {
         toast.error(err.message || 'Google registration failed.');
-      }
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Handle GitHub OAuth Sign Up (Mode = 'signup')
-  const handleGitHubSignUp = async () => {
-    setLoading(true);
-    try {
-      const firebaseUser = await signInWithGitHubFirebase();
-
-      const res = await fetch(`${API_BASE}/github`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...firebaseUser, domainTrack, mode: 'signup' }),
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.message || 'GitHub registration failed on server');
-      }
-
-      // Fresh Account Registration: Open Onboarding Details Section for user profile setup
-      setPendingOnboarding(data, data.token);
-    } catch (err) {
-      console.error('GitHub Sign Up Error:', err);
-      if (err.code === 'auth/popup-closed-by-user') {
-        toast.info('GitHub Sign-up popup was closed.');
-      } else {
-        toast.error(err.message || 'GitHub registration failed.');
       }
     } finally {
       setLoading(false);
@@ -185,20 +162,6 @@ const SignUp = () => {
             </svg>
             <span>Sign up with Google</span>
           </motion.button>
-
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            type="button"
-            onClick={handleGitHubSignUp}
-            disabled={loading}
-            className="w-full bg-black text-white dark:bg-white dark:text-black font-semibold py-3 px-4 rounded-full text-xs sm:text-sm flex items-center justify-center gap-3 shadow-md hover:opacity-90 transition cursor-pointer"
-          >
-            <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-            </svg>
-            <span>Sign up with GitHub</span>
-          </motion.button>
         </div>
 
         {/* Divider */}
@@ -220,6 +183,21 @@ const SignUp = () => {
               required
               className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black dark:focus:border-white transition"
             />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">GitHub Username</label>
+            <div className="flex items-center bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden focus-within:border-black dark:focus-within:border-white transition">
+              <span className="pl-3.5 pr-1 text-gray-400 font-bold text-xs shrink-0 select-none">github.com/</span>
+              <input
+                type="text"
+                value={githubUsername}
+                onChange={(e) => setGithubUsername(e.target.value)}
+                placeholder="your-github-username"
+                required
+                className="flex-1 min-w-0 bg-transparent pr-4 py-3 text-sm font-mono focus:outline-none"
+              />
+            </div>
           </div>
 
           <div>

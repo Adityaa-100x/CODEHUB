@@ -19,8 +19,8 @@ const registerUser = async (req, res) => {
   try {
     const { name, email, password, domainTrack, bio, skills, githubUsername } = req.body;
 
-    if (!name || !email || !password) {
-      return res.status(400).json({ message: 'Please enter all required fields' });
+    if (!name || !email || !password || !githubUsername || !githubUsername.trim()) {
+      return res.status(400).json({ message: 'Please enter all required fields including GitHub username' });
     }
 
     const cleanEmail = email.toLowerCase();
@@ -240,110 +240,6 @@ const googleAuth = async (req, res) => {
   }
 };
 
-// @desc    Authenticate or Register via GitHub OAuth
-// @route   POST /api/auth/github
-const githubAuth = async (req, res) => {
-  try {
-    const { githubId, email, name, avatar, domainTrack, mode } = req.body;
-
-    const ghId = String(githubId || 'gh_' + Date.now());
-    const userEmail = email ? email.toLowerCase() : `github_${ghId}@codehub.dev`;
-    const userName = name || 'GitHub Developer';
-    const userAvatar = avatar || '';
-
-    let user = null;
-    try {
-      if (mongoose.connection.readyState === 1) {
-        user = await User.findOne({
-          $or: [{ githubId: ghId }, { email: userEmail }],
-        });
-        if (user) {
-          let updated = false;
-          if (!user.githubId) {
-            user.githubId = ghId;
-            updated = true;
-          }
-          if (userAvatar && !user.avatar) {
-            user.avatar = userAvatar;
-            updated = true;
-          }
-          if (updated) {
-            await user.save();
-          }
-        }
-      }
-    } catch (dbErr) {
-      console.warn('⚠️ DB lookup warning for GitHub OAuth:', dbErr.message);
-    }
-
-    if (!user && memoryUsers) {
-      user = memoryUsers.get(userEmail);
-      if (user) {
-        if (!user.githubId) user.githubId = ghId;
-        if (userAvatar && !user.avatar) user.avatar = userAvatar;
-      }
-    }
-
-    // Auto-create or complete user on GitHub Auth
-    if (!user) {
-      if (mode === 'login') {
-        return res.status(404).json({
-          message: 'No account found with this GitHub account. Please sign up first.',
-          notRegistered: true,
-        });
-      }
-
-      try {
-        if (mongoose.connection.readyState === 1) {
-          user = await User.create({
-            name: userName,
-            email: userEmail,
-            githubId: ghId,
-            avatar: userAvatar,
-            githubUsername: userEmail.split('@')[0],
-            authProvider: 'github',
-            domainTrack: domainTrack || 'Web Development',
-            profileCompleted: true,
-          });
-        }
-      } catch (createErr) {
-        console.warn('⚠️ DB create fallback for GitHub Auth:', createErr.message);
-      }
-
-      if (!user) {
-        user = {
-          _id: new mongoose.Types.ObjectId().toString(),
-          name: userName,
-          email: userEmail,
-          githubId: ghId,
-          avatar: userAvatar,
-          githubUsername: userEmail.split('@')[0],
-          authProvider: 'github',
-          domainTrack: domainTrack || 'Web Development',
-          profileCompleted: true,
-        };
-        memoryUsers.set(userEmail, user);
-      }
-    }
-
-    res.json({
-      _id: user._id,
-      name: user.name,
-      email: user.email,
-      avatar: user.avatar || userAvatar,
-      githubUsername: user.githubUsername || user.email.split('@')[0],
-      authProvider: user.authProvider || 'github',
-      domainTrack: user.domainTrack || 'Web Development',
-      profileCompleted: true,
-      isNewUser: false,
-      token: generateToken(user._id),
-    });
-  } catch (error) {
-    console.error('GitHub Auth Error:', error);
-    res.status(500).json({ message: 'Server error during GitHub authentication' });
-  }
-};
-
 // @desc    Complete Onboarding Details for First Time OAuth Users
 // @route   POST /api/auth/complete-onboarding
 const completeOnboarding = async (req, res) => {
@@ -494,7 +390,6 @@ module.exports = {
   registerUser,
   loginUser,
   googleAuth,
-  githubAuth,
   completeOnboarding,
   deleteUserAccount,
   getMe,

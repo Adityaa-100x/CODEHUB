@@ -156,7 +156,7 @@ const OnboardingModal = () => {
                   type="text"
                   value={githubUsername}
                   onChange={(e) => setGithubUsername(e.target.value)}
-                  placeholder="octocat or harshit17102005"
+                  placeholder="your-github-username"
                   required
                   className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 rounded-xl pl-8 pr-4 py-2.5 focus:outline-none focus:border-black dark:focus:border-white font-mono text-xs"
                 />

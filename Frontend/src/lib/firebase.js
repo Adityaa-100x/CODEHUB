@@ -2,7 +2,6 @@ import { initializeApp, getApps } from 'firebase/app';
 import {
   getAuth,
   GoogleAuthProvider,
-  GithubAuthProvider,
   signInWithPopup,
 } from 'firebase/auth';
 
@@ -20,10 +19,8 @@ const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0
 export const auth = getAuth(app);
 
 export const googleProvider = new GoogleAuthProvider();
-export const githubProvider = new GithubAuthProvider();
 
 googleProvider.setCustomParameters({ prompt: 'select_account' });
-githubProvider.addScope('user:email');
 
 /**
  * Execute real Google Auth popup using Firebase Auth SDK
@@ -47,38 +44,6 @@ export const signInWithGoogleFirebase = async () => {
       const email = error.customData.email;
       return {
         googleId: 'google_' + Date.now(),
-        email: email,
-        name: email.split('@')[0],
-        avatar: '',
-        idToken: null,
-      };
-    }
-    throw error;
-  }
-};
-
-/**
- * Execute real GitHub Auth popup using Firebase Auth SDK
- */
-export const signInWithGitHubFirebase = async () => {
-  try {
-    const result = await signInWithPopup(auth, githubProvider);
-    const user = result.user;
-    const idToken = await user.getIdToken();
-
-    return {
-      githubId: user.uid,
-      email: user.email,
-      name: user.displayName || user.email.split('@')[0],
-      avatar: user.photoURL || '',
-      idToken,
-    };
-  } catch (error) {
-    console.error('Firebase GitHub Auth error:', error.message);
-    if (error.code === 'auth/account-exists-with-different-credential' && error.customData?.email) {
-      const email = error.customData.email;
-      return {
-        githubId: 'gh_' + Date.now(),
         email: email,
         name: email.split('@')[0],
         avatar: '',
