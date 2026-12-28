@@ -184,7 +184,7 @@ const googleAuth = async (req, res) => {
 
     // Auto-create or complete user on Google Auth
     if (!user) {
-      if (mode === 'login') {
+      if (mode !== 'signup') {
         return res.status(404).json({
           message: 'No account found with this Google account. Please sign up first.',
           notRegistered: true,
